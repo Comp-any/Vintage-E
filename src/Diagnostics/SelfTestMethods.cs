@@ -397,6 +397,10 @@ namespace VintageE
             var savedOff = mod.Config.DisabledMethods.ToList();
             var savedPrices = new Dictionary<string, double>(mod.Config.EnergyEmc);
             bool savedEnergy = mod.Config.ChargeMethodEnergy, savedHeat = mod.Config.ChargeMethodHeat, savedWear = mod.Config.ChargeMethodWear;
+            // These checks are about what machines cost: the test's own recipes (granite into copper nuggets) must not let a
+            // loaded mod's recipe (Expanded Matter smelting those nuggets) lower the copper ingot they're measured against.
+            bool savedLower = mod.Config.ModRecipesLowerBaseValues;
+            mod.Config.ModRecipesLowerBaseValues = false;
             Item plateItem = sapi.World.GetItem(new AssetLocation("game:metalplate-copper"));
             double copperPlate = plateItem != null && before.Values.TryGetValue(plateItem, out double cp) ? cp : 0;
             var copiedFiles = new List<string>();
@@ -605,6 +609,7 @@ namespace VintageE
                 mod.Config.ChargeMethodEnergy = savedEnergy;
                 mod.Config.ChargeMethodHeat = savedHeat;
                 mod.Config.ChargeMethodWear = savedWear;
+                mod.Config.ModRecipesLowerBaseValues = savedLower;
                 mod.SaveConfig();
                 mod.CollectMethods("self-test: done");
             }

@@ -809,11 +809,11 @@ namespace VintageE
         }
 
         /// <summary>
-        /// True when this recipe's value rests, anywhere down its chain, on a guessed value or on <paramref name="target"/>
-        /// itself. A value worked out backwards came from what it makes, so the walk follows it there too: Wildcraft's flower
-        /// wine, valued from the fruit vinegar it makes, leads back to the game's vinegar; Butchering's strong bone, valued from
-        /// its bonemeal, to the bone; Coinage's coins, valued from the ingots they smelt into, to the copper ingot. Each of those
-        /// would otherwise have priced the thing from itself, at a fraction of its value.
+        /// True when this recipe's value rests, anywhere down its chain, on a guessed value, on a value worked out backwards
+        /// (from what something makes), or on <paramref name="target"/> itself. Without that, Wildcraft's flower wine (valued
+        /// from the fruit vinegar it makes) priced the game's vinegar at a hundredth of its value, Butchering's strong bone
+        /// (valued from its bonemeal) the bone at a third, and Coinage's coins (valued from the ingots they smelt into) the
+        /// copper ingot at nothing.
         /// </summary>
         static bool RestsOnGuess(Conversion conv, CollectibleObject target, Dictionary<CollectibleObject, double> guessed, EmcSolver<CollectibleObject> solver)
         {
@@ -825,17 +825,19 @@ namespace VintageE
                 var (item, depth) = stack.Pop();
                 if (item == target || guessed.ContainsKey(item)) return true;
                 if (depth >= 16 || !seen.Add(item) || !solver.Via.TryGetValue(item, out object via)) continue;
+                // Worked backwards (its value came from what it makes, the edge's output, not from what it costs): that's a
+                // floor, "worth at least what it yields", not a price, so it can't pull a base value down. Told by the edge
+                // itself: an item the edge makes was worked forwards, whatever older marks say.
                 if (via is EmcSolver<CollectibleObject>.Edge e)
                 {
+                    if (e.Output != item) return true;
                     foreach (CollectibleObject[] choice in e.Choices) foreach (CollectibleObject c in choice) if (c != null) stack.Push((c, depth + 1));
-                    // Worked backwards through this edge: its value came from the edge's output.
-                    if (e.Output != item && e.Output != null) stack.Push((e.Output, depth + 1));
                 }
                 else if (via is EmcSolver<CollectibleObject>.JointEdge j)
                 {
+                    if (j.Outputs == null || Array.IndexOf(j.Outputs, item) < 0) return true;
                     if (j.Input != null) stack.Push((j.Input, depth + 1));
                     if (j.Choices != null) foreach (CollectibleObject[] choice in j.Choices) foreach (CollectibleObject c in choice) if (c != null) stack.Push((c, depth + 1));
-                    if (j.Outputs != null && Array.IndexOf(j.Outputs, item) < 0) foreach (CollectibleObject c in j.Outputs) if (c != null) stack.Push((c, depth + 1));
                 }
             }
             return false;
