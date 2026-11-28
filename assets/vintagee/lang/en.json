@@ -1114,7 +1114,7 @@
   "diag-confidence-counts": "{0} values: {1} certain, {2} built partly on good guesses, {3} estimates.",
   "diag-confidence-clean": "No estimate is leaned on by other values.",
   "diag-confidence-top": "The {0} guesses the most estimates rest on:",
-  "diag-confidence-line": "{0} EMC, confidence {1}: {2} estimates rest on it",
+  "diag-confidence-line": "{0} EMC, confidence {1}; estimates resting on it: {2}",
   "diag-confidence-fix": "Setting one of these right (/emc set, or a compatibility file for its mod) makes every value built on it certain. The copy button gives the list to send to the mod's author or to Vintage-E's Mod DB page.",
   "diag-confidence-summary": "{0} values are estimates; the guess most of them rest on is {1} ({2} values).",
   "diag-q-confidence": "How sure the values are, and the guesses they rest on (/emc diagnose confidence)",
