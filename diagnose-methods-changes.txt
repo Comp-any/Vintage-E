@@ -1,0 +1,64 @@
+== What the last mapping changed ==
+The mapping of 2026-11-28 15:03 compared with the current one (2026-11-28 15:03).
+✓ The same 7 mods were loaded for both mappings.
+⚠ Other mods' crafting methods changed since the mapping before:
+  Vintage-E (vintagee) sends crafting methods now  look (/emc diagnose methods vintagee)
+  5 values now come through those mods' methods
+0 items gained a value, 0 lost theirs, 1746 changed.
+
+== Changed value (1746), by family ==
+  game:clothes (231): Temporal gear amulet (game:clothes-neck-gear-amulet-temporal) 581 → 4,099
+    grid: 1 game:rope + 1 game:gear-temporal -> 1 game:clothes-neck-gear-amulet-temporal
+  game:painting (72): Painting (Cow) (game:painting-cow-north) 503.58 → 493.71
+    trader price: 9.14 x 54 EMC per gear
+  game:door (70): 2 by 4 gate (Aged) (game:door-2x4gate-aged) 405.33 → 135.33
+    grid: 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 4 game:plank-aged + 10 game:metalnailsandstrips-tinbronze -> 1 game:door-2x4gate-aged
+  game:glassslab (55): Blue glass slab (game:glassslab-blue-down-free) 8.03 → 7.87
+    grid: 1 game:glass-blue -> 2 game:glassslab-blue-down-free
+  game:armor (54): Chain head armor (Tin bronze) (game:armor-head-chain-tinbronze) 844.8 → 120
+    grid: 1 game:metalchain-tinbronze + 1 game:metalchain-tinbronze + 1 game:metalchain-tinbronze -> 1 game:armor-head-chain-tinbronze
+  game:plaque (52): Tin bronze plaque (game:plaque-fancy-tinbronze-wall-north) 313.6 → 45
+    grid: 1 game:metalplate-tinbronze + 1 game:metalnailsandstrips-bismuth (or 13 more) -> 1 game:plaque-fancy-tinbronze-wall-north
+  game:wirerelay (48): Wire Relay (HV) (game:wirerelay-hvpower-up) 10.88 → 10.75
+    guessed: the middle value of its 2 valued variants that differ in type (game:wirerelay-lvpower-up)
+  game:crystal (42): Small olivine crystal (variant 1) (game:crystal-olivine-small1-up) 10.32 → 10.12
+    worked backwards from grid: 1 game:crystal-olivine-small1-up -> 3 game:ore-olivine
+  game:hoovedwearables (35): Elk medallion (Trident) (game:hoovedwearables-face-face13) 113.6 → 53.2
+    grid: 1 game:leather-normal-plain + 1 game:metalnailsandstrips-tinbronze + 1 game:metalnailsandstrips-tinbronze -> 1 game:hoovedwearables-face-face13
+  vinteng:steelfence (32): Steel Fence (vinteng:steelfence-steel-ew-free) 275 → 296
+    grid: 1 vinteng:screw-iron + 1 game:rod-steel + 1 vinteng:screw-iron + 1 vinteng:metalbar-steel + 1 game:rod-steel + 1 vinteng:metalbar-steel + 1 vinteng:screw-iron + 1 game:rod-steel + 1 vinteng:screw-iron -> 4 vinteng:steelfence-steel-ew-free
+  game:chute (28): Elbow Chute (game:chute-elbow-down-east) 256 → 237.6
+    grid: 1 game:chutesection-copper + 1 game:chutesection-copper -> 1 game:chute-elbow-down-east
+  game:tileslab (22): Red ceramic tile slab (blue center accent) (game:tileslab-2x2-center-red-down-free) 34.62 → 33.95
+    grid: 1 game:claytile-fired-center-red + 1 game:mortar + 1 game:claytile-fired-center-red + 1 game:claytile-fired-center-red + 1 game:claytile-fired-center-red + 1 game:claytile-fired-center-red -> 4 game:tileslab-2x2-center-red-down-free
+  vintagee:star (18): Magnum Star Ein (vintagee:star-magnum-ein) 37,748,736 → 41,943,040
+    grid: 1 vintagee:kleinstar-omega + 1 vintagee:kleinstar-omega + 1 vintagee:kleinstar-omega + 1 vintagee:kleinstar-omega -> 1 vintagee:star-magnum-ein
+  game:ore (17): Cinnabar (game:ore-cinnabar) 165.24 → 162
+    trader price: 3 x 54 EMC per gear
+  game:book (17): Orange-brown aged book (game:book-aged-orangebrown) 586.88 → 580.4
+    same as its variant game:book-normal-cherryred (differs in: color)
+  vintagee:energycollector (16): Energy Collector MK3 (vintagee:energycollector-mk3) 27,754.1 → 4,229.5
+    grid: 1 game:glass-plain (or 10 more) + 1 vintagee:matter-red + 1 game:glass-plain (or 10 more) + 1 game:glass-plain (or 10 more) + 1 vintagee:energycollector-mk2 + 1 game:glass-plain (or 10 more) + 1 game:glass-plain (or 10 more) + 1 game:glass-plain (or 10 more) + 1 game:glass-plain (or 10 more) -> 1 vintagee:energycollector-mk3
+  vintagee:trinket (16): Body Stone (vintagee:trinket-bodystone) 37,056 → 1,392
+    grid: 1 game:honeycomb + 1 game:honeycomb + 1 game:honeycomb + 1 vintagee:matter-red + 1 vintagee:matter-red + 1 game:honeycomb + 1 game:honeycomb + 1 game:honeycomb -> 1 vintagee:trinket-bodystone
+  vintagee:antimatterrelay (16): Anti-Matter Relay MK3 (vintagee:antimatterrelay-mk3) 104,476.8 → 4,068.5
+    grid: 1 game:rock-obsidian + 1 vintagee:matter-red + 1 game:rock-obsidian + 1 vintagee:matter-red + 1 vintagee:antimatterrelay-mk2 + 1 vintagee:matter-red + 1 game:rock-obsidian + 1 vintagee:matter-red + 1 game:rock-obsidian -> 1 vintagee:antimatterrelay-mk3
+  vintagee:emclink (16): EMC Link MK3 (Red) (vintagee:emclink-mk3) 114,738.6 → 15,101
+    grid: 1 vintagee:covalencedust-low + 1 vintagee:covalencedust-medium + 1 vintagee:covalencedust-high + 1 vintagee:matter-red + 1 vintagee:emclink-mk2 + 1 vintagee:matter-red + 1 vintagee:covalencedust-high + 1 vintagee:covalencedust-medium + 1 vintagee:covalencedust-low -> 1 vintagee:emclink-mk3
+  vintagee:powerflower (16): Power Flower MK3 (Red) (vintagee:powerflower-mk3) 1,241,172.8 → 115,643
+    grid: 9 vintagee:energycollector-mk3 + 1 vintagee:emclink-mk3 + 9 vintagee:energycollector-mk3 + 1 vintagee:antimatterrelay-mk3 + 1 vintagee:antimatterrelay-mk3 + 1 vintagee:antimatterrelay-mk3 + 1 vintagee:antimatterrelay-mk3 + 1 vintagee:antimatterrelay-mk3 + 1 vintagee:antimatterrelay-mk3 -> 1 vintagee:powerflower-mk3
+  game:hide (15): Salted brown bear hide with head (game:hide-salted-bear-brown-complete) 96 → 112
+    grid: 8 game:salt + 1 game:hide-raw-bear-brown-complete -> 1 game:hide-salted-bear-brown-complete
+  vinteng:vediecast (14): Die Cast (MV Gauge) (vinteng:vediecast-mv-tinbronze) 140.8 → 20
+    guessed: the middle value of its 6 valued variants that differ in type (vinteng:vediecast-bar-tinbronze)
+  vintagee:matter (14): Red Matter (vintagee:matter-red) 18,432 → 600
+    Self-test press (Vintage-E): 1 game:ingot-copper (+22 emc) -> 0.25 vintagee:matter-red
+  vintagee:alchemicalfuel (14): Alchemical Coal (vintagee:alchemicalfuel-alchemicalcoal) 64 → 128
+    grid: 1 game:charcoal + 1 game:charcoal + 1 game:charcoal + 1 game:charcoal -> 1 vintagee:alchemicalfuel-alchemicalcoal
+  vintagee:matterblock (14): Red Matter Block (vintagee:matterblock-red) 73,728 → 2,400
+    grid: 1 vintagee:matter-red + 1 vintagee:matter-red + 1 vintagee:matter-red + 1 vintagee:matter-red -> 1 vintagee:matterblock-red
+
+== Next ==
+The line under each item says where its current value comes from. A pin (/emc set), a settings change, a compatibility file switched on or off, or a mod added between the two mappings is the usual cause.
+Which values other mods change (maps once more without them) (/emc diagnose clean)
+Back to the check-up (/emc diagnose)
