@@ -25,7 +25,7 @@ namespace VintageE
         static readonly string[] AllActions =
         {
             ActionItem, ActionHand, ActionMod, ActionMods, ActionSporadic, ActionMapping, ActionOverview, ActionClient, ActionLog, ActionPatches,
-            ActionOutliers, ActionClean, ActionPlayer, ActionPlayers, ActionBugReport, ActionSymptom, ActionChanges, ActionWatch, ActionDraft, ActionTrace, ActionShort, ActionChecks, ActionBaseline, ActionProfit, ActionSkipped,
+            ActionOutliers, ActionClean, ActionPlayer, ActionPlayers, ActionBugReport, ActionSymptom, ActionChanges, ActionWatch, ActionDraft, ActionTrace, ActionShort, ActionChecks, ActionBaseline, ActionProfit, ActionConfidence, ActionSkipped,
             ActionNoValue, ActionStartup, ActionHealth, ActionEmcCraft, ActionMachines, ActionMethods, ActionMethodCheck, ActionDraftMethods
         };
 
