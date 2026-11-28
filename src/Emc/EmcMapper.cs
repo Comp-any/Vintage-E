@@ -537,7 +537,9 @@ namespace VintageE
                         string from = RecipeMod(conv);
                         if (from == null || from == "game" || from == VintageEModSystem.ModId) continue;
                         double? per = ViableCostPer(conv, solver.Values);
-                        if (per == null || per.Value <= 0 || per.Value >= baseValue * 0.999) continue;
+                        // Never below a thousandth of it: a fall that steep is a recipe loop (the solver gives up on loops at the
+                        // same ratio), not a cheaper way to make it.
+                        if (per == null || per.Value <= 0 || per.Value >= baseValue * 0.999 || per.Value < baseValue / 1000) continue;
                         if (RestsOnGuess(conv, o, extra, solver)) continue;
                         if (!lowerBase.TryGetValue(o, out var best) || per.Value < best.per) lowerBase[o] = (per.Value, conv);
                     }
@@ -823,7 +825,8 @@ namespace VintageE
             while (stack.Count > 0)
             {
                 var (item, depth) = stack.Pop();
-                if (item == target || guessed.ContainsKey(item)) return true;
+                // Settled by the solver's loop handling (a recipe loop: kept its first value) is no price either.
+                if (item == target || guessed.ContainsKey(item) || solver.Frozen.Contains(item) || solver.KeptAtFirstValue.Contains(item)) return true;
                 if (depth >= 16 || !seen.Add(item) || !solver.Via.TryGetValue(item, out object via)) continue;
                 // Worked backwards (its value came from what it makes, the edge's output, not from what it costs): that's a
                 // floor, "worth at least what it yields", not a price, so it can't pull a base value down. Told by the edge
