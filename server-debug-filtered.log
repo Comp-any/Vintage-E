@@ -1,0 +1,142 @@
+28.11.2026 15:00:36.770 [VerboseDebug] [VSCreativeMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+28.11.2026 15:00:36.832 [VerboseDebug] [VSCreativeMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+28.11.2026 15:00:36.850 [VerboseDebug] [VSEssentials.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+28.11.2026 15:00:36.866 [VerboseDebug] [VSEssentials.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+28.11.2026 15:00:36.869 [VerboseDebug] [VSSurvivalMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+28.11.2026 15:00:36.880 [VerboseDebug] [VSSurvivalMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+28.11.2026 15:00:41.113 [VerboseDebug] [walkingstick] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/adventurers-walking-stick-net10_3.0.12.zip_676b8beed82f/WalkingStick.dll
+28.11.2026 15:00:41.116 [VerboseDebug] [walkingstick] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/adventurers-walking-stick-net10_3.0.12.zip_676b8beed82f/WalkingStick.dll
+28.11.2026 15:00:41.116 [VerboseDebug] [chiseltools] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/ChiselTools1.17.9.zip_c964918da563/VoxReader.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/ChiselTools1.17.9.zip_c964918da563/chiseltools.dll
+28.11.2026 15:00:41.121 [VerboseDebug] [chiseltools] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/ChiselTools1.17.9.zip_c964918da563/chiseltools.dll
+28.11.2026 15:00:41.121 [VerboseDebug] [hydrateordiedrate] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/hydrateordiedrate_2.5.11.zip_27a28fd4dc7f/HydrateOrDiedrate.dll
+28.11.2026 15:00:41.124 [VerboseDebug] [hydrateordiedrate] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/hydrateordiedrate_2.5.11.zip_27a28fd4dc7f/HydrateOrDiedrate.dll
+28.11.2026 15:00:41.124 [VerboseDebug] [jsonpatcheslib] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/jsonpatcheslib_1.5.9.zip_631432918b0e/jsonpatcheslib.dll
+28.11.2026 15:00:41.125 [VerboseDebug] [jsonpatcheslib] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/jsonpatcheslib_1.5.9.zip_631432918b0e/jsonpatcheslib.dll
+28.11.2026 15:00:41.125 [VerboseDebug] [millwright] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/millwright_1.3.5.zip_24ff8c1348ab/millwright.dll
+28.11.2026 15:00:41.126 [VerboseDebug] [millwright] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/millwright_1.3.5.zip_24ff8c1348ab/millwright.dll
+28.11.2026 15:00:41.126 [VerboseDebug] [overhaulliblegacycompat] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/overhaulliblegacycompat_1.2.17.zip_68eb68847521/OverhaullibLegacyCompat.dll
+28.11.2026 15:00:41.136 [VerboseDebug] [overhaulliblegacycompat] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/overhaulliblegacycompat_1.2.17.zip_68eb68847521/OverhaullibLegacyCompat.dll
+28.11.2026 15:00:41.136 [VerboseDebug] [primitivesurvival] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/primitivesurvival_5.1.4.zip_5bad29e7d861/primitivesurvival.dll
+28.11.2026 15:00:41.139 [VerboseDebug] [primitivesurvival] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/primitivesurvival_5.1.4.zip_5bad29e7d861/primitivesurvival.dll
+28.11.2026 15:00:41.139 [VerboseDebug] [prospecttogether] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/ProspectTogether-2.2.1.zip_2c49dbb8d32c/ProspectTogether.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [prospecttogether] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/ProspectTogether-2.2.1.zip_2c49dbb8d32c/ProspectTogether.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [sortablestorage] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/sortablestorage_3.0.0.zip_18521dfad3ba/sortablestorage.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [sortablestorage] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/sortablestorage_3.0.0.zip_18521dfad3ba/sortablestorage.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [translocatorengineeringredux] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/translocatorengineeringredux_1.6.7.zip_51dc2dfd8b1b/translocatorengineering.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [translocatorengineeringredux] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/translocatorengineeringredux_1.6.7.zip_51dc2dfd8b1b/translocatorengineering.dll
+28.11.2026 15:00:41.140 [VerboseDebug] [alchemy] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/alchemy_2.1.25.zip_29352fef998f/Alchemy.dll
+28.11.2026 15:00:41.142 [VerboseDebug] [alchemy] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/alchemy_2.1.25.zip_29352fef998f/Alchemy.dll
+28.11.2026 15:00:41.142 [VerboseDebug] [attributerenderinglibrary] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/AttributeRenderingLibrary-v3.2.0.zip_594921464f5f/AttributeRenderingLibrary.dll
+28.11.2026 15:00:41.144 [VerboseDebug] [attributerenderinglibrary] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/AttributeRenderingLibrary-v3.2.0.zip_594921464f5f/AttributeRenderingLibrary.dll
+28.11.2026 15:00:41.144 [VerboseDebug] [bloodtrail] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/BloodTrail-v1.2.13.zip_6d2af78dc582/BloodTrail.dll
+28.11.2026 15:00:41.144 [VerboseDebug] [bloodtrail] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/BloodTrail-v1.2.13.zip_6d2af78dc582/BloodTrail.dll
+28.11.2026 15:00:41.144 [VerboseDebug] [butchering] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/butchering_1.14.3.zip_7aa4fe9c347a/Butchering.dll
+28.11.2026 15:00:41.145 [VerboseDebug] [butchering] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/butchering_1.14.3.zip_7aa4fe9c347a/Butchering.dll
+28.11.2026 15:00:41.145 [VerboseDebug] [carryon] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/CarryOn-1.22.0_v1.14.3.zip_9a7a57d22538/CarryOn.dll
+28.11.2026 15:00:41.146 [VerboseDebug] [carryon] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/CarryOn-1.22.0_v1.14.3.zip_9a7a57d22538/CarryOn.dll
+28.11.2026 15:00:41.146 [VerboseDebug] [coinage] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/coinage-2.4.0.zip_32799e22b33f/Clipper2Lib.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/coinage-2.4.0.zip_32799e22b33f/Coinage.dll
+28.11.2026 15:00:41.149 [VerboseDebug] [coinage] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/coinage-2.4.0.zip_32799e22b33f/Coinage.dll
+28.11.2026 15:00:41.149 [VerboseDebug] [foodshelves] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/foodshelves_3.1.1.zip_dec4e0ec27f2/FoodShelves.dll
+28.11.2026 15:00:41.149 [VerboseDebug] [foodshelves] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/foodshelves_3.1.1.zip_dec4e0ec27f2/FoodShelves.dll
+28.11.2026 15:00:41.149 [VerboseDebug] [footprints] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/Footprints-v1.2.16.zip_9f4006bbec61/Footprints.dll
+28.11.2026 15:00:41.150 [VerboseDebug] [footprints] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/Footprints-v1.2.16.zip_9f4006bbec61/Footprints.dll
+28.11.2026 15:00:41.150 [VerboseDebug] [fromgoldencombs] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/FromGoldenCombs-1.22-v2.1.0.zip_7f7895c21eac/FromGoldenCombs.dll
+28.11.2026 15:00:41.151 [VerboseDebug] [fromgoldencombs] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/FromGoldenCombs-1.22-v2.1.0.zip_7f7895c21eac/FromGoldenCombs.dll
+28.11.2026 15:00:41.151 [VerboseDebug] [genelib] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/genelib_3.2.1.zip_fa826c9363e8/Genelib.dll
+28.11.2026 15:00:41.152 [VerboseDebug] [genelib] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/genelib_3.2.1.zip_fa826c9363e8/Genelib.dll
+28.11.2026 15:00:41.152 [VerboseDebug] [herbarium] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/herbarium_1.4.4.zip_696324399a56/Herbarium.dll
+28.11.2026 15:00:41.153 [VerboseDebug] [herbarium] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/herbarium_1.4.4.zip_696324399a56/Herbarium.dll
+28.11.2026 15:00:41.153 [VerboseDebug] [jaunt] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/jaunt_3.3.1.zip_e17d09370dea/Jaunt.dll
+28.11.2026 15:00:41.154 [VerboseDebug] [jaunt] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/jaunt_3.3.1.zip_e17d09370dea/Jaunt.dll
+28.11.2026 15:00:41.154 [VerboseDebug] [knapster] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/Knapster_v4.2.0.zip_1829afd035bc/Knapster.dll
+28.11.2026 15:00:41.155 [VerboseDebug] [knapster] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/Knapster_v4.2.0.zip_1829afd035bc/Knapster.dll
+28.11.2026 15:00:41.155 [VerboseDebug] [petai] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/petai_v5.1.2.zip_f83b2156603e/PetAI.dll
+28.11.2026 15:00:41.156 [VerboseDebug] [petai] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/petai_v5.1.2.zip_f83b2156603e/PetAI.dll
+28.11.2026 15:00:41.156 [VerboseDebug] [purposefulstorage] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/purposefulstorage_2.3.1.zip_f98da50cb2da/PurposefulStorage.dll
+28.11.2026 15:00:41.156 [VerboseDebug] [purposefulstorage] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/purposefulstorage_2.3.1.zip_f98da50cb2da/PurposefulStorage.dll
+28.11.2026 15:00:41.156 [VerboseDebug] [realsmoke] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/realsmoke_2.0.0.zip_f6c69a39b23b/RealSmoke.dll
+28.11.2026 15:00:41.158 [VerboseDebug] [realsmoke] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/realsmoke_2.0.0.zip_f6c69a39b23b/RealSmoke.dll
+28.11.2026 15:00:41.158 [VerboseDebug] [rpvoicechat] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/OpenTK.Audio.OpenAL.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/NVorbis.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Xabe.FFmpeg.Downloader.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Concentus.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/RPVoiceChat.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/OpenTK.Mathematics.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Xabe.FFmpeg.dll
+28.11.2026 15:00:41.172 [VerboseDebug] [rpvoicechat] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/RPVoiceChat.dll
+28.11.2026 15:00:41.172 [VerboseDebug] [rustboundmagic] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rustboundmagic_4.0.7.zip_c558a62a8fd9/rustboundmagic.dll
+28.11.2026 15:00:41.195 [VerboseDebug] [rustboundmagic] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rustboundmagic_4.0.7.zip_c558a62a8fd9/rustboundmagic.dll
+28.11.2026 15:00:41.195 [VerboseDebug] [stonebakeoven] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/stonebakeoven_1.4.0.zip_a0633d0c63dc/stonebakeoven.dll
+28.11.2026 15:00:41.196 [VerboseDebug] [stonebakeoven] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/stonebakeoven_1.4.0.zip_a0633d0c63dc/stonebakeoven.dll
+28.11.2026 15:00:41.196 [VerboseDebug] [toolsmith] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/toolsmith_1.2.20.zip_251705fffdc8/Toolsmith.dll
+28.11.2026 15:00:41.197 [VerboseDebug] [toolsmith] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/toolsmith_1.2.20.zip_251705fffdc8/Toolsmith.dll
+28.11.2026 15:00:41.197 [VerboseDebug] [vintagee] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+28.11.2026 15:00:41.204 [VerboseDebug] [vintagee] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+28.11.2026 15:00:41.204 [VerboseDebug] [vsroofing] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vsroofing_2.1.1.zip_02bcb451a88c/vsroofing.dll
+28.11.2026 15:00:41.206 [VerboseDebug] [vsroofing] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vsroofing_2.1.1.zip_02bcb451a88c/vsroofing.dll
+28.11.2026 15:00:41.206 [VerboseDebug] [vsvillage] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vsvillage_v6.1.1.zip_8fccdd4579eb/VSVillage.dll
+28.11.2026 15:00:41.209 [VerboseDebug] [vsvillage] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vsvillage_v6.1.1.zip_8fccdd4579eb/VSVillage.dll
+28.11.2026 15:00:41.209 [VerboseDebug] [watersheds] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/watersheds_7.0.6.zip_9dcb7d70fe8f/MathNet.Numerics.dll, /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/watersheds_7.0.6.zip_9dcb7d70fe8f/Watersheds.dll
+28.11.2026 15:00:41.227 [VerboseDebug] [watersheds] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/watersheds_7.0.6.zip_9dcb7d70fe8f/Watersheds.dll
+28.11.2026 15:00:41.227 [VerboseDebug] [xlibfork] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/XLib Fork v1.0.44.zip_70d546b91005/xlib.dll
+28.11.2026 15:00:41.229 [VerboseDebug] [xlibfork] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/XLib Fork v1.0.44.zip_70d546b91005/xlib.dll
+28.11.2026 15:00:41.229 [VerboseDebug] [noticeboard] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/NoticeBoard_3.0.5.zip_305ba2ba9320/NoticeBoard.dll
+28.11.2026 15:00:41.230 [VerboseDebug] [noticeboard] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/NoticeBoard_3.0.5.zip_305ba2ba9320/NoticeBoard.dll
+28.11.2026 15:00:41.231 [VerboseDebug] [shearlib] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/shearlib-1.3.0.zip_5276abffb15f/vs_shearlib.dll
+28.11.2026 15:00:41.231 [VerboseDebug] [shearlib] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/shearlib-1.3.0.zip_5276abffb15f/vs_shearlib.dll
+28.11.2026 15:00:41.231 [VerboseDebug] [tabletopgames] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/TabletopGames-v4.0.1.zip_69397f47ce5e/TabletopGames.dll
+28.11.2026 15:00:41.232 [VerboseDebug] [tabletopgames] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/TabletopGames-v4.0.1.zip_69397f47ce5e/TabletopGames.dll
+28.11.2026 15:00:41.281 [VerboseDebug] Instantiate mod systems for vintagee
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 0: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 1: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 2: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 3: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 4: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:00:53.596 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 5: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:01:18.403 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/vintageengineering.json: its mod 'vintageengineering' isn't loaded
+28.11.2026 15:01:18.403 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/wildcrafttree.json: its mod 'wildcrafttree' isn't loaded
+28.11.2026 15:01:18.683 [VerboseDebug] Starting system: ErrorReporter
+28.11.2026 15:01:18.684 [VerboseDebug] Starting system: ModSystemControlPoints
+28.11.2026 15:01:18.892 [VerboseDebug] Starting system: WeatherSystemCommands
+28.11.2026 15:01:18.960 [VerboseDebug] [Notification] [RPVoiceChat] Downloading FFmpeg for this platform into /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Lib/ffmpeg/auto …
+28.11.2026 15:01:19.178 [VerboseDebug] Starting system: ModSystemCompanionsRM
+28.11.2026 15:01:19.187 [VerboseDebug] Starting system: ModSystemCatchCreature
+28.11.2026 15:01:19.193 [VerboseDebug] Starting system: ModSystemCommandHandbook
+28.11.2026 15:01:19.193 [VerboseDebug] Starting system: ModSystemCorpseReturnTeleporter
+28.11.2026 15:01:19.199 [VerboseDebug] Starting system: ModSystemClimateSpecificTraderTypes
+28.11.2026 15:01:19.231 [VerboseDebug] Starting system: VintageEModSystem
+28.11.2026 15:01:19 [Debug] [noticeboard] path db is /home/runner/work/Vintage-E/Vintage-E/data/ModData/b2fce307-aac7-4416-929e-f329738ca41b/noticeboard/noticeboard.db
+28.11.2026 15:01:21.240 [VerboseDebug] [Notification] [RPVoiceChat] FFmpeg ready: /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Lib/ffmpeg/auto/ffmpeg
+28.11.2026 15:01:58.950 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:01:58.951 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:01:58.951 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:01:58.951 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:01:59.024 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.024 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.024 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.025 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.025 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.025 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:01:59.026 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 500 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 110 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source attributes: distillation: 525 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source block drops: 6077 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source block drops (single item): 5157 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1819 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source grid: 35932 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 633 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 495 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 799 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 1423 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source placement states: 15751 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 4466 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 402 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 166 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 302 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:02:06.704 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 669 conversions
+28.11.2026 15:02:09.928 [VerboseDebug] Lang key not found: rustboundmagic:block-normal-generic-golemchest-east
+28.11.2026 15:02:09.928 [VerboseDebug] Lang key not found: rustboundmagic:block-normal-generic-golemchest-north
+28.11.2026 15:02:09.929 [VerboseDebug] Lang key not found: rustboundmagic:block-normal-generic-golemchest-south
+28.11.2026 15:02:09.929 [VerboseDebug] Lang key not found: rustboundmagic:block-normal-generic-golemchest-west

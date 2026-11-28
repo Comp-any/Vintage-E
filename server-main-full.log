@@ -1,0 +1,613 @@
+28.11.2026 15:00:34 [Notification] Server logger started.
+28.11.2026 15:00:34 [Notification] Game Version: v1.22.7 (Stable)
+28.11.2026 15:00:35 [Notification] C# Framework: .net 10.0.15
+28.11.2026 15:00:35 [Notification] Zstd Version: 1.5.7
+28.11.2026 15:00:35 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1020]
+28.11.2026 15:00:35 [Notification] CPU Cores: 4
+28.11.2026 15:00:35 [Notification] CPU: AMD EPYC 7763 64-Core Processor
+28.11.2026 15:00:35 [Notification] Available RAM: 15983 MB
+28.11.2026 15:00:35 [Event] It begins...
+28.11.2026 15:00:35 [Event] Launching server...
+28.11.2026 15:00:35 [Event] It senses...
+28.11.2026 15:00:35 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+28.11.2026 15:00:35 [Notification] Entering runphase Initialization
+28.11.2026 15:00:35 [Event] Loading configuration...
+28.11.2026 15:00:35 [Notification] Entering runphase Configuration
+28.11.2026 15:00:35 [Notification] serverconfig.json not found, creating new one
+28.11.2026 15:00:36 [Notification] Loading savegame
+28.11.2026 15:00:36 [Notification] Create new save game data. Playstyle: surviveandbuild
+28.11.2026 15:00:36 [Notification] Savegame ~/work/Vintage-E/Vintage-E/data/Saves/default.vcdbs loaded
+28.11.2026 15:00:36 [Notification] World size = 1024000 256 1024000
+28.11.2026 15:00:36 [Notification] Start discovering assets
+28.11.2026 15:00:36 [Notification] Found 2 base assets in category blocktypes
+28.11.2026 15:00:36 [Notification] Found 0 base assets in category itemtypes
+28.11.2026 15:00:36 [Notification] Found 35 base assets in category lang
+28.11.2026 15:00:36 [Notification] Found 0 base assets in category patches
+28.11.2026 15:00:36 [Notification] Found 24 base assets in category config
+28.11.2026 15:00:36 [Notification] Found 0 base assets in category worldproperties
+28.11.2026 15:00:36 [Notification] Found 1 base assets in category sounds
+28.11.2026 15:00:36 [Notification] Found 230 base assets in category shapes
+28.11.2026 15:00:36 [Notification] Found 21 base assets in category textures
+28.11.2026 15:00:36 [Notification] Found 0 base assets in category recipes
+28.11.2026 15:00:36 [Notification] Found 0 base assets in category worldgen
+28.11.2026 15:00:36 [Notification] Found 3 base assets in category entities
+28.11.2026 15:00:36 [Notification] Found 316 base assets in total
+28.11.2026 15:00:36 [Event] Building assets...
+28.11.2026 15:00:36 [Notification] Entering runphase LoadAssets
+28.11.2026 15:00:36 [Notification] Will search the following paths for mods:
+28.11.2026 15:00:36 [Notification]     ~/work/Vintage-E/Vintage-E/vs/Mods
+28.11.2026 15:00:36 [Notification]     ~/work/Vintage-E/Vintage-E/data/Mods
+28.11.2026 15:00:36 [Notification] Found 66 mods (0 disabled)
+28.11.2026 15:00:36 [Error] [configlib] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [configlib]     vsimgui@1.2.0 - Missing
+28.11.2026 15:00:36 [Error] [fagreenwich] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [fagreenwich]     facore@1.5.0 - Missing
+28.11.2026 15:00:36 [Error] [fatemplar] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [fatemplar]     facore@1.5.0 - Missing
+28.11.2026 15:00:36 [Error] [playermodellib] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [playermodellib]     overhaullib@2.0.10 - Missing
+28.11.2026 15:00:36 [Error] [vinconomy] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [vinconomy]     commercially@0.1.1 - Missing
+28.11.2026 15:00:36 [Error] [xskillsfork] Could not resolve some dependencies:
+28.11.2026 15:00:36 [Error] [xskillsfork]     vsimgui - Missing
+28.11.2026 15:00:36 [Notification] Mods, sorted by dependency: walkingstick, cbr, chiseltools, configlib, bovinae, caninae, capreolinae, elephantidae, machairodontinae, pantherinae, rhinocerotidae, hydrateordiedrate, jsonpatcheslib, millwright, overhaulliblegacycompat, primitivesurvival, prospecttogether, shelfobsessed, sortablestorage, tankardsandgoblets, translocatorengineeringredux, game, alchemy, attributerenderinglibrary, betterruins, bettertraders, bloodtrail, butchering, carryon, coinage, foodshelves, footprints, fromgoldencombs, genelib, herbarium, jaunt, knapster, petai, playermodellib, purposefulstorage, realsmoke, rpvoicechat, rustboundmagic, stonebakeoven, th3dungeon, toolsmith, vinconomy, vintagee, creative, vsroofing, survival, vsvillage, watersheds, xlibfork, em, fagreenwich, fatemplar, noticeboard, shearlib, tabletopgames, tailorsdelight, wildcraftfruit, xskillsfork, bricklayers, dressmakers, wool
+28.11.2026 15:00:41 [Notification] Instantiated 281 mod systems from 60 enabled mods
+28.11.2026 15:00:41 [Event] Starting mod 'Knapster v4.2.0' by ApacheTech Solutions...
+28.11.2026 15:00:42 [Notification] [attributerenderinglibrary] Using Harmony version: 2.4.2.0 loaded from: /home/runner/work/Vintage-E/Vintage-E/vs/Lib/0Harmony.dll
+28.11.2026 15:00:49 [Notification] CarryOn: Disabled AutoConfigLib patches.
+28.11.2026 15:00:49 [Notification] CarryOn: Harmony patches enabled.
+28.11.2026 15:00:49 [Event] started 'CarryOn' mod
+28.11.2026 15:00:49 [Notification] [RPVoiceChat] No RPVoiceChatServerConfig found, generating default one.
+28.11.2026 15:00:50 [Notification] External Origins in load order: modorigin@~/work/Vintage-E/Vintage-E/vs/assets/creative/, modorigin@~/work/Vintage-E/Vintage-E/vs/assets/survival/, mod@adventurers-walking-stick-net10_3.0.12.zip, mod@ChiseledBlockRetention-2.0.1.zip, mod@ChiselTools1.17.9.zip, mod@FotSA-Bovinae-v1.0.3.zip, mod@FotSA-Caninae-v1.1.10.zip, mod@FotSA-Capreolinae-v2.0.21.zip, mod@FotSA-Elephantidae-v1.0.23.zip, mod@FotSA-Machairodontinae-v1.1.13.zip, mod@FotSA-Pantherinae-v1.2.18.zip, mod@FotSA-Rhinocerotidae-v1.0.29.zip, mod@hydrateordiedrate_2.5.11.zip, mod@jsonpatcheslib_1.5.9.zip, mod@millwright_1.3.5.zip, mod@overhaulliblegacycompat_1.2.17.zip, mod@primitivesurvival_5.1.4.zip, mod@ProspectTogether-2.2.1.zip, mod@shelfobsessed_v2.2.2.zip, mod@sortablestorage_3.0.0.zip, mod@TankardsandGoblets_v1.4.4.zip, mod@translocatorengineeringredux_1.6.7.zip, mod@alchemy_2.1.25.zip, mod@BetterRuinsv0.6.5.zip, mod@BetterTradersv0.2.2.zip, mod@BloodTrail-v1.2.13.zip, mod@butchering_1.14.3.zip, mod@CarryOn-1.22.0_v1.14.3.zip, mod@coinage-2.4.0.zip, mod@foodshelves_3.1.1.zip, mod@Footprints-v1.2.16.zip, mod@FromGoldenCombs-1.22-v2.1.0.zip, mod@genelib_3.2.1.zip, mod@herbarium_1.4.4.zip, mod@jaunt_3.3.1.zip, mod@Knapster_v4.2.0.zip, mod@petai_v5.1.2.zip, mod@purposefulstorage_2.3.1.zip, mod@realsmoke_2.0.0.zip, mod@rpvoicechat_2.6.7.zip, mod@rustboundmagic_4.0.7.zip, mod@stonebakeoven_1.4.0.zip, mod@th3dungeon_v1.0.2.zip, mod@toolsmith_1.2.20.zip, mod@vintagee, mod@vsroofing_2.1.1.zip, mod@vsvillage_v6.1.1.zip, mod@watersheds_7.0.6.zip, mod@XLib Fork v1.0.44.zip, mod@expanded_matter-3.8.3.zip, mod@NoticeBoard_3.0.5.zip, mod@shearlib-1.3.0.zip, mod@TabletopGames-v4.0.1.zip, mod@tailors_delight-2.2.2.zip, mod@wildcraftfruit_1.5.0.zip, mod@bricklayers-3.3.4.zip, mod@dressmakers-1.8.0.zip, mod@wool-1.9.6.zip
+28.11.2026 15:00:50 [Notification] Found 1049 external assets in category blocktypes
+28.11.2026 15:00:50 [Notification] Found 845 external assets in category itemtypes
+28.11.2026 15:00:50 [Notification] Found 499 external assets in category lang
+28.11.2026 15:00:50 [Notification] Found 922 external assets in category patches
+28.11.2026 15:00:50 [Notification] Found 494 external assets in category config
+28.11.2026 15:00:50 [Notification] Found 40 external assets in category worldproperties
+28.11.2026 15:00:50 [Notification] Found 363 external assets in category sounds
+28.11.2026 15:00:50 [Notification] Found 12595 external assets in category shapes
+28.11.2026 15:00:50 [Notification] Found 7029 external assets in category textures
+28.11.2026 15:00:50 [Notification] Found 1607 external assets in category recipes
+28.11.2026 15:00:50 [Notification] Found 2240 external assets in category worldgen
+28.11.2026 15:00:50 [Notification] Found 185 external assets in category entities
+28.11.2026 15:00:50 [Notification] Found 416 external assets in category compatibility
+28.11.2026 15:00:50 [Notification] Found 2 external assets in category jsonpatches
+28.11.2026 15:00:50 [Notification] Found 1 external assets in category genetics
+28.11.2026 15:00:50 [Notification] Found 0 external assets in category skills
+28.11.2026 15:00:50 [Notification] Found 2 external assets in category effects
+28.11.2026 15:00:50 [Notification] Found 0 external assets in category effecttrigger
+28.11.2026 15:00:51 [Notification] Reloaded lang file with mod assets
+28.11.2026 15:00:51 [Event] WatershedsMod: Setting up the watershed model.
+28.11.2026 15:00:51 [Event] WatershedsMod: We may cause a harmless landform error here while Watersheds gets attached to the vintage story code.
+28.11.2026 15:00:51 [Event] Loaded mods:
+'walkingstick'	'3.0.12'	'Adventurer's Walking Stick'	'JeanPierre, SaltyWater'	'adventurers-walking-stick-net10_3.0.12.zip'
+'cbr'	'2.0.1'	'Chiseled Block Retention'	'Rythillian'	'ChiseledBlockRetention-2.0.1.zip'
+'chiseltools'	'1.17.9'	'chiseltools'	'QPTech'	'ChiselTools1.17.9.zip'
+'bovinae'	'1.0.3'	'Fauna of the Stone Age: Bovinae'	'Tenth Architect'	'FotSA-Bovinae-v1.0.3.zip'
+'caninae'	'1.1.10'	'Fauna of the Stone Age: Caninae'	'Tenth Architect'	'FotSA-Caninae-v1.1.10.zip'
+'capreolinae'	'2.0.21'	'Fauna of the Stone Age: Capreolinae'	'Tenth Architect'	'FotSA-Capreolinae-v2.0.21.zip'
+'elephantidae'	'1.0.23'	'Fauna of the Stone Age: Elephantidae'	'Tenth Architect'	'FotSA-Elephantidae-v1.0.23.zip'
+'machairodontinae'	'1.1.13'	'Fauna of the Stone Age: Machairodontinae'	'Tenth Architect'	'FotSA-Machairodontinae-v1.1.13.zip'
+'pantherinae'	'1.2.18'	'Fauna of the Stone Age: Pantherinae'	'Tenth Architect'	'FotSA-Pantherinae-v1.2.18.zip'
+'rhinocerotidae'	'1.0.29'	'Fauna of the Stone Age: Rhinocerotidae'	'Tenth Architect'	'FotSA-Rhinocerotidae-v1.0.29.zip'
+'hydrateordiedrate'	'2.5.11'	'Hydrate Or Diedrate'	'Chronolegionnaire, TheInsanityGod'	'hydrateordiedrate_2.5.11.zip'
+'jsonpatcheslib'	'1.5.9'	'JSON Patches lib'	'Maltiez'	'jsonpatcheslib_1.5.9.zip'
+'millwright'	'1.3.5'	'Millwright'	'SpearAndFang'	'millwright_1.3.5.zip'
+'overhaulliblegacycompat'	'1.2.17'	'Overhaul lib legacy compat'	'Maltiez, Alodh'	'overhaulliblegacycompat_1.2.17.zip'
+'primitivesurvival'	'5.1.4'	'Primitive Survival'	'SpearAndFang'	'primitivesurvival_5.1.4.zip'
+'prospecttogether'	'2.2.1'	'ProspectTogether'	'Wooza'	'ProspectTogether-2.2.1.zip'
+'shelfobsessed'	'2.2.2'	'Shelf Obsessed'	'unHallowed'	'shelfobsessed_v2.2.2.zip'
+'sortablestorage'	'3.0.0'	'Sortable Storage'	'SpearAndFang'	'sortablestorage_3.0.0.zip'
+'tankardsandgoblets'	'1.4.4'	'Tankards, Goblets and More!'	'Emblazing'	'TankardsandGoblets_v1.4.4.zip'
+'translocatorengineeringredux'	'1.6.7'	'Translocator Engineering Redux'	'goxmeor'	'translocatorengineeringredux_1.6.7.zip'
+'game'	'1.22.7'	'Essentials'	'Tyron'	'VSEssentials.dll'
+'alchemy'	'2.1.25'	'Alchemy'	'Llama3013'	'alchemy_2.1.25.zip'
+'attributerenderinglibrary'	'3.2.0'	'Attribute Rendering Library'	'Craluminum2413 (Dana), Nanotect, BowlSoldier'	'AttributeRenderingLibrary-v3.2.0.zip'
+'betterruins'	'0.6.5'	'BetterRuins'	'NiclAss'	'BetterRuinsv0.6.5.zip'
+'bettertraders'	'0.2.2'	'BetterTraders'	'NiclAss'	'BetterTradersv0.2.2.zip'
+'bloodtrail'	'1.2.13'	'BloodTrail'	'Aylor222'	'BloodTrail-v1.2.13.zip'
+'butchering'	'1.14.3'	'Butchering'	'G3rste, CaptainOats'	'butchering_1.14.3.zip'
+'carryon'	'1.14.3'	'Carry On'	'copygirl, NerdScurvy'	'CarryOn-1.22.0_v1.14.3.zip'
+'coinage'	'2.4.0'	'Coinage'	'xel'	'coinage-2.4.0.zip'
+'foodshelves'	'3.1.1'	'FoodShelves'	'SONZ-INA'	'foodshelves_3.1.1.zip'
+'footprints'	'1.2.16'	'Footprints'	'Aylor222'	'Footprints-v1.2.16.zip'
+'fromgoldencombs'	'2.1.0'	'From Golden Combs'	'Vinter Nacht'	'FromGoldenCombs-1.22-v2.1.0.zip'
+'genelib'	'3.2.1'	'Genelib'	'sekelsta'	'genelib_3.2.1.zip'
+'herbarium'	'1.4.4'	'Herbarium'	'gabb, pizza2004, CATASTEROID'	'herbarium_1.4.4.zip'
+'jaunt'	'3.3.1'	'Jaunt: Extended Riding System'	'safwyl, sekelsta, Shintharo12, Freakyuser396, dinolord919'	'jaunt_3.3.1.zip'
+'knapster'	'4.2.0'	'Knapster'	'ApacheTech Solutions'	'Knapster_v4.2.0.zip'
+'petai'	'5.1.2'	'Pet AI'	'G3rste'	'petai_v5.1.2.zip'
+'purposefulstorage'	'2.3.1'	'PurposefulStorage'	'SONZ-INA'	'purposefulstorage_2.3.1.zip'
+'realsmoke'	'2.0.0'	'Real Smoke'	'XyrVexus'	'realsmoke_2.0.0.zip'
+'rpvoicechat'	'2.6.7'	'RP Voice Chat'	'Ridderrasmus, Purplep_, Dmitry221060, Nixie, RodinPandarex'	'rpvoicechat_2.6.7.zip'
+'rustboundmagic'	'4.0.7'	'Rustbound Magic'	'Vies'	'rustboundmagic_4.0.7.zip'
+'stonebakeoven'	'1.4.0'	'Stone Bake Oven'	'Captain Oats, G3rste'	'stonebakeoven_1.4.0.zip'
+'th3dungeon'	'1.0.2'	'Th3Dungeon'	'Th3Dilli, NiclAss, Dampus, StAdrian, Ogdred'	'th3dungeon_v1.0.2.zip'
+'toolsmith'	'1.2.20'	'Toolsmith'	'Jon'	'toolsmith_1.2.20.zip'
+'vintagee'	'1.29.6'	'Vintage-E'	'demonic69'	'vintagee'
+'creative'	'1.22.7'	'Creative Mode'	'Tyron'	'VSCreativeMod.dll'
+'vsroofing'	'2.1.1'	'VS Roofing Mod'	'tui_smuggler'	'vsroofing_2.1.1.zip'
+'survival'	'1.22.7'	'Survival Mode'	'Tyron'	'VSSurvivalMod.dll'
+'vsvillage'	'6.1.1'	'VS Village'	'G3rste, Kareener, Roushk, Mira Leaps'	'vsvillage_v6.1.1.zip'
+'watersheds'	'7.0.6'	'Algernons Watersheds'	'Algernon'	'watersheds_7.0.6.zip'
+'xlibfork'	'1.0.44'	'XLib Fork'	'Xandu, El_Neuman, RazorBlade23'	'XLib Fork v1.0.44.zip'
+'em'	'3.8.3'	'Expanded Matter'	'Tels, Phiwa'	'expanded_matter-3.8.3.zip'
+'noticeboard'	'3.0.5'	'Notice Board'	'propaneko'	'NoticeBoard_3.0.5.zip'
+'shearlib'	'1.3.0'	'ShearLib'	'Catasteroid, Tels, Phiwa'	'shearlib-1.3.0.zip'
+'tabletopgames'	'4.0.1'	'Tabletop Games'	'DanaCraluminum'	'TabletopGames-v4.0.1.zip'
+'tailorsdelight'	'2.2.2'	'Tailor's Delight'	'Tels, Phiwa'	'tailors_delight-2.2.2.zip'
+'wildcraftfruit'	'1.5.0'	'Wildcraft: Fruits and Nuts'	'gabb (code), Ледяная Соня (textures, models), CATASTEROID (some assets), L33tmaan (meal fixes)'	'wildcraftfruit_1.5.0.zip'
+'bricklayers'	'3.3.4'	'Bricklayers'	'Tels, Phiwa'	'bricklayers-3.3.4.zip'
+'dressmakers'	'1.8.0'	'Dressmakers'	'Tels, Phiwa'	'dressmakers-1.8.0.zip'
+'wool'	'1.9.6'	'Wool & More'	'Tels, Phiwa'	'wool-1.9.6.zip'
+28.11.2026 15:00:51 [Notification] [OverhaullibLegacyCompat] Patching EntityPlayer.LightHsv getter for wearable lights.
+28.11.2026 15:00:51 [Event] started 'Sortable Storage' mod
+28.11.2026 15:00:51 [Notification] [Alchemy] Combat Overhaul weapon coating compatibility enabled
+28.11.2026 15:00:51 [Event] [attributerenderinglibrary] started 'Attribute Rendering Library' mod
+28.11.2026 15:00:51 [Notification] No Mod Config specified. Falling back to default settings
+28.11.2026 15:00:51 [Notification] Generating new client config.
+28.11.2026 15:00:51 [Notification] Generating new server config.
+28.11.2026 15:00:51 [Notification] nomodconfig
+28.11.2026 15:00:51 [Warning] [jaunt] Missing config! Using default.
+28.11.2026 15:00:51 [Warning] [jaunt] Missing config version! Using default.
+28.11.2026 15:00:51 [Warning] [jaunt] Config outdated, migrating from version 0.0.0 to version 3.3.1
+28.11.2026 15:00:51 [Notification] No Mod Config specified. Falling back to default settings
+28.11.2026 15:00:53 [Event] [tabletopgames] started 'Tabletop Games' mod
+28.11.2026 15:00:53 [Notification] [vintagee] Vintage-E: matter tools: hooked the recipe ingredient checks, so they count as the game's tools in recipes.
+28.11.2026 15:00:53 [Notification] Compatibility lib: 117 assets added, 0 assets replaced.
+28.11.2026 15:00:55 [Notification] JsonPatch Loader: 6993 patches total, successfully applied 7004 patches, unmet conditions on 2386 patches, no errors
+28.11.2026 15:00:55 [Event] 1 genome types loaded
+28.11.2026 15:00:55 [Notification] [vintagee] Expansion: Project Expansion's tiers are on (1 stand-in recipes for when they're off taken out).
+28.11.2026 15:00:55 [Event] [xlibfork] Initialize skills
+28.11.2026 15:00:55 [Event] [xlibfork] Registered 0 skills (0 disabled) and 0 abilities (0 disabled).
+28.11.2026 15:00:55 [Event] [xlibfork] Initialize effects
+28.11.2026 15:00:55 [Event] [xlibfork] Registered 29 effects and 0 effect triggers.
+28.11.2026 15:00:57 [Event] It remembers...
+28.11.2026 15:01:03 [Notification] Loaded 16363 unique items
+28.11.2026 15:01:03 [Event] All that came before...
+28.11.2026 15:01:09 [Notification] Loaded 36515 unique blocks
+28.11.2026 15:01:11 [Notification] Loaded 1992 unique entitiess
+28.11.2026 15:01:11 [Notification] BlockLoader: Entities, Blocks and Items loaded
+28.11.2026 15:01:11 [Event] Remapping blocks and items...
+28.11.2026 15:01:11 [Event] 66 cooking recipes loaded
+28.11.2026 15:01:11 [Event] Taste and smell...
+28.11.2026 15:01:11 [Event] 9 metal alloys loaded
+28.11.2026 15:01:11 [Event] Glimmers in the soil...
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-battlehammerhead-steel in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-battlehammerhead-steel' contains an ingredient that cannot be resolved: Item code armory:part-battlehammerhead-steel
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-polehammerhead-steel in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-polehammerhead-steel' contains an ingredient that cannot be resolved: Item code armory:part-polehammerhead-steel
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-warhammerhead-steel in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-warhammerhead-steel' contains an ingredient that cannot be resolved: Item code armory:part-warhammerhead-steel
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-armingsword-iron in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-armingsword-iron' contains an ingredient that cannot be resolved: Item code armory:part-armingsword-iron
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-armingsword-meteoriciron in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-armingsword-meteoriciron' contains an ingredient that cannot be resolved: Item code armory:part-armingsword-meteoriciron
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-armingsword-steel in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-armingsword-steel' contains an ingredient that cannot be resolved: Item code armory:part-armingsword-steel
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-pikehead-iron in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-pikehead-iron' contains an ingredient that cannot be resolved: Item code armory:part-pikehead-iron
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-pikehead-meteoriciron in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-pikehead-meteoriciron' contains an ingredient that cannot be resolved: Item code armory:part-pikehead-meteoriciron
+28.11.2026 15:01:13 [Warning] Failed resolving crafting recipe ingredient with code armory:part-pikehead-steel in Grid recipe
+28.11.2026 15:01:13 [Error] Grid Recipe with output 'armory:part-pikehead-steel' contains an ingredient that cannot be resolved: Item code armory:part-pikehead-steel
+28.11.2026 15:01:15 [Event] 7952 grid recipes loaded from 1147 files, failed to resolve 9 recipes
+28.11.2026 15:01:15 [Event] Grand inventions...
+28.11.2026 15:01:15 [Warning] Smithing recipe with output walkingstick:axehead-shepherds-iron has no code. For 1.23 all smithing recipes need to have a unique, unchanging code
+28.11.2026 15:01:15 [Warning] Smithing recipe with output walkingstick:hiddenblade-head-iron has no code. For 1.23 all smithing recipes need to have a unique, unchanging code
+28.11.2026 15:01:15 [Event] 84 smithing recipes loaded from 83 files
+28.11.2026 15:01:15 [Event] Burning sparks...
+28.11.2026 15:01:15 [Event] 112 clay forming recipes loaded from 114 files
+28.11.2026 15:01:15 [Event] Molded forms...
+28.11.2026 15:01:15 [Event] 102 knapping recipes loaded from 104 files
+28.11.2026 15:01:15 [Event] Simple tools...
+28.11.2026 15:01:15 [Warning] Failed resolving a blocks itemdrop or smeltedstack with code fromgoldencombs:langstrothside-veryaged in RecipeLoader
+28.11.2026 15:01:15 [Event] 665 barrel recipe recipes loaded from 138 files, failed to resolve 1 recipes
+28.11.2026 15:01:15 [Notification] Tags registry was locked.
+28.11.2026 15:01:15 [Notification] Entering runphase AssetsFinalize
+28.11.2026 15:01:15 [Notification] [OverhaullibLegacyCompat] Enabled vanilla grinding wheel sharpening for 266 weapon items; added Buffable to 187 missing items.
+28.11.2026 15:01:17 [Notification] [VsVillage] BuildingCatalog loaded 15 schematics (0 rejected, 0 skipped by prefix). Small=3, Medium=8, Large=4.
+28.11.2026 15:01:17 [Event] [xlibfork] Forcing cross-mod skill merges...
+28.11.2026 15:01:18 [Notification] [vintagee] Loaded 140 EMC base value rules and 270 last-resort rules from 6 file(s): vintagee:config/vintagee-emc.json, vintagee:config/vintagee-emc-compat/butchering.json, vintagee:config/vintagee-emc-compat/em.json, vintagee:config/vintagee-emc-compat/fromgoldencombs.json, vintagee:config/vintagee-emc-compat/primitivesurvival.json, vintagee:config/vintagee-emc-compat/wildcraftfruit.json
+28.11.2026 15:01:18 [Notification] [vintagee] EMC: 2 compatibility file(s) not loaded: Vintage Engineering (vintageengineering isn't loaded), Wildcraft: Trees and Shrubs (wildcrafttree isn't loaded)
+28.11.2026 15:01:18 [Notification] [vintagee] Look: players get New unless they pick their own (.vintagee).
+28.11.2026 15:01:18 [Notification] [vintagee] Crafting methods: Both (0 item properties and 0 recipes switched off).
+28.11.2026 15:01:18 [Notification] [vintagee] Original look on: 0 new models, swapped 714 textures on 253 blocks/items and 6 entity types.
+28.11.2026 15:01:18 [Notification] [vintagee] New look on: 177 new models, swapped 827 textures on 284 blocks/items and 2 entity types.
+28.11.2026 15:01:18 [Event] Server assets loaded, parsed, registered and finalized
+28.11.2026 15:01:18 [Event] Initialising systems...
+28.11.2026 15:01:18 [Notification] Entering runphase LoadGamePre
+28.11.2026 15:01:18 [Notification] ProspectTogetherServer: non-existant modconfig at 'ModConfig/ProspectTogetherServer.json', creating default...
+28.11.2026 15:01:18 [Notification] Reloaded 19 weather patterns, 5 wind patterns and 5 weather events
+28.11.2026 15:01:18 [Notification] [coinage] Found 0 coins and 0 shapes in the database
+28.11.2026 15:01:18 [Notification] [RPVoiceChat] Downloading FFmpeg for this platform into /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Lib/ffmpeg/auto …
+28.11.2026 15:01:19 [Notification] [RPVoiceChat] Launching NativeTCP server
+28.11.2026 15:01:19 [Notification] [RPVoiceChat] NativeTCP server started
+28.11.2026 15:01:19 [Notification] Started 227 systems on Server:
+28.11.2026 15:01:19 [Notification]     Mod 'Knapster_v4.2.0.zip' (knapster):
+28.11.2026 15:01:19 [Notification]         Knapster.Program
+28.11.2026 15:01:19 [Notification]         Knapster.Features.ModMenu.Systems.KnapsterAdminModMenu
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyTilling.Systems.EasyTillingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasySmithing.Systems.EasySmithingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyPressing.Systems.EasyPressingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyPanning.Systems.EasyPanningServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyKnapping.Systems.EasyKnappingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyHarvesting.Systems.EasyHarvestingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyGrinding.Systems.EasyGrindingServer
+28.11.2026 15:01:19 [Notification]         Knapster.Features.EasyClayForming.Systems.EasyClayFormingServer
+28.11.2026 15:01:19 [Notification]     Mod 'VSEssentials.dll' (game):
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.Core
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenSnowLayer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.EntityPartitioning
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ErrorReporter
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenTerraPostProcess
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ModCompatiblityUtil
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.NoObf.ModJsonPatchLoader
+28.11.2026 15:01:19 [Notification]         FluffyClouds.FluffyCloudsModSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.Systems.ModSystemTfEditFromAttributes
+28.11.2026 15:01:19 [Notification]         Vintagestory.Essentials.PathfindSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.Essentials.PathFindDebug
+28.11.2026 15:01:19 [Notification]         Vintagestory.Essentials.PathfindingAsync
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.JsonExport
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ModBasicBlocksLoader
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenMaps
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenRockStrataNew
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenHotSprings
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenCreatures
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ModSystemWorldGenStructures
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemItemRendererOptimizer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.AiRuntimeConfig
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSyncHarvestableDropsToClient
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemEmotes
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.LeafBlockDecay
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.POIRegistry
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.RoomRegistry
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.WeatherSystemServer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.SystemRemotePlayerTracking
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.WorldMapManager
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenDeposits
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.NoObf.ModRegistryObjectTypeLoader
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.LoadColorMaps
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenCaves
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenStructures
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.WgenCommands
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenBlockLayers
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenPonds
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ClothManager
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenStructuresPosPass
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenVegetationAndPatches
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenRivulets
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenLightSurvival
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.CollectibleBuffDebug
+28.11.2026 15:01:19 [Notification]     Mod 'VSSurvivalMod.dll' (survival):
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.SurvivalCoreSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.Systems.StoryLockableDoor
+28.11.2026 15:01:19 [Notification]         Vintagestory.Client.NoObf.StoryGenFailedSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.UpgradeTasks
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ChiselBlockBulkSetMaterial
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ModSystemDetailModeSync
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.NpcControl
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.ModSystemTiledDungeons
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemExplosionAffectedStability
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.MyceliumSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModsystemButterflySpawnCondsExtra
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemFishInstaFlee
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.FishingSupportModSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemGliding
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSnowShoveling
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSubTongsDurability
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSwoopDev
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.Timeswitch
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ClutterBookshelfUtil
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ScreenshakeToClientModSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemResoArchiveCommands
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.StoryStructuresSpawnConditions
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemNPCHairStyling
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSkinnableAdditions
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemVillagerDebug
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemAuction
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemBlockReinforcement
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.Core
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemBoatingSoundAndRatlineStamina
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.CharacterSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.CustomSpawnConditions
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.VariablesModSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModsystemElevator
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ActivityModSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ActivityEditorSystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemFarming
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemTutorial
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.HeldItemMouseInputHandler
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemNightVision
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.TobiasTeleporter
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModJournal
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.LiquidItemStackRenderer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemStructureLocator
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModLootRandomizer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemEntityOwnership
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemRifts
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemRiftWeather
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSleeping
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSupportBeamPlacer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.TeleporterManager
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModTemperature
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.SystemTemporalStability
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.TemporalStabilityEffects
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemWearableStats
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemEditableBook
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.Mechanics.ModSystemWindTurbulence
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.Mechanics.MechanicalPowerMod
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenDungeons
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.GenStoryStructures
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.WgenCommandsExt
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenDevastationLayer
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.RecipeRegistrySystem
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.RecipeLoader
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemFishDepletion
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemWormGrunting
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemFireFromLightning
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemOreMap
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemSnowballs
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.HumanoidOutfits
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.ModSystemDevastationEffects
+28.11.2026 15:01:19 [Notification]         Vintagestory.GameContent.DisableRecipeRegisteringSystem
+28.11.2026 15:01:19 [Notification]     Mod 'watersheds_7.0.6.zip' (watersheds):
+28.11.2026 15:01:19 [Notification]         Watersheds.WatershedsMod
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.Terrain.WatershedsGenTerra
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.Water.StreamWaterCache
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.GenMapsReplacement.WatershedsGenMaps
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.DecorationPlacement.GenStreamWater
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.DecorationPlacement.GenStreamCleanupAndBedLayer
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.DecorationPlacement.GenStreamBankDecoration
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.DecorationPlacement.GenStreamBedDecoration
+28.11.2026 15:01:19 [Notification]         Watersheds.WorldGen.DecorationPlacement.GenStreamFish
+28.11.2026 15:01:19 [Notification]     Mod 'VSCreativeMod.dll' (creative):
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.Core
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.WorldEdit.WorldEdit
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenBlockLayersFlat
+28.11.2026 15:01:19 [Notification]         Vintagestory.ServerMods.GenLightCreative
+28.11.2026 15:01:19 [Notification]     Mod 'jsonpatcheslib_1.5.9.zip' (jsonpatcheslib):
+28.11.2026 15:01:19 [Notification]         JsonPatchLib.JsonPatchLibSystem
+28.11.2026 15:01:19 [Notification]     Mod 'adventurers-walking-stick-net10_3.0.12.zip' (walkingstick):
+28.11.2026 15:01:19 [Notification]         WalkingStick.WalkingStickModSystem
+28.11.2026 15:01:19 [Notification]         WalkingStick.WalkingStick
+28.11.2026 15:01:19 [Notification]     Mod 'ChiselTools1.17.9.zip' (chiseltools):
+28.11.2026 15:01:19 [Notification]         chisel.src.ChiselToolLoader
+28.11.2026 15:01:19 [Notification]     Mod 'hydrateordiedrate_2.5.11.zip' (hydrateordiedrate):
+28.11.2026 15:01:19 [Notification]         HydrateOrDiedrate.Hydration.DrinkingInteractionModSystem
+28.11.2026 15:01:19 [Notification]         HydrateOrDiedrate.HydrateOrDiedrateModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'millwright_1.3.5.zip' (millwright):
+28.11.2026 15:01:19 [Notification]         Millwright.ModSystem.MillwrightSystem
+28.11.2026 15:01:19 [Notification]     Mod 'overhaulliblegacycompat_1.2.17.zip' (overhaulliblegacycompat):
+28.11.2026 15:01:19 [Notification]         CombatOverhaul.FueledItemSystem
+28.11.2026 15:01:19 [Notification]         CombatOverhaul.LogStuff
+28.11.2026 15:01:19 [Notification]         CombatOverhaul.CombatOverhaulSystem
+28.11.2026 15:01:19 [Notification]         CombatOverhaul.CombatOverhaulAnimationsSystem
+28.11.2026 15:01:19 [Notification]         CombatOverhaul.WeaponBuffs.WeaponBuffSystem
+28.11.2026 15:01:19 [Notification]     Mod 'primitivesurvival_5.1.4.zip' (primitivesurvival):
+28.11.2026 15:01:19 [Notification]         PrimitiveSurvival.ModSystem.PrimitiveSurvivalSystem
+28.11.2026 15:01:19 [Notification]         PrimitiveSurvival.ModSystem.TreeHollows
+28.11.2026 15:01:19 [Notification]     Mod 'ProspectTogether-2.2.1.zip' (prospecttogether):
+28.11.2026 15:01:19 [Notification]         ProspectTogether.ProspectTogetherModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'sortablestorage_3.0.0.zip' (sortablestorage):
+28.11.2026 15:01:19 [Notification]         SortableStorage.ModSystem.SortableStorageSystem
+28.11.2026 15:01:19 [Notification]     Mod 'translocatorengineeringredux_1.6.7.zip' (translocatorengineeringredux):
+28.11.2026 15:01:19 [Notification]         TranslocatorEngineering.ModSystem.TranslocatorEngineeringMod
+28.11.2026 15:01:19 [Notification]     Mod 'alchemy_2.1.25.zip' (alchemy):
+28.11.2026 15:01:19 [Notification]         Alchemy.AlchemyMod
+28.11.2026 15:01:19 [Notification]         Alchemy.LiquidMigrationCommands
+28.11.2026 15:01:19 [Notification]     Mod 'AttributeRenderingLibrary-v3.2.0.zip' (attributerenderinglibrary):
+28.11.2026 15:01:19 [Notification]         AttributeRenderingLibrary.Core
+28.11.2026 15:01:19 [Notification]         AttributeRenderingLibrary.Systems.BehaviorPrioritySystem
+28.11.2026 15:01:19 [Notification]         AttributeRenderingLibrary.Systems.CollectibleAttributeCache
+28.11.2026 15:01:19 [Notification]         AttributeRenderingLibrary.Systems.Creativestacks.VariantLoader
+28.11.2026 15:01:19 [Notification]     Mod 'BloodTrail-v1.2.13.zip' (bloodtrail):
+28.11.2026 15:01:19 [Notification]         BloodTrail.Core
+28.11.2026 15:01:19 [Notification]     Mod 'butchering_1.14.3.zip' (butchering):
+28.11.2026 15:01:19 [Notification]         Butchering.src.system.ButcheringSystem
+28.11.2026 15:01:19 [Notification]     Mod 'CarryOn-1.22.0_v1.14.3.zip' (carryon):
+28.11.2026 15:01:19 [Notification]         CarryOn.CarrySystem
+28.11.2026 15:01:19 [Notification]     Mod 'coinage-2.4.0.zip' (coinage):
+28.11.2026 15:01:19 [Notification]         Coinage.CoinageModSystem
+28.11.2026 15:01:19 [Notification]         Coinage.Systems.CoinageCommandSystem
+28.11.2026 15:01:19 [Notification]         Coinage.Systems.CoinagePatchSystem
+28.11.2026 15:01:19 [Notification]     Mod 'foodshelves_3.1.1.zip' (foodshelves):
+28.11.2026 15:01:19 [Notification]         FoodShelves.Core
+28.11.2026 15:01:19 [Notification]     Mod 'Footprints-v1.2.16.zip' (footprints):
+28.11.2026 15:01:19 [Notification]         Core
+28.11.2026 15:01:19 [Notification]         Footprints.src.managers.FootprintRegistry
+28.11.2026 15:01:19 [Notification]     Mod 'FromGoldenCombs-1.22-v2.1.0.zip' (fromgoldencombs):
+28.11.2026 15:01:19 [Notification]         FromGoldenCombs.FromGoldenCombs
+28.11.2026 15:01:19 [Notification]         FromGoldenCombs.Util.HarmonyPatches.FGCHarmonySystem
+28.11.2026 15:01:19 [Notification]         FromGoldenCombs.RoamingBees.RoamingBeesModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'genelib_3.2.1.zip' (genelib):
+28.11.2026 15:01:19 [Notification]         Genelib.GenelibSystem
+28.11.2026 15:01:19 [Notification]         Genelib.JsonTweakingSystem
+28.11.2026 15:01:19 [Notification]     Mod 'herbarium_1.4.4.zip' (herbarium):
+28.11.2026 15:01:19 [Notification]         herbarium.Herbarium
+28.11.2026 15:01:19 [Notification]     Mod 'jaunt_3.3.1.zip' (jaunt):
+28.11.2026 15:01:19 [Notification]         Jaunt.JauntModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'petai_v5.1.2.zip' (petai):
+28.11.2026 15:01:19 [Notification]         PetAI.PetAI
+28.11.2026 15:01:19 [Notification]     Mod 'purposefulstorage_2.3.1.zip' (purposefulstorage):
+28.11.2026 15:01:19 [Notification]         PurposefulStorage.Core
+28.11.2026 15:01:19 [Notification]     Mod 'realsmoke_2.0.0.zip' (realsmoke):
+28.11.2026 15:01:19 [Notification]         RealSmoke.ModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'rpvoicechat_2.6.7.zip' (rpvoicechat):
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.PrinterSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioMicCaptureSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioProgramBroadcastSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioReceiverReceptionSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioRfReceptionSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioTalkieTransmissionSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.RadioVoiceRoutingSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.TelephoneVoiceRoutingSystem
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.Systems.WireNetworkPersistence
+28.11.2026 15:01:19 [Notification]         RPVoiceChat.RPVoiceChatServer
+28.11.2026 15:01:19 [Notification]     Mod 'rustboundmagic_4.0.7.zip' (rustboundmagic):
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.RustboundMagic
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.NetworkHandlerRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemCompanionsRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemElementalDamageModifiersRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemGatewaysRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemRiftsRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemRitualsRM
+28.11.2026 15:01:19 [Notification]         rustboundmagic.src.system.modsystems.ModSystemWearableMagicStatsRM
+28.11.2026 15:01:19 [Notification]     Mod 'stonebakeoven_1.4.0.zip' (stonebakeoven):
+28.11.2026 15:01:19 [Notification]         StoneBakeOven.OatsOven
+28.11.2026 15:01:19 [Notification]     Mod 'toolsmith_1.2.20.zip' (toolsmith):
+28.11.2026 15:01:19 [Notification]         Toolsmith.ToolsmithModSystem
+28.11.2026 15:01:19 [Notification]         Toolsmith.RecipeRegisterModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'vintagee' (vintagee):
+28.11.2026 15:01:19 [Notification]         VintageE.ExpansionTiers
+28.11.2026 15:01:19 [Notification]         VintageE.VintageEModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'vsroofing_2.1.1.zip' (vsroofing):
+28.11.2026 15:01:19 [Notification]         VSRoofing.VSRoofingModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'vsvillage_v6.1.1.zip' (vsvillage):
+28.11.2026 15:01:19 [Notification]         VsVillage.BuildingCatalog
+28.11.2026 15:01:19 [Notification]         VsVillage.BuildingMarkerNetwork
+28.11.2026 15:01:19 [Notification]         VsVillage.TravellingTraderManager
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageCommands
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageHousing
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageManager
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageResidents
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageStrays
+28.11.2026 15:01:19 [Notification]         VsVillage.VsVillage
+28.11.2026 15:01:19 [Notification]         VsVillage.VillageGenerator
+28.11.2026 15:01:19 [Notification]         VsVillage.ChiseledBlockLeniencySystem
+28.11.2026 15:01:19 [Notification]     Mod 'NoticeBoard_3.0.5.zip' (noticeboard):
+28.11.2026 15:01:19 [Notification]         NoticeBoard.NoticeBoardModSystem
+28.11.2026 15:01:19 [Notification]     Mod 'shearlib-1.3.0.zip' (shearlib):
+28.11.2026 15:01:19 [Notification]         ShearLib.Core
+28.11.2026 15:01:19 [Notification]     Mod 'TabletopGames-v4.0.1.zip' (tabletopgames):
+28.11.2026 15:01:19 [Notification]         TabletopGames.Core
+28.11.2026 15:01:19 [Notification]         TabletopGames.Network.CombineCardsNetwork
+28.11.2026 15:01:19 [Notification]         TabletopGames.Network.ShuffleActionsNetwork
+28.11.2026 15:01:19 [Notification]     Mod 'XLib Fork v1.0.44.zip' (xlibfork):
+28.11.2026 15:01:19 [Notification]         XLib.XLeveling.XLeveling
+28.11.2026 15:01:19 [Notification]         XLib.XEffects.XEffectsSystem
+28.11.2026 15:01:19 [Event] 32 traits loaded from 2 files
+28.11.2026 15:01:19 [Event] 7 classes loaded from 2 files
+28.11.2026 15:01:21 [Notification] [RPVoiceChat] FFmpeg ready: /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/rpvoicechat_2.6.7.zip_fcc33bd151e4/Lib/ffmpeg/auto/ffmpeg
+28.11.2026 15:01:23 [Event] [rustboundmagic] Leyline essence gateways...
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-black-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-black-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-blue-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-blue-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-brown-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-brown-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-gold-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-gold-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-green-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-green-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-greenblue-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-greenblue-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-lapislazuli-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-lapislazuli-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-malachite-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-malachite-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-orange-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-orange-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-pink-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-pink-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-purple-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-purple-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-red-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-red-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-redbrown-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-redbrown-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-white-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-white-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-yellow-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-yellow-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-black-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-black-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-blue-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-blue-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-brown-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-brown-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-gold-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-gold-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-green-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-green-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-greenblue-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-greenblue-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-lapislazuli-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-lapislazuli-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-malachite-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-malachite-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-orange-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-orange-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-pink-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-pink-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-purple-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-purple-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-red-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-red-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-redbrown-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-redbrown-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-white-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-white-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-clear-yellow-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:glazedmug-burnt-milky-yellow-checker, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-lavender-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-paleblue-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-palegreen-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-palered-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-peach-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-sunflower-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.2 for bricklayers:coloredcup-burnt-white-plain-plain, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:coloredmug-burnt-blue, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:coloredmug-burnt-fire, setting drink portion size to capacity.
+28.11.2026 15:01:26 [Warning] Drink portion size 1 is greater than capacity 0.4 for bricklayers:coloredmug-burnt-red, setting drink portion size to capacity.
+28.11.2026 15:01:29 [Notification] Server map set
+28.11.2026 15:01:29 [Event] A world unbroken...
+28.11.2026 15:01:29 [Notification] Entering runphase GameReady
+28.11.2026 15:01:29 [Notification] Entering runphase WorldReady
+28.11.2026 15:01:29 [Event] The center unfolding...
+28.11.2026 15:01:29 [Event] Starting world generators...
+28.11.2026 15:01:36 [Notification] Reloaded 35 tree generators
+28.11.2026 15:01:37 [Warning] Block patch Nr. 199: Unable to resolve block with code wildcraftfruit:crop-sugarcane-11. Will ignore.
+28.11.2026 15:01:37 [Event] Loading 7x7x8 spawn chunks...
+28.11.2026 15:01:37 [Event] 0% (49 in queue)
+28.11.2026 15:01:37 [Event] The carved mountains...
+28.11.2026 15:01:41 [Notification] Watersheds time between launch and first chunk generation: 22241ms
+28.11.2026 15:01:42 [Event] 0% (49 in queue)
+28.11.2026 15:01:42 [Event] The rolling hills...
+28.11.2026 15:01:51 [Event] 0% (81 in queue)
+28.11.2026 15:01:51 [Event] The sheer cliffs...
+28.11.2026 15:01:53 [Event] 0% (113 in queue)
+28.11.2026 15:01:53 [Event] The endless plains...
+28.11.2026 15:01:54 [Event] 0% (144 in queue)
+28.11.2026 15:01:54 [Event] The winter snows...
+28.11.2026 15:01:56 [Event] 0% (170 in queue)
+28.11.2026 15:01:56 [Event] And scorching deserts...
+28.11.2026 15:01:58 [Event] 0% (180 in queue)
+28.11.2026 15:01:58 [Event] Spring waters...
+28.11.2026 15:01:58 [Warning] Block schematic file game:worldgen/schematics/trader/forest/hut5-agr.json uses items that could no longer be found. These will turn into unknown items! (affected: game:seeds-bellpepper)
+28.11.2026 15:01:58 [Event] Begin game ticking...
+28.11.2026 15:01:58 [Event] ... it calls to you
+28.11.2026 15:01:58 [Notification] Entering runphase RunGame
+28.11.2026 15:02:01 [Notification] [vintagee] EMC: 114 traders price 1131 different items; 823 of them already have a value, giving 34.61 EMC per unit of trader currency (median).
+28.11.2026 15:02:06 [Notification] [vintagee] EMC mapped (server start) in 7992 ms: 44707 valued collectibles (2571 base, 30064 from recipes/processing, 3563 inferred backwards), 75405 conversions from 23 sources.
+28.11.2026 15:02:06 [Notification] [vintagee] EMC: items with no recipe path: 1547 valued by relativeValues rules, 295 from trader prices, 2480 from a variant that only looks or sits differently, 0 other mods' variants of base-game families, 78 as fuel, 27 as food, 2550 guessed from other variants, 1532 from defaultValues, 0 got the configured FallbackValue.
+28.11.2026 15:02:06 [Notification] [vintagee] EMC: compatibility values in use for Butchering (81 items), From Golden Combs (1400 items), Primitive Survival (105 items), Wildcraft: Fruits and Nuts (484 items). /emc compat lists every compatibility file and can switch them off.
+28.11.2026 15:02:06 [Notification] [vintagee] EMC: 1650 blocks/items hold contents or keep a material (233 item only, 1417 item + contents, 0 item price only); 148 have material-specific values.
+28.11.2026 15:02:06 [Notification] [vintagee] EMC coverage: 23119 of 25114 blocks/items in the creative inventory have a value (92.1%).
+28.11.2026 15:02:07 [Notification] [vintagee] EMC: 1995 without a value, by family: rustboundmagic:toolstaff (396), rustboundmagic:grimoire (246), rustboundmagic:toolspellscroll (246), rustboundmagic:armorbody (108), rustboundmagic:armorhead (108), rustboundmagic:armorlegs (108), rustboundmagic:itementityfamiliar (69), rustboundmagic:spellcipherempty (33), rustboundmagic:magicstationancientmarker (32), rustboundmagic:magicstationancientmonolith (32), rustboundmagic:magicstationancientpylon (32), rustboundmagic:magicstationancientspire (32), chiseltools:halfcreativelight (29), xlib:skillbook (29), rustboundmagic:summonedobject (23). Full list: /home/runner/work/Vintage-E/Vintage-E/data/ModData/vintagee/emc-missing.csv. Give them values in ModConfig/vintagee.json (BaseValues) or a config/vintagee-emc.json asset.
+28.11.2026 15:02:08 [Notification] [vintagee] EMC check-up: 7 thing(s) worth fixing. /emc diagnose lists them with their fixes.
+28.11.2026 15:02:11 [Notification] [vintagee] EMC values written to /home/runner/work/Vintage-E/Vintage-E/data/ModData/vintagee/emc-values.csv
+28.11.2026 15:02:11 [Notification] [vintagee] EMC: 64 items sit in self-cheapening recipe loops and keep their first value (0 of them only settled that way at the end); 0 had to be dropped.
+28.11.2026 15:02:11 [Notification] [vintagee] EMC: 10 value loops keep items from getting a value (each is only made from the next): game:metalplate-copper -> game:shingleblock-copper -> game:metalplate-copper | rustboundmagic:bloodstone -> rustboundmagic:runestone-bloodstone -> rustboundmagic:bloodstone | rustboundmagic:moonstone -> rustboundmagic:runestone-moonstone -> rustboundmagic:moonstone | rustboundmagic:riftanchor-riftbloom-rust-free -> rustboundmagic:riftanchor-riftbloom-rust-snow -> rustboundmagic:riftanchor-riftbloom-rust-free | rustboundmagic:riftanchor-rustcrystal-rust-free -> rustboundmagic:riftanchor-rustcrystal-rust-snow -> rustboundmagic:riftanchor-rustcrystal-rust-free. /emc loop lists them all.
+28.11.2026 15:02:11 [Notification] [vintagee] EMC mapping time: base values and lists 131 ms, reading recipes 951 ms, building the graph 96 ms, ratios and trader prices 100 ms, guesses (variants, defaults, fuel and food) 663 ms, guesses against recipes 136 ms, material-specific values 56 ms, coverage and missing items 215 ms, origins 90 ms, solving (12 solves, 300 rounds; relaxing 4017 ms, inferring 387 ms) 5300 ms, contents and materials table 236 ms, (after) value snapshot 50 ms, (after) coverage log and missing file 731 ms, (after) check-up 525 ms, (after) value files (DumpValuesOnStart) 3409 ms, (after) sending the table 9 ms.
+28.11.2026 15:02:11 [Notification] Starting server threads
+28.11.2026 15:02:11 [Event] Dedicated Server now running on Port 42420 and all ips!
+28.11.2026 15:02:11 [Event] Return again.
+28.11.2026 15:02:11 [Notification] Please be aware that as of 1.20, servers default configurations have changed - servers no longer register themselves to the public servers list and are invite-only (whitelisted) out of the box. If you desire so, you can enable server advertising with '/serverconfig advertise on' and disable the whitelist mode with '/serverconfig whitelistmode off'

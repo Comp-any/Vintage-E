@@ -1,0 +1,91 @@
+Top 50 content mods by downloads for game 1.22.7 (plus 12 libraries after them); asked for: 50
+
+take  betterruins                   1253626  BetterRuins [Crafting, Exploration, Lore, Story, Structures, Travel & Exploration, Worldgen]
+take  carryon                       1139017  Carry On [QoL, Storage]
+take  primitivesurvival             1024331  Primitive Survival [Cosmetics, Creatures, Farming, Food, Goat, Storage, Survival, Transportation]
+skip  overhaullib                    899583  tagged library
+take  chiseltools                    880564  QP's Chisel Tools [Cosmetics, QoL, Utility]
+skip  aculinaryartillery             840434  tagged library
+skip  expandedfoods                  816121  no release for 1.22.7
+skip  vsimgui                        754505  a known library id
+skip  configlib                      729311  a known library id
+take  butchering                     695854  Butchering [Crafting, Food]
+take  foodshelves                    683300  Food Shelves [Furniture, QoL, Storage]
+skip  commonlib                      635489  tagged library
+take  fromgoldencombs                603328  From Golden Combs [Food, QoL]
+skip  em                             600887  tagged library
+take  alchemy                        570601  Alchemy [Crafting, Magic, QoL]
+skip  petai                          553968  tagged library
+take  millwright                     552519  Millwright [mechanics, QoL]
+skip  playermodellib                 540779  a known library id
+skip  attributerenderinglibrary      521856  tagged library
+skip  animalcages                    505945  no release for 1.22.7
+skip  rivers                         478504  no release for 1.22.7
+skip  playercorpse                   476311  no release for 1.22.7
+take  stonebakeoven                  475956  Stone Bake Oven [Food, Furniture]
+skip  stonequarry                    456994  no release for 1.22.7
+take  rpvoicechat                    424233  RP Voice Chat [Audio, Crafting, Immersive, QoL, Sound, Technology, Utility, Voice]
+take  prospecttogether               420383  ProspectTogether [Other, QoL]
+skip  xskills                        418964  no release for 1.22.7
+skip  wolftaming                     400723  no release for 1.22.7
+skip  xlib                           397745  tagged library
+take  purposefulstorage              383424  Purposeful Storage [Furniture, QoL, Storage]
+take  tailorsdelight                 369612  Tailor's Delight [Cosmetics, Crafting, Furniture]
+take  bloodtrail                     362660  Blood Trail [Other, QoL, Realism, Tracking]
+skip  smithingplus                   361004  no release for 1.22.7
+skip  bedspawnv2                     349085  no release for 1.22.7
+take  vsroofing                      343149  VS Roofing Mod [Building, Crafting, QoL, Utility]
+skip  betterfirepit                  340227  no release for 1.22.7
+skip  egocaribautomapmarkers         336514  no release for 1.22.7
+take  hydrateordiedrate              332270  Hydrate or Diedrate [Clothing, Food, Other, Survival]
+take  knapster                       322999  Knapster [Accessibility, Crafting, Other, QoL, Tweak, Utility]
+skip  jsonpatcheslib                 321989  a known library id
+take  bricklayers                    321301  Bricklayers [Cosmetics, Crafting, QoL]
+skip  jaunt                          316679  tagged library
+skip  wildfarmingrevival             293687  no release for 1.22.7
+take  vinconomy                      293282  Vinconomy - A Vintage Story Economy Mod [Crafting, Economy, Furniture, Other, QoL, Storage, Utility]
+take  th3dungeon                     292398  Ancient Dungeons (Th3Dungeon) [Worldgen]
+skip  cartwrightscaravan             279115  no release for 1.22.7
+skip  terraprety                     275462  no release for 1.22.7
+take  tankardsandgoblets             272700  Tankards, Goblets and More! [Alcohol, Food, Furniture]
+take  realsmoke                      272545  Real Smoke [Graphics, Realism, Tweak]
+skip  cats                           271528  no release for 1.22.7
+take  pantherinae                    270250  Fauna of the Stone Age: Pantherinae [Animals, Crafting, Creatures, Furniture]
+skip  genelib                        269924  tagged library
+take  capreolinae                    268898  Fauna of the Stone Age: Capreolinae [Animals, Crafting, Creatures, Food, Furniture, Mounts, Taming]
+take  walkingstick                   267069  Adventurer's Walking Stick [Crafting, Immersive, QoL, Utility]
+take  shelfobsessed                  263919  Shelf Obsessed [Storage]
+take  rustboundmagic                 258795  Rustbound Magic [Crafting, Magic, Utility, Weapons]
+take  tabletopgames                  257010  Tabletop Games [Crafting, Furniture, Other, Storage, Tweak, Utility]
+skip  farseer                        254236  no release for 1.22.7
+take  sortablestorage                252012  Sortable Storage [QoL]
+skip  herbarium                      251899  tagged library
+take  noticeboard                    245877  Notice Board [Other, Utility]
+take  caninae                        245709  Fauna of the Stone Age: Caninae [Animals, Crafting, Creatures, Furniture, Taming]
+take  wool                           239221  Wool 🙵 More [Clothing, Crafting]
+take  coinage                        236331  Coinage [Cosmetics, Crafting, Economy, Utility]
+take  toolsmith                      236064  Toolsmith [Crafting, Tweak, Utility]
+take  vsvillage                      235496  VS Village [Creatures, Worldgen]
+take  xskillsfork                    235302  xSkills Fork [QoL, Roleplay, Survival]
+skip  overhaulliblegacycompat        235161  sounds like a library: lib
+take  bettertraders                  232065  BetterTraders [Worldgen]
+take  dressmakers                    227337  Dressmakers [Crafting]
+take  watersheds                     226902  Algernon's Watersheds [Terrain, Worldgen]
+take  fagreenwich                    223926  Forgotten Armory: Greenwich style [Armor, Clothing, Cosmetics]
+take  footprints                     222157  Footprints [Other, QoL, Realism, Tracking]
+skip  instruments                    220420  no release for 1.22.7
+skip  morepiles                      216743  no release for 1.22.7
+skip  cralutweaks                    213185  no release for 1.22.7
+take  bovinae                        213147  Fauna of the Stone Age: Bovinae [Animals, Crafting, Creatures, Food, Furniture, Mounts, Taming]
+take  elephantidae                   209463  Fauna of the Stone Age: Elephantidae [Animals, Crafting, Creatures, Food, Furniture, Mounts, Taming]
+take  machairodontinae               208981  Fauna of the Stone Age: Machairodontinae [Animals, Crafting, Creatures, Furniture]
+skip  xlibfork                       208759  tagged library
+take  wildcraftfruit                 207485  Wildcraft: Fruits and Nuts [Food, Tweak, Worldgen]
+take  fatemplar                      203948  Forgotten Armory: Templar Style [Armor, Clothing, Cosmetics]
+take  cbr                            202850  Chiseled Block Retention [Chisel, QoL, Simplification, Tweak]
+skip  shearlib                       200320  tagged library
+take  translocatorengineeringredux   197011  Translocator Engineering - Redux [Technology, Teleport]
+skip  vanity                         193210  no release for 1.22.7
+take  rhinocerotidae                 193039  Fauna of the Stone Age: Rhinocerotidae [Animals, Crafting, Creatures, Furniture]
+
+libraries added: configlib, em, petai, playermodellib, attributerenderinglibrary, jsonpatcheslib, jaunt, genelib, herbarium, overhaulliblegacycompat, xlibfork, shearlib
