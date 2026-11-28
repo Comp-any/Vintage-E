@@ -32,6 +32,9 @@ namespace VintageE
         public SortedDictionary<string, string> MissingWhy = new SortedDictionary<string, string>(StringComparer.Ordinal);
         /// <summary>Items valued by each compatibility file (asset location → count).</summary>
         public SortedDictionary<string, int> CompatUsed = new SortedDictionary<string, int>(StringComparer.Ordinal);
+        /// <summary>Scores below certain (1.29.7), and the weakest link each comes from (knowledge-style keys).</summary>
+        public SortedDictionary<string, byte> Confidence = new SortedDictionary<string, byte>(StringComparer.Ordinal);
+        public SortedDictionary<string, string> ConfidenceRoot = new SortedDictionary<string, string>(StringComparer.Ordinal);
     }
 
     public class CachedVariant
@@ -364,6 +367,15 @@ namespace VintageE
                     string key = PlayerEmc.KeyOf(kv.Key);
                     if (key != null) file.MissingWhy[key] = kv.Value;
                 }
+                if (report.Confidence != null)
+                    foreach (var kv in report.Confidence)
+                    {
+                        if (kv.Value >= EmcConfidence.Certain) continue;
+                        string key = PlayerEmc.KeyOf(kv.Key);
+                        if (key == null) continue;
+                        file.Confidence[key] = kv.Value;
+                        if (report.ConfidenceRoot != null && report.ConfidenceRoot.TryGetValue(kv.Key, out CollectibleObject r) && PlayerEmc.KeyOf(r) is string rk) file.ConfidenceRoot[key] = rk;
+                    }
                 string path = FilePath(sapi);
                 string tmp = path + "." + Guid.NewGuid().ToString("N").Substring(0, 8) + ".tmp"; // two mappings finishing together must not share it
                 File.WriteAllText(tmp, JsonConvert.SerializeObject(file, Formatting.Indented));
@@ -411,6 +423,17 @@ namespace VintageE
             {
                 CollectibleObject c = PlayerEmc.Resolve(world, kv.Key);
                 if (c != null) to.MissingWhy[c] = kv.Value;
+            }
+            // Scores: every cached value is certain unless the file says otherwise.
+            to.Confidence = new Dictionary<CollectibleObject, byte>();
+            to.ConfidenceRoot = new Dictionary<CollectibleObject, CollectibleObject>();
+            foreach (CollectibleObject c in to.Values?.Keys ?? Enumerable.Empty<CollectibleObject>()) { to.Confidence[c] = EmcConfidence.Certain; to.ConfidenceRoot[c] = c; }
+            foreach (var kv in from.Confidence ?? new SortedDictionary<string, byte>())
+            {
+                CollectibleObject c = PlayerEmc.Resolve(world, kv.Key);
+                if (c == null || !to.Confidence.ContainsKey(c)) continue;
+                to.Confidence[c] = kv.Value;
+                if (from.ConfidenceRoot != null && from.ConfidenceRoot.TryGetValue(kv.Key, out string rk) && PlayerEmc.Resolve(world, rk) is CollectibleObject r) to.ConfidenceRoot[c] = r;
             }
         }
     }

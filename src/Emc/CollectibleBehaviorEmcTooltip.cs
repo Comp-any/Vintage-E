@@ -69,6 +69,8 @@ namespace VintageE
                         dsc.AppendLine(Lang.Get("vintagee:tooltip-emc-stack", EmcFormat.Format(value * stack.StackSize)));
                     }
                 }
+                // Built on a guess somewhere (1.29.7): the number is the mod's best estimate, not a worked-out price.
+                if (mod.Emc.IsEstimate(stack.Collectible)) dsc.AppendLine(Lang.Get("vintagee:tooltip-estimate"));
                 if (mod.Emc.IsNoTransmute(stack.Collectible)) dsc.AppendLine(Lang.Get("vintagee:tooltip-notransmute"));
                 else if (mod.ClientConfig?.LearnedTooltip != false && LearnedLine(stack) is string learned) dsc.AppendLine(learned);
             }

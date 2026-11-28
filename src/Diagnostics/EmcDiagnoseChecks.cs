@@ -17,7 +17,7 @@ namespace VintageE
     /// </summary>
     public static partial class EmcDiagnose
     {
-        public const string ActionChecks = "checks", ActionBaseline = "baseline", ActionProfit = "profit", ActionSkipped = "skipped";
+        public const string ActionChecks = "checks", ActionBaseline = "baseline", ActionProfit = "profit", ActionSkipped = "skipped", ActionConfidence = "confidence";
 
         static readonly string[] MetalNames = { "copper", "tinbronze", "bismuthbronze", "blackbronze", "iron", "meteoriciron", "steel", "gold", "silver", "lead", "tin", "zinc", "nickel", "chromium", "titanium", "platinum", "stainlesssteel", "electrum", "brass", "cupronickel", "molybdochalkos", "leadsolder", "silversolder" };
 
@@ -76,6 +76,15 @@ namespace VintageE
             if (drift.Any(d => d.fresh.Count > 0)) { found++; x.Warn(x.L("diag-drift-summary", drift.Count(d => d.fresh.Count > 0))); r.Add(Link(ActionChecks, "", x.L("diag-q-checks")), EmcLineStyle.Text, 1); }
             var dups = DuplicateList(x);
             if (dups.Count > 0) { found++; x.Warn(x.L("diag-dups-summary", dups.Count)); r.Add(Link(ActionChecks, "", x.L("diag-q-checks")), EmcLineStyle.Text, 1); }
+            // Not a fault: where the values are least sure, so a server owner knows what to pin and what a compatibility file
+            // would settle (1.29.7).
+            var leaned = EmcConfidence.MostLeanedOn(x.Report, 1);
+            if (leaned.Count > 0 && leaned[0].dependents >= 5)
+            {
+                int estimates = x.Report.Confidence.Count(kv => kv.Value < EmcConfidence.EstimateBelow);
+                x.Info(x.L("diag-confidence-summary", estimates, EmcReport.Ref(leaned[0].root), leaned[0].dependents));
+                r.Add(Link(ActionConfidence, "", x.L("diag-q-confidence")), EmcLineStyle.Text, 1);
+            }
             if (found == 0) { x.Ok(x.L("diag-checks-clean")); x.Explain(x.L("diag-checks-clean-why")); r.Add(Link(ActionChecks, "", x.L("diag-q-checks")), EmcLineStyle.Text, 1); }
             return found;
         }
@@ -146,14 +155,63 @@ namespace VintageE
                 CollectibleObject outC = p.Conv.Output ?? p.Conv.JointOutputs?.FirstOrDefault().Key;
                 r.Add((outC != null ? EmcReport.Ref(outC) : "?") + ": " + x.L("diag-profit-line", F(p.gain), F(p.cost), F(p.profit)) + (p.processing ? " " + x.L("diag-profit-processing") : ""), EmcLineStyle.Text, 1);
                 x.Note(Linkify(x, EmcMapper.Describe(p.Conv)) + (p.Recipes > 1 ? " " + x.L("diag-profit-recipes", p.Recipes - 1) : ""), 2);
-                // The usual culprit: an ingredient whose value is a guess or a trader price, below what it really costs to make.
-                var weak = p.Conv.Inputs.SelectMany(i => i.Choices).Where(c => x.Report.Origins.TryGetValue(c, out string o) && (o.StartsWith("trader", StringComparison.Ordinal) || o.StartsWith("guessed", StringComparison.Ordinal) || o.StartsWith("same as", StringComparison.Ordinal) || o.StartsWith("default value", StringComparison.Ordinal))).Distinct().Take(3).ToList();
-                if (weak.Count > 0) x.Note(x.L("diag-profit-weak", string.Join(", ", weak.Select(w => EmcReport.Ref(w) + " " + F(x.V(w))))), 2);
+                // How sure the ingredients are (1.29.7): resting on a guess, the likely culprit is that guess being too low; on
+                // values worth trusting, it's a real way to make EMC (a mod's recipe against a base value, say).
+                var (weakScore, weakRoot) = WeakestInput(x, p.Conv);
+                if (weakScore < EmcConfidence.EstimateBelow && weakRoot != null)
+                {
+                    x.Report.Origins.TryGetValue(weakRoot, out string wo);
+                    x.Note(x.L("diag-profit-guess", EmcReport.Ref(weakRoot), F(x.V(weakRoot)), weakScore, Linkify(x, wo ?? "?")), 2);
+                }
+                else x.Note(x.L("diag-profit-real", weakScore), 2);
                 if (outC != null) r.Add(Link(ActionTrace, outC.Code.ToString(), x.L("diag-q-trace")), EmcLineStyle.Text, 2);
             }
             if (list.Count > (full ? 60 : 12)) x.Note(x.L("diag-more", list.Count - (full ? 60 : 12)));
             x.Fix(x.L("diag-profit-fix"));
             if (!full) r.Add(Link(ActionProfit, "", x.L("diag-q-profit")), EmcLineStyle.Text, 1);
+        }
+
+        /// <summary>The least sure ingredient of a recipe (each slot's cheapest valued choice) and the guess its score comes from.</summary>
+        static (byte score, CollectibleObject root) WeakestInput(Ctx x, Conversion conv)
+        {
+            byte best = EmcConfidence.Certain;
+            CollectibleObject root = null;
+            foreach (ConversionInput input in conv.Inputs)
+            {
+                CollectibleObject pick = null;
+                double low = double.MaxValue;
+                foreach (CollectibleObject ch in input.Choices) { double v = x.V(ch); if (v > 0 && v < low) { low = v; pick = ch; } }
+                if (pick == null) continue;
+                byte s = EmcConfidence.Of(x.Report, pick);
+                if (s < best) { best = s; root = x.Report.ConfidenceRoot != null && x.Report.ConfidenceRoot.TryGetValue(pick, out CollectibleObject r) ? r : pick; }
+            }
+            return (best, root);
+        }
+
+        /// <summary>The guesses the most values rest on (1.29.7): what to pin, or what a compatibility file would settle.</summary>
+        static void Confidence(Ctx x, bool full)
+        {
+            EmcReport r = x.R;
+            r.Section(x.L("diag-sec-confidence"));
+            r.Add(x.L("diag-confidence-help"), EmcLineStyle.Note);
+            if (x.Report.Confidence == null) { x.Info(x.L("diag-confidence-none")); return; }
+            int total = x.Report.Confidence.Count;
+            int certain = x.Report.Confidence.Count(kv => kv.Value >= EmcConfidence.Certain);
+            int estimates = x.Report.Confidence.Count(kv => kv.Value < EmcConfidence.EstimateBelow);
+            x.Info(x.L("diag-confidence-counts", total, certain, total - certain - estimates, estimates));
+            var list = EmcConfidence.MostLeanedOn(x.Report, full ? 40 : 10);
+            if (list.Count == 0) { x.Ok(x.L("diag-confidence-clean")); return; }
+            // An information card with its lines behind it: the doctor adds a copy button with the whole list (for a mod's
+            // author, or for a compatibility file).
+            x.Info(x.L("diag-confidence-top", list.Count));
+            foreach (var (root, dependents, score) in list)
+            {
+                x.Report.Origins.TryGetValue(root, out string origin);
+                r.Add(EmcReport.Ref(root) + ": " + x.L("diag-confidence-line", F(x.V(root)), score, dependents), EmcLineStyle.Text, 1);
+                x.Note(Linkify(x, origin ?? "?"), 2);
+                r.Add(Link(ActionTrace, root.Code.ToString(), x.L("diag-q-trace")) + "  " + Link("setvalue", PlayerEmc.KeyOf(root), x.L("diag-fix-setvalue")), EmcLineStyle.Text, 2);
+            }
+            x.Fix(x.L("diag-confidence-fix"));
         }
 
         // ---------------------------------------------------------------- 3: blacklisted ingredients holding recipes back

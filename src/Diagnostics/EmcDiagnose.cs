@@ -193,6 +193,7 @@ namespace VintageE
                 case ActionChecks: Checks(x, client); break;
                 case ActionBaseline: Baseline(x); break;
                 case ActionProfit: Profit(x, full: true); Back(x); break;
+                case ActionConfidence: Confidence(x, full: true); Back(x); break;
                 case ActionSkipped: SkippedRecipes(x, full: true); Back(x); break;
                 case ActionDraft: DraftCompat(x, arg); break;
                 case ActionOutliers: Outliers(x, true); Back(x); break;
@@ -714,6 +715,17 @@ namespace VintageE
                 x.Ok(x.L("diag-item-hasvalue", F(plain)));
                 report.Origins.TryGetValue(c, out string origin);
                 if (origin != null) x.Note(x.L("diag-item-origin", Linkify(x, origin)), 1);
+                // How sure it is (1.29.7), and the guess it rests on when it isn't.
+                if (report.Confidence != null)
+                {
+                    byte score = EmcConfidence.Of(report, c);
+                    x.Note(x.L("diag-item-confidence", score, x.L(EmcConfidence.BandKey(score).Substring(VintageEModSystem.ModId.Length + 1))), 1);
+                    if (score < EmcConfidence.Certain && report.ConfidenceRoot != null && report.ConfidenceRoot.TryGetValue(c, out CollectibleObject weak) && weak != null && weak != c)
+                    {
+                        report.Origins.TryGetValue(weak, out string wo);
+                        x.Note(x.L("diag-item-confidence-root", EmcReport.Ref(weak), F(x.V(weak)), Linkify(x, wo ?? "?")), 2);
+                    }
+                }
                 if (held && Math.Abs(each - plain) > 1e-6)
                 {
                     r.Add(x.L("diag-item-stackdiffers", F(each), F(plain)), each <= 0 ? EmcLineStyle.Warn : EmcLineStyle.Text);

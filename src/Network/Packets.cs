@@ -45,6 +45,9 @@ namespace VintageE
         /// <remarks>IsRequired: 0 (no exact versions at all) is a real limit; -1, a server that doesn't say.</remarks>
         [ProtoMember(20, IsRequired = true)] public int MaxExactKnowledge = -1;
         [ProtoMember(21)] public bool KnowledgeBookConsumed;
+        /// <summary>Items and blocks whose value is an estimate (its confidence below 50, 1.29.7), for the tooltip.</summary>
+        [ProtoMember(22, IsPacked = true)] public int[] EstimateItemIds;
+        [ProtoMember(23, IsPacked = true)] public int[] EstimateBlockIds;
     }
 
     /// <summary>

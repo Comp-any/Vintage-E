@@ -1644,7 +1644,7 @@ namespace VintageE
                 ("symptom", ""), ("symptom", "tooltipnoburn"), ("symptom", "aftermod"), ("symptom", "nothing"), ("symptom", "onlyme"), ("client", ""),
                 ("watch", ""), ("watch", "60"), ("draftcompat", "game"), ("draftcompat", "nosuchmod"), ("emccraft", ""), ("arcane", ""), ("machines", ""),
                 ("trace", "game:ingot-tinbronze"), ("trace", "game:ingot-copper"), ("trace", "hand"), ("trace", "game:hide-pelt-bear-brown-head"), ("trace", "game:hide-pelt-bear-brown-complete"), ("short", ""),
-                ("checks", ""), ("profit", ""), ("skipped", ""), ("baseline", ""), ("novalue", ""), ("troubleshoot", ""), ("startup", ""), ("health", ""),
+                ("checks", ""), ("profit", ""), ("confidence", ""), ("skipped", ""), ("baseline", ""), ("novalue", ""), ("troubleshoot", ""), ("startup", ""), ("health", ""),
             };
             foreach (var m in report.Missing.Select(c => c.Code.Domain).Distinct().Where(d => d != "game").Take(1)) cases.Add(("draftcompat", m));
             EmcDiagnose.RecordRefusal(null, "novalue", new[] { "test" }, new ItemStack(sapi.World.GetItem(new AssetLocation("game:ingot-copper"))));
@@ -2706,6 +2706,8 @@ namespace VintageE
             catch (Exception e) { Check(false, "the book and Burn what I mine checks threw " + e); }
             try { CheckFuelsAndStorm(); }
             catch (Exception e) { Check(false, "the fuel tier and Storm Collector checks threw " + e); }
+            try { CheckConfidence(); }
+            catch (Exception e) { Check(false, "the confidence checks threw " + e); }
             if (benchSite != null)
             {
                 try { Benchmarks.Run(mod, sapi, benchSite, Line); }

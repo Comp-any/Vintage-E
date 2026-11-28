@@ -85,6 +85,19 @@ namespace VintageE
             Touch();
         }
 
+        /// <summary>Values that are estimates (confidence below <see cref="EmcConfidence.EstimateBelow"/>, 1.29.7): set on the server from the mapping, sent with the table.</summary>
+        HashSet<CollectibleObject> estimates = new HashSet<CollectibleObject>();
+
+        public void SetConfidence(Dictionary<CollectibleObject, byte> confidence)
+        {
+            var fresh = new HashSet<CollectibleObject>();
+            if (confidence != null) foreach (var kv in confidence) if (kv.Value < EmcConfidence.EstimateBelow) fresh.Add(kv.Key);
+            estimates = fresh;
+        }
+
+        /// <summary>Whether this thing's value is an estimate (built on a guess somewhere).</summary>
+        public bool IsEstimate(CollectibleObject collectible) => collectible != null && estimates.Contains(collectible);
+
         /// <summary>Value of one pristine item, or 0 if it has none.</summary>
         public double GetValue(CollectibleObject collectible)
         {
@@ -316,6 +329,8 @@ namespace VintageE
                 MaxExactKnowledge = MaxExactKnowledge,
                 KnowledgeBookConsumed = KnowledgeBookConsumed,
                 NoTransmuteKeys = NoTransmute.Select(PlayerEmc.KeyOf).Where(k => k != null).ToArray(),
+                EstimateItemIds = estimates.Where(c => c.ItemClass != EnumItemClass.Block).Select(c => c.Id).ToArray(),
+                EstimateBlockIds = estimates.Where(c => c.ItemClass == EnumItemClass.Block).Select(c => c.Id).ToArray(),
                 DataKeys = dataKeys.ToArray(),
                 DataKindModes = dataKindModes.ToArray(),
                 VariantKeys = variantKeys.ToArray(),
@@ -347,6 +362,10 @@ namespace VintageE
             }
             values = fresh;
             Touch();
+            var est = new HashSet<CollectibleObject>();
+            foreach (int id in packet.EstimateItemIds ?? Array.Empty<int>()) if (id >= 0 && id < itemCount && world.GetItem(id) is Item ei && ei.Code != null) est.Add(ei);
+            foreach (int id in packet.EstimateBlockIds ?? Array.Empty<int>()) if (id >= 0 && id < blockCount && world.GetBlock(id) is Block eb && eb.Code != null) est.Add(eb);
+            estimates = est;
             DurabilityScales = packet.DurabilityScales;
             ProjectESounds = packet.ProjectESounds;
             TrinketCostMultiplier = packet.TrinketCostMultiplier >= 0 ? packet.TrinketCostMultiplier : 1; // 0: trinkets are free on this server

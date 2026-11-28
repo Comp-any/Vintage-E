@@ -1156,6 +1156,7 @@ namespace VintageE
         {
             mappingStage = "building the stack data (contents, materials)";
             Emc.Replace(report.Values);
+            Emc.SetConfidence(report.Confidence);
             MirrorSettings();
             Emc.World = Sapi.World;
             long beforeStackData = sw.ElapsedMilliseconds;
@@ -1420,7 +1421,7 @@ namespace VintageE
             try
             {
                 string file = System.IO.Path.Combine(DataFolder(Sapi), "emc-values.csv");
-                var sb = new System.Text.StringBuilder("type,code,emc,emc_per_litre,via,name\n");
+                var sb = new System.Text.StringBuilder("type,code,emc,emc_per_litre,via,name,confidence\n");
                 foreach (var kv in Emc.All.OrderBy(k => k.Key.Code.ToString(), StringComparer.Ordinal))
                 {
                     string via = report == null ? "" : report.FromCache ? "cached - run /emc recalc to see sources" : report.Origins.TryGetValue(kv.Key, out string o) ? o : "";
@@ -1430,7 +1431,8 @@ namespace VintageE
                       .Append(kv.Value.ToString("0.####", System.Globalization.CultureInfo.InvariantCulture)).Append(',')
                       .Append(perLitre > 0 ? (kv.Value * perLitre).ToString("0.####", System.Globalization.CultureInfo.InvariantCulture) : "").Append(',')
                       .Append(Csv(via)).Append(',')
-                      .Append(Csv(NameOf(kv.Key))).Append('\n');
+                      .Append(Csv(NameOf(kv.Key))).Append(',')
+                      .Append(EmcConfidence.Of(report, kv.Key)).Append('\n');
                 }
                 System.IO.File.WriteAllText(file, sb.ToString());
 

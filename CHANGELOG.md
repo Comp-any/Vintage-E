@@ -2,6 +2,25 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.7 — 2026-11-29
+
+How sure each value is.
+
+### Added
+- **Every value has a confidence from 0 to 100.**
+  - A value from a file, or one worked out from recipes and such values, is certain.
+  - A guess scores by how it was guessed: a ratio rule 85, a value or compatibility file's default 80, the same thing in another look 80, a trader's price 75, another mod's version of a base-game thing 60, a value worked out backwards from what something makes 50, the middle value of other variants 40, a fuel or food estimate 30, the server's fallback value 10.
+  - Something made by a recipe scores what its least sure ingredient scores, so a guess deep down a chain shows in everything built on it, and Vintage-E remembers which guess that is.
+- **Tooltips say when a value is an estimate** (confidence below 50): "An estimate: this value rests on a guess".
+- **The doctor:**
+  - an item's report gives its confidence and, when it isn't certain, the least sure thing it rests on;
+  - a new page, `/emc diagnose confidence`, lists the guesses the most estimates rest on, with a trace and a set-value button for each and a copy button for the whole list (for a mod's author, or a compatibility file), and the check-up points to it when one guess holds up many values;
+  - the free-EMC check says, for each recipe, whether it rests on a guess (probably that guess is too low) or on values worth trusting (a real way to make EMC).
+- `emc-values.csv` has a `confidence` column.
+
+### Changed
+- **`ModRecipesLowerBaseValues` goes by confidence instead of refusing every guess.** A guessed ingredient counts when it's at least as sure as the new setting `LowerBaseMinConfidence` (80): hand-written ratio rules and value or compatibility files' defaults count; trader prices, copies from other variants, estimates, values worked out backwards and recipe loops still don't. 101 counts no guess at all, as in 1.29.6.
+
 ## 1.29.6 — 2026-11-29
 
 Other mods' recipes count first.

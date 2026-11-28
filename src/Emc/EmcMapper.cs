@@ -98,6 +98,10 @@ namespace VintageE
         public HashSet<CollectibleObject> Inferred = new HashSet<CollectibleObject>();
         /// <summary>Items that kept their first value because their recipes kept making each other cheaper.</summary>
         public HashSet<CollectibleObject> Frozen = new HashSet<CollectibleObject>();
+        /// <summary>How far each value can be trusted, 0 to 100 (<see cref="EmcConfidence"/>, 1.29.7); null before it's worked out.</summary>
+        public Dictionary<CollectibleObject, byte> Confidence;
+        /// <summary>For each value, the value its score comes from (its weakest link; itself for a value with a source of its own).</summary>
+        public Dictionary<CollectibleObject, CollectibleObject> ConfidenceRoot;
         /// <summary>Every recipe and process the mapper read (for /emc dump's "other ways to make it"). Empty from the cache.</summary>
         public List<Conversion> Conversions = new List<Conversion>();
         /// <summary>What became of every recipe of other mods' crafting methods (read, skipped and why, switched off). Empty from the cache.</summary>
@@ -529,6 +533,9 @@ namespace VintageE
                 // are pegged against them), nor does a recipe resting on a guessed value somewhere down its chain, or on the
                 // item itself; values the server, an item's emcValue or another mod's value file set are never in ownBase.
                 var lowerBase = new Dictionary<CollectibleObject, (double per, Conversion conv)>();
+                // A guess too unsure to price a base value with (1.29.7): below LowerBaseMinConfidence by how it was guessed.
+                bool Unsure(CollectibleObject c) => extra.ContainsKey(c)
+                    && (!extraOrigin.TryGetValue(c, out string eo) || (EmcConfidence.OfOrigin(eo) ?? 0) < config.LowerBaseMinConfidence);
                 if (ownBase.Count > 0)
                     foreach (Conversion conv in collector.Conversions)
                     {
@@ -540,7 +547,7 @@ namespace VintageE
                         // Never below a thousandth of it: a fall that steep is a recipe loop (the solver gives up on loops at the
                         // same ratio), not a cheaper way to make it.
                         if (per == null || per.Value <= 0 || per.Value >= baseValue * 0.999 || per.Value < baseValue / 1000) continue;
-                        if (RestsOnGuess(conv, o, extra, solver)) continue;
+                        if (RestsOnGuess(conv, o, Unsure, solver)) continue;
                         if (!lowerBase.TryGetValue(o, out var best) || per.Value < best.per) lowerBase[o] = (per.Value, conv);
                     }
                 foreach (var kv in lowerBase)
@@ -638,6 +645,9 @@ namespace VintageE
                 else origin = "?";
                 report.Origins[c] = origin;
             }
+
+            EmcConfidence.Compute(report);
+            Lap(report, "confidence");
 
             foreach (var src in collector.SourceCounts)
             {
@@ -817,7 +827,7 @@ namespace VintageE
         /// (valued from its bonemeal) the bone at a third, and Coinage's coins (valued from the ingots they smelt into) the
         /// copper ingot at nothing.
         /// </summary>
-        static bool RestsOnGuess(Conversion conv, CollectibleObject target, Dictionary<CollectibleObject, double> guessed, EmcSolver<CollectibleObject> solver)
+        static bool RestsOnGuess(Conversion conv, CollectibleObject target, System.Func<CollectibleObject, bool> unsure, EmcSolver<CollectibleObject> solver)
         {
             var seen = new HashSet<CollectibleObject>();
             var stack = new Stack<(CollectibleObject item, int depth)>();
@@ -826,7 +836,7 @@ namespace VintageE
             {
                 var (item, depth) = stack.Pop();
                 // Settled by the solver's loop handling (a recipe loop: kept its first value) is no price either.
-                if (item == target || guessed.ContainsKey(item) || solver.Frozen.Contains(item) || solver.KeptAtFirstValue.Contains(item)) return true;
+                if (item == target || unsure(item) || solver.Frozen.Contains(item) || solver.KeptAtFirstValue.Contains(item)) return true;
                 if (depth >= 16 || !seen.Add(item) || !solver.Via.TryGetValue(item, out object via)) continue;
                 // Worked backwards (its value came from what it makes, the edge's output, not from what it costs): that's a
                 // floor, "worth at least what it yields", not a price, so it can't pull a base value down. Told by the edge

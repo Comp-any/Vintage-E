@@ -55,6 +55,14 @@ namespace VintageE
         [System.ComponentModel.Description("Let a cheaper recipe that another mod adds lower a value Vintage-E sets itself (a temporal gear made by Vintage Engineering's temporal forge, say). The base game's own recipes never do, and values you set here (BaseValues, FixedValues), an item's own emcValue or another mod's value file never change. Only recipes whose ingredients are valued from real recipes and base values count, not from guesses.")]
         public bool ModRecipesLowerBaseValues = true;
 
+        /// <summary>
+        /// For ModRecipesLowerBaseValues (1.29.7): the confidence (0-100) a guessed ingredient needs for its recipe to count.
+        /// 80 lets hand-written ratio rules (85) and value or compatibility files' defaults (80) through, and keeps out
+        /// trader prices (75), copies from other variants, estimates and values worked out backwards.
+        /// </summary>
+        [System.ComponentModel.Description("For ModRecipesLowerBaseValues: how sure (0-100) a guessed ingredient must be for its recipe to lower a base value. 80 (the default) counts hand-written ratio rules and value or compatibility files' defaults, and leaves out trader prices, copies from other variants, fuel and food estimates and values worked out backwards. 101 counts no guess at all.")]
+        public int LowerBaseMinConfidence = 80;
+
         /// <summary>As a last resort, give anything still unvalued the value of its closest variant (e.g. the same ore in a different rock). Uses the highest sibling value, so it can't be exploited.</summary>
         [System.ComponentModel.Description("As a last resort, give anything still unvalued the value of its closest variant (e.g. the same ore in a different rock). Uses the highest sibling value, so it can't be exploited.")]
         public bool InferFromVariantSiblings = true;
