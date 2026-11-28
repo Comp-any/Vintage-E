@@ -1,0 +1,547 @@
+28.11.2026 15:32:39.431 [VerboseDebug] [VSCreativeMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+28.11.2026 15:32:39.500 [VerboseDebug] [VSCreativeMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+28.11.2026 15:32:39.513 [VerboseDebug] [VSEssentials.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+28.11.2026 15:32:39.528 [VerboseDebug] [VSEssentials.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+28.11.2026 15:32:39.530 [VerboseDebug] [VSSurvivalMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+28.11.2026 15:32:39.542 [VerboseDebug] [VSSurvivalMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+28.11.2026 15:32:41.025 [VerboseDebug] [primitivesurvival] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/primitivesurvival_5.1.4.zip_5bad29e7d861/primitivesurvival.dll
+28.11.2026 15:32:41.031 [VerboseDebug] [primitivesurvival] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/primitivesurvival_5.1.4.zip_5bad29e7d861/primitivesurvival.dll
+28.11.2026 15:32:41.031 [VerboseDebug] [butchering] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/butchering_1.14.3.zip_7aa4fe9c347a/Butchering.dll
+28.11.2026 15:32:41.032 [VerboseDebug] [butchering] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/butchering_1.14.3.zip_7aa4fe9c347a/Butchering.dll
+28.11.2026 15:32:41.032 [VerboseDebug] [fromgoldencombs] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/FromGoldenCombs-1.22-v2.1.0.zip_7f7895c21eac/FromGoldenCombs.dll
+28.11.2026 15:32:41.033 [VerboseDebug] [fromgoldencombs] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/FromGoldenCombs-1.22-v2.1.0.zip_7f7895c21eac/FromGoldenCombs.dll
+28.11.2026 15:32:41.033 [VerboseDebug] [herbarium] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/herbarium_1.4.4.zip_696324399a56/Herbarium.dll
+28.11.2026 15:32:41.034 [VerboseDebug] [herbarium] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/herbarium_1.4.4.zip_696324399a56/Herbarium.dll
+28.11.2026 15:32:41.034 [VerboseDebug] [vintagee] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+28.11.2026 15:32:41.041 [VerboseDebug] [vintagee] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+28.11.2026 15:32:41.060 [VerboseDebug] Instantiate mod systems for vintagee
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 0: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 1: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 2: Unmet DependsOn condition (ancientarmory)
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 3: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 4: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:32:42.006 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 5: Unmet DependsOn condition (ancientarmoryfix)
+28.11.2026 15:32:59.658 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/vintageengineering.json: its mod 'vintageengineering' isn't loaded
+28.11.2026 15:32:59.736 [VerboseDebug] Starting system: ErrorReporter
+28.11.2026 15:32:59.737 [VerboseDebug] Starting system: ModSystemControlPoints
+28.11.2026 15:32:59.750 [VerboseDebug] Starting system: WeatherSystemCommands
+28.11.2026 15:32:59.791 [VerboseDebug] Starting system: ModSystemCatchCreature
+28.11.2026 15:32:59.797 [VerboseDebug] Starting system: ModSystemCommandHandbook
+28.11.2026 15:32:59.797 [VerboseDebug] Starting system: ModSystemCorpseReturnTeleporter
+28.11.2026 15:32:59.802 [VerboseDebug] Starting system: ModSystemClimateSpecificTraderTypes
+28.11.2026 15:32:59.812 [VerboseDebug] Starting system: VintageEModSystem
+28.11.2026 15:33:19.547 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:33:19.547 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:33:19.547 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:33:19.547 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:33:19.668 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.668 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.668 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.669 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.669 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.669 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:19.669 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:33:23.258 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+1. game:a -> game:b -> game:a  /emc set <value>
+1. game:a -> game:b -> game:a  /emc set <value>
+1. game:a -> game:b -> game:a  /emc set <value>
+28.11.2026 15:33:52.710 [VerboseDebug] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.710 [VerboseDebug] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.710 [VerboseDebug] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.711 [VerboseDebug] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.711 [VerboseDebug] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.711 [VerboseDebug] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:52.711 [VerboseDebug] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source block drops: 6383 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source built in stages: 12 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source custom recipe: 0 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source grid: 32717 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source placement states: 27182 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:33:54.033 [VerboseDebug] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:33:56.004 [VerboseDebug] EMC: not loading vintagee:config/vintagee-emc-compat/vintageengineering.json: its mod 'vintageengineering' isn't loaded
+28.11.2026 15:33:56.090 [VerboseDebug] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.090 [VerboseDebug] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.090 [VerboseDebug] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.091 [VerboseDebug] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.091 [VerboseDebug] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.091 [VerboseDebug] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:56.091 [VerboseDebug] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source block drops: 6383 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source built in stages: 12 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source custom recipe: 0 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source grid: 32717 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source placement states: 27182 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:33:57.794 [VerboseDebug] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.829 [VerboseDebug] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:57.830 [VerboseDebug] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source block drops: 6383 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source built in stages: 12 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source custom recipe: 0 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source grid: 32717 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source placement states: 27182 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:33:59.107 [VerboseDebug] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.432 [VerboseDebug] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:01.433 [VerboseDebug] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source block drops: 6383 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source built in stages: 12 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source grid: 32717 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source placement states: 27182 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:02.627 [VerboseDebug] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:03.713 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:03.714 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:03.714 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:03.714 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:03.802 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.802 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.803 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.803 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.803 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.803 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:03.803 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source method vintagee:selftest-off: 0 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source method vintagee:selftest-press: 17 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:06.815 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:16.955 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:16.955 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:16.955 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:16.955 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:17.003 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:17.003 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:17.003 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:17.004 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:17.052 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:17.052 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:17.052 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:17.052 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:17.120 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:17.120 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:17.120 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:17.120 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.177 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:17.178 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source method vintagee:selftest-off: 0 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source method vintagee:selftest-press: 16 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:19.522 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:28.100 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:28.100 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:28.100 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:28.100 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.144 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:28.145 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:30.776 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:30.777 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:39.312 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:34:39.312 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:34:39.312 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:34:39.312 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:34:39.363 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.363 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.364 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.364 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.364 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.364 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:39.364 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source method survival:selftest-gearpress: 1 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:41.524 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.102 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:50.103 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source method survival:selftest-gearpress: 1 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:34:52.152 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:35:00.826 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:35:00.826 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:35:00.826 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:35:00.826 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:35:00.881 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.881 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.881 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.881 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.882 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.882 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:00.882 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:35:03.246 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:35:12.186 [VerboseDebug] [vintagee] EMC: crafting methods for butchering not used: the mod isn't loaded
+28.11.2026 15:35:12.186 [VerboseDebug] [vintagee] EMC: crafting methods for canjewelry not used: the mod isn't loaded
+28.11.2026 15:35:12.186 [VerboseDebug] [vintagee] EMC: crafting methods for fieldsofsalt not used: the mod isn't loaded
+28.11.2026 15:35:12.186 [VerboseDebug] [vintagee] EMC: crafting methods for vinteng not used: the mod isn't loaded
+28.11.2026 15:36:06.205 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.205 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.205 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.205 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.205 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.206 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:06.206 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:36:08.192 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:36:26.164 [VerboseDebug] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.164 [VerboseDebug] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.164 [VerboseDebug] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.164 [VerboseDebug] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.165 [VerboseDebug] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.165 [VerboseDebug] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:26.165 [VerboseDebug] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source block drops: 6383 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source built in stages: 12 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source custom recipe: 0 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source grid: 32717 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source placement states: 27182 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:36:27.347 [VerboseDebug] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:36:31.381 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.381 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.381 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.381 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.382 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.382 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:31.383 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:36:33.371 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:powderedsulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:sulfur' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:cotton' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-limonite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-hematite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.950 [VerboseDebug] [vintagee] EMC rule 'game:ore-*-magnetite' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:41.951 [VerboseDebug] [vintagee] EMC rule 'game:pineapple-*' from vintagee:config/vintagee-emc.json matched nothing
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source attributes: beehive kiln: 233 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source attributes: carburizing: 1 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source attributes: clay oven baking: 81 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source attributes: distillation: 511 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source attributes: fruit press: 224 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source behaviours: ground-storage processing: 115 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source behaviours: squeezing: 26 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source block drops: 6383 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source block drops (single item): 4648 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source built in stages: 12 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source casting (tool molds): 1134 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source custom recipe: 0 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source grid: 32717 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source item properties: drying/curing/ripening/etc.: 173 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source item properties: pulverizer crushing: 387 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source item properties: quern grinding: 306 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source item properties: smelting/firing/cooking: 504 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source placement states: 27182 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.BarrelRecipes: 1484 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.ClayFormingRecipes: 103 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.CookingRecipes (cooking): 120 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.KnappingRecipes: 45 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.MetalAlloys (alloys): 9 conversions
+28.11.2026 15:36:43.933 [VerboseDebug] [vintagee] EMC source RecipeRegistrySystem.SmithingRecipes: 297 conversions

@@ -1,0 +1,15 @@
+== How sure the values are ==
+Every value has a confidence from 0 to 100. A value from a file, or worked out from recipes and such values, is certain. A guess scores by how it was guessed: a ratio rule 85, a compatibility or value file's default 80, the same thing in another look 80, a trader's price 75, another mod's version of a base-game thing 60, a value worked out backwards from what something makes 50, the middle value of other variants 40, a fuel or food estimate 30, the fallback value 10. Something made by a recipe scores what its least sure ingredient scores, so a guess shows in everything built on it. Values below 50 are estimates, and their tooltips say so.
+• 48743 values: 17291 certain, 30451 built partly on good guesses, 1001 estimates.
+• The 2 guesses the most estimates rest on:
+  Sugar beet juice (wildcraftfruit:juiceportion-sugarbeet): 0.256 EMC, confidence 40: 6 estimates rest on it
+    guessed: the middle value of its 135 valued variants that differ in fruit (wildcraftfruit:juiceportion-wolfberry)
+    Trace its value down to the raw materials (/emc diagnose trace wildcraftfruit:juiceportion-sugarbeet)  Give it a value... (/emc set, holding it)
+  Jackfruit rags (wildcraftfruit:jackfruitrags-raw): 8 EMC, confidence 30: 1 estimates rest on it
+    as food: 40 satiety (vegetable) at 0.2 EMC per point, like other valued vegetable food
+    Trace its value down to the raw materials (/emc diagnose trace wildcraftfruit:jackfruitrags-raw)  Give it a value... (/emc set, holding it)
+  → Setting one of these right (/emc set, or a compatibility file for its mod) makes every value built on it certain. The copy button gives the list to send to the mod's author or to Vintage-E's Mod DB page.
+
+== Next ==
+Everything from one mod has no value (/emc diagnose mods)
+Back to the check-up (/emc diagnose)
