@@ -1,0 +1,1 @@
+game=1.22.7 commit=4f96d17d5b55aa9cbe3622ef8a349e12cb35b6d3 run=46157362379 extraMods=vintageengineering,canjewelry,fieldsofsalt doctor=false
