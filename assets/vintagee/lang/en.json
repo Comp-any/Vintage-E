@@ -1106,6 +1106,7 @@
   "diag-profit-processing": "(processing: smelting, grinding, drying...)",
   "diag-profit-weak": "Ingredients whose value is a guess or a trader price: {0}",
   "diag-profit-guess": "Probably a guess that's too low: it rests on {0} ({1} EMC, confidence {2}), {3}",
+  "diag-profit-rough": "Rests partly on a rough value: {0} ({1} EMC, confidence {2}), {3}. Check that one first; if it's right, this is a real way to make EMC.",
   "diag-profit-real": "Built on values worth trusting (confidence {0}): a real way to make EMC, not a wrong guess. Pin the output, or switch the recipe off, if it shouldn't be.",
   "diag-sec-confidence": "How sure the values are",
   "diag-confidence-help": "Every value has a confidence from 0 to 100. A value from a file, or worked out from recipes and such values, is certain. A guess scores by how it was guessed: a ratio rule 85, a compatibility or value file's default 80, the same thing in another look 80, a trader's price 75, another mod's version of a base-game thing 60, a value worked out backwards from what something makes 50, the middle value of other variants 40, a fuel or food estimate 30, the fallback value 10. Something made by a recipe scores what its least sure ingredient scores, so a guess shows in everything built on it. Values below 50 are estimates, and their tooltips say so.",

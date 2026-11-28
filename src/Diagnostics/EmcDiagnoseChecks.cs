@@ -158,11 +158,12 @@ namespace VintageE
                 // How sure the ingredients are (1.29.7): resting on a guess, the likely culprit is that guess being too low; on
                 // values worth trusting, it's a real way to make EMC (a mod's recipe against a base value, say).
                 var (weakScore, weakRoot) = WeakestInput(x, p.Conv);
+                string wo = null;
+                if (weakRoot != null) x.Report.Origins.TryGetValue(weakRoot, out wo);
                 if (weakScore < EmcConfidence.EstimateBelow && weakRoot != null)
-                {
-                    x.Report.Origins.TryGetValue(weakRoot, out string wo);
                     x.Note(x.L("diag-profit-guess", EmcReport.Ref(weakRoot), F(x.V(weakRoot)), weakScore, Linkify(x, wo ?? "?")), 2);
-                }
+                else if (weakScore < 75 && weakRoot != null)
+                    x.Note(x.L("diag-profit-rough", EmcReport.Ref(weakRoot), F(x.V(weakRoot)), weakScore, Linkify(x, wo ?? "?")), 2);
                 else x.Note(x.L("diag-profit-real", weakScore), 2);
                 if (outC != null) r.Add(Link(ActionTrace, outC.Code.ToString(), x.L("diag-q-trace")), EmcLineStyle.Text, 2);
             }
