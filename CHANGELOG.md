@@ -9,7 +9,10 @@ All notable changes to Vintage-E. Each GitHub release uses its section from this
   - **A chest that is already standing can be turned with a wrench**: left-click it with the game's wrench (a right-click opens the chest). It turns where it stands, with everything in it.
   - Chests placed before this version stand as they did. A turned chest is still the same block (`vintagee:alchemicalchest`), so nothing changes in saved worlds, recipes or lists of codes.
   - In the Middle and Original looks the chest is a cube with four sides alike, so there is nothing to see there.
-- **Every other block was gone through for a front**, since the same could have been true of them: none has one. The relay, condenser, compact sun, interdiction torch, nova explosive, transmutation table and power flower look the same from all four sides; the matter furnace is a ring of stones. Nothing else needed turning.
+- **Every other block was gone through for a front**, since the same could have been true of them: none has one. The collectors, relay, condenser, compact sun, interdiction torch, nova explosive, pedestals, transmutation table and power flower look the same from all four sides; the matter furnace is a ring of stones. Nothing else needed turning.
+- **Two models had small parts in the wrong place**, found on the way (New look):
+  - The Energy Collector and the Storm Collector showed one of the four prongs that hold the crystal. The other three sat inside the crystal. There is one outside each corner now.
+  - Two of the Dark Matter Pedestal's four corner studs hung over the edge of the dish. All four sit the same way in from the rim now.
 
 ## 1.29.9 — 2026-12-04
 

@@ -335,7 +335,9 @@ def make_shapes(t):
         box("dish-rim", (2.5, 11.5, 2.5), (13.5, 12, 13.5), "stone", faces=("north", "south", "east", "west", "down")),
         box("inlay", (4, 11.5, 4), (12, 12, 12), "matter", faces=("up",), glow=40),
     ]
-    for i, (x, z) in enumerate(((2.5, 2.5), (12.5, 2.5), (2.5, 12.5), (12.5, 12.5))):
+    # One stud in each corner of the rim, half a pixel in from its edge (the rim is 2.5 to 13.5). Until 1.29.10 the
+    # low ones were at 2.5, hanging over the edge, so the pedestal didn't look the same from every side.
+    for i, (x, z) in enumerate(((3.5, 3.5), (12.5, 3.5), (3.5, 12.5), (12.5, 12.5))):
         els.append(box(f"stud{i}", (x - 0.5, 12, z - 0.5), (x + 0.5, 12.5, z + 0.5), "trim"))
     s["pedestal"] = save_shape("block/pedestal", shape({"stone": BASALT, "matter": t["darkmatter"], "trim": BRASS}, els))
 
@@ -406,7 +408,9 @@ def make_shapes(t):
     ]
     for i, (x, z) in enumerate(((0, 0), (14, 0), (0, 14), (14, 14))):
         els.append(box(f"post{i}", (x, 0, z), (x + 2, 10, z + 2), "frame"))
-    for i, (x, z, ry) in enumerate(((5.5, 5.5, 45), (9.5, 5.5, -45), (5.5, 9.5, -45), (9.5, 9.5, 45))):
+    # A prong outside each corner of the crystal (6 to 10). Until 1.29.10 three of the four were at 9.5, inside the
+    # crystal where they couldn't be seen, so the collector showed one prong and only from one corner.
+    for i, (x, z, ry) in enumerate(((5.5, 5.5, 45), (10.5, 5.5, -45), (5.5, 10.5, -45), (10.5, 10.5, 45))):
         els.append(box(f"prong{i}", (x - 0.4, 11.5, z - 0.4), (x + 0.4, 14.5, z + 0.4), "metal"))
     s["collector"] = save_shape("block/energycollector", shape(
         {"wood": EBONY, "frame": EBONY_LOG, "metal": BRASS, "glow": gemtex("citrine"), "glass": gemtex("citrine")}, els))
