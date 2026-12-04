@@ -74,6 +74,8 @@ namespace VintageE
         public int EmcHudOffsetY = 10;
         /// <summary>A line under the EMC value of every block and item saying whether you've learned it for transmutation (1.28.0).</summary>
         public bool LearnedTooltip = true;
+        /// <summary>That line in colour (1.29.8): green when learned, red when not. Off: the words alone, as before.</summary>
+        public bool LearnedTooltipColors = true;
 
         public static readonly string[] Positions = { "TopLeft", "TopCenter", "TopRight", "MiddleLeft", "MiddleRight", "BottomLeft", "BottomCenter", "BottomRight" };
 

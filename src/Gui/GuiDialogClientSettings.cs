@@ -103,12 +103,16 @@ namespace VintageE
             y2 += hudNoteBounds.fixedHeight + 14;
             ElementBounds tipSwitch = ElementBounds.Fixed(Column2, y2, 30, 30);
             ElementBounds tipLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, 22);
+            // Under it and set in a little, as a part of it: that line in colour (1.29.8).
+            y2 += 36;
+            ElementBounds tipColorSwitch = ElementBounds.Fixed(Column2 + 20, y2, 30, 30);
+            ElementBounds tipColorLabel = ElementBounds.Fixed(Column2 + 60, y2 + 5, Width - 60, 22);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
             bgBounds.WithChildren(lookHeading, lookDrop, lookNoteBounds, hotSwitch, hotLabel, hooksSwitch, hooksLabel, heading, iconSwitch, iconLabel, sizeLabel, sizeSlider, posLabel, posDrop, offLabel, offXLabel, offX, offYLabel, offY,
                 glowSwitch, glowLabel, colorLabel, colorDrop, colorText, noteBounds, doneBounds,
-                emcHeading, hudSwitch, hudLabel, hudPosLabel, hudPosDrop, hudOffLabel, hudOffXLabel, hudOffX, hudOffYLabel, hudOffY, hudNoteBounds, tipSwitch, tipLabel);
+                emcHeading, hudSwitch, hudLabel, hudPosLabel, hudPosDrop, hudOffLabel, hudOffXLabel, hudOffX, hudOffYLabel, hudOffY, hudNoteBounds, tipSwitch, tipLabel, tipColorSwitch, tipColorLabel);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             string[] posNames = VintageEClientConfig.Positions.Select(p => Lang.Get("vintagee:clientcfg-pos-" + p.ToLowerInvariant())).ToArray();
@@ -167,6 +171,8 @@ namespace VintageE
                     .AddStaticText(hudNote, detail, hudNoteBounds)
                     .AddSwitch(on => { if (!composing) { Cfg.LearnedTooltip = on; Changed(); } }, tipSwitch, "learnedtip")
                     .AddStaticText(Lang.Get("vintagee:clientcfg-learnedtip"), label, tipLabel)
+                    .AddSwitch(on => { if (!composing) { Cfg.LearnedTooltipColors = on; Changed(); } }, tipColorSwitch, "learnedtipcolor")
+                    .AddStaticText(Lang.Get("vintagee:clientcfg-learnedtip-color"), label, tipColorLabel)
                     .AddSmallButton(Lang.Get("vintagee:clientcfg-done"), () => TryClose(), doneBounds)
                 .EndChildElements()
                 .Compose();
@@ -183,6 +189,7 @@ namespace VintageE
             SingleComposer.GetNumberInput("emchudoffx").SetValue(Cfg.EmcHudOffsetX.ToString(CultureInfo.InvariantCulture));
             SingleComposer.GetNumberInput("emchudoffy").SetValue(Cfg.EmcHudOffsetY.ToString(CultureInfo.InvariantCulture));
             SingleComposer.GetSwitch("learnedtip").SetValue(Cfg.LearnedTooltip);
+            SingleComposer.GetSwitch("learnedtipcolor").SetValue(Cfg.LearnedTooltipColors);
             composing = false;
         }
 

@@ -62,6 +62,16 @@ namespace VintageE
             old?.Normalize();
             Check(old != null && old.EmcHud && old.LearnedTooltip && old.EmcHudPosition == "TopLeft" && !old.WatchIcon && old.WatchIconPosition == "BottomLeft",
                 "a client settings file from before 1.28.0 gets the display and the learned line switched on, and keeps its own settings");
+
+            // 1.29.8: the learned line in colour (a player asked: "learned green, not learned red").
+            string plainYes = Vintagestory.API.Config.Lang.Get("vintagee:tooltip-learned"), plainNo = Vintagestory.API.Config.Lang.Get("vintagee:tooltip-notlearned");
+            string yes = CollectibleBehaviorEmcTooltip.LearnedText(true, true), no = CollectibleBehaviorEmcTooltip.LearnedText(false, true);
+            Check(yes == "<font color=\"#84ff84\">" + plainYes + "</font>" && no == "<font color=\"#ff8484\">" + plainNo + "</font>" && plainYes != plainNo
+                  && plainYes.IndexOfAny(new[] { '<', '>' }) < 0 && plainNo.IndexOfAny(new[] { '<', '>' }) < 0,
+                $"the learned line is green when learned and red when not, one whole tag around plain words ({yes} / {no})");
+            Check(CollectibleBehaviorEmcTooltip.LearnedText(true, false) == plainYes && CollectibleBehaviorEmcTooltip.LearnedText(false, false) == plainNo
+                  && old != null && old.LearnedTooltipColors && Vintagestory.API.Config.Lang.HasTranslation("vintagee:clientcfg-learnedtip-color", false, false),
+                "with the colour switched off the line is the words alone; a settings file from before has the colour on, and its switch has a label");
             var odd = new VintageEClientConfig { EmcHudPosition = "bottomright", EmcHudOffsetX = 99999, WatchIconPosition = "nowhere" };
             odd.Normalize();
             Check(odd.EmcHudPosition == "BottomRight" && odd.EmcHudOffsetX == 2000 && odd.WatchIconPosition == "TopRight"

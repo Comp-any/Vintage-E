@@ -105,7 +105,24 @@ namespace VintageE
         {
             IPlayer player = mod.Capi?.World?.Player;
             if (player == null || !PlayerEmc.ClientHasEmc) return null;
-            return Lang.Get(Learned(mod, player, stack) ? "vintagee:tooltip-learned" : "vintagee:tooltip-notlearned");
+            return LearnedText(Learned(mod, player, stack), mod.ClientConfig?.LearnedTooltipColors != false);
+        }
+
+        /// <summary>
+        /// The learned line's colours (1.29.8, asked for by a player: "learned green, not learned red"). Light enough to
+        /// read on the tooltip's dark background. The words still say which it is, so the colour is never the only sign.
+        /// </summary>
+        public const string LearnedColor = "#84ff84", NotLearnedColor = "#ff8484";
+
+        /// <summary>
+        /// The learned line as the tooltip shows it. Coloured, it is wrapped the way the game colours its own tooltip
+        /// lines (CollectibleObject.GetHeldItemInfo writes &lt;font color="#bbbbbb"&gt;, read from 1.22.7). The colour
+        /// is put on here and not in the lang file, so a translation stays plain words.
+        /// </summary>
+        public static string LearnedText(bool learned, bool coloured)
+        {
+            string text = Lang.Get(learned ? "vintagee:tooltip-learned" : "vintagee:tooltip-notlearned");
+            return coloured ? "<font color=\"" + (learned ? LearnedColor : NotLearnedColor) + "\">" + text + "</font>" : text;
         }
 
         /// <summary>

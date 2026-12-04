@@ -2,6 +2,12 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.8 — 2026-12-04
+
+### Added
+- **The learned line on items is in colour** (asked for by a player): "Learned for transmutation" is green, "Not learned for transmutation yet" is red. The words are the same as before, so the colour is never the only sign.
+  - To have the line without colour, switch off **In colour: green when learned, red when not** in Vintage-E's settings for this computer (type `.vintagee` in chat), under the switch for the line itself.
+
 ## 1.29.7 — 2026-11-29
 
 How sure each value is.

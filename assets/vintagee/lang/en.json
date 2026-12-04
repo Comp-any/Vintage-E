@@ -2374,6 +2374,7 @@
   "clientcfg-emchud": "Show my EMC on screen",
   "clientcfg-emchud-note": "With how much it changed a second over the last ten seconds. Hidden while you have no EMC.",
   "clientcfg-learnedtip": "Say on blocks and items whether I've learned them",
+  "clientcfg-learnedtip-color": "In colour: green when learned, red when not",
   "cmd-know-othersadmin": "Only admins can do this for another player.",
   "cmd-know-needcode": "Name a block or item code when running this from the console (for example game:ingot-copper).",
   "cmd-know-unknowncode": "No block or item is called {0}. Try a full code like game:ingot-copper, or hold it and leave the code out.",
