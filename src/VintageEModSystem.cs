@@ -1928,7 +1928,7 @@ namespace VintageE
             catch (Exception e)
             {
                 Mod.Logger.Error("Vintage-E: explaining {0} failed: {1}", packet.Loops ? "the loops" : packet.Key, e);
-                player.SendMessage(GlobalConstants.GeneralChatGroup, "Vintage-E: that failed (" + e.Message + "), see the server log.", EnumChatType.CommandError);
+                player.SendMessage(GlobalConstants.GeneralChatGroup, EmcCommands.ChatSafe("Vintage-E: that failed (" + e.Message + "), see the server log."), EnumChatType.CommandError);
             }
         }
 
@@ -2152,7 +2152,7 @@ namespace VintageE
                 catch (Exception e)
                 {
                     Mod.Logger.Error("Vintage-E: /emc diagnose failed: {0}", e);
-                    player.SendMessage(GlobalConstants.GeneralChatGroup, "Vintage-E: the diagnosis failed (" + e.Message + "), see the server log.", EnumChatType.CommandError);
+                    player.SendMessage(GlobalConstants.GeneralChatGroup, EmcCommands.ChatSafe("Vintage-E: the diagnosis failed (" + e.Message + "), see the server log."), EnumChatType.CommandError);
                 }
                 return;
             }
@@ -2170,7 +2170,7 @@ namespace VintageE
                     if (failure != null)
                     {
                         Mod.Logger.Error("Vintage-E: /emc diagnose failed: {0}", failure);
-                        player.SendMessage(GlobalConstants.GeneralChatGroup, "Vintage-E: the diagnosis failed (" + failure.Message + "), see the server log.", EnumChatType.CommandError);
+                        player.SendMessage(GlobalConstants.GeneralChatGroup, EmcCommands.ChatSafe("Vintage-E: the diagnosis failed (" + failure.Message + "), see the server log."), EnumChatType.CommandError);
                         return;
                     }
                     try

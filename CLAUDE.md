@@ -15,6 +15,21 @@ needs no `sleep`.
 - Take the run id from the URL `gh workflow run` prints; don't poll `actions/runs` for it.
 - Never spin an `until` loop on `gh api` (or `git ls-remote`): it asks as fast as it can. Wait on the run instead.
 
+## Texts the game reads as formatting (1.29.11)
+
+- Chat, tooltips, item descriptions, the handbook and the game's own command help (`/help emc`, the command handbook:
+  every `WithDescription`) are read as formatted text. Anything between `<` and `>` is a tag, and one left open makes
+  the game log "Found closing tag <font> ... but <x> should be closed first" each time the text is drawn. Vintage
+  Doctor lists such texts under Vintage-E.
+- A placeholder is written `‹name›` (U+2039/U+203A, which every font of the game has), never `<name>`, and not
+  `&lt;name&gt;` either: the same texts also go to the console, saved reports, the clipboard and windows that draw
+  text as it is, where an entity would show as typed.
+- `tools/validate_assets.py` refuses a tag the game doesn't know, a tag left open, a bare `<` or `>` in a lang text,
+  and `<` or `>` in a command's description or a usage line of `/emc help`. The self-test (`SelfTestLangTags.cs`) puts
+  every text and the game's help for `/emc` through the game's own reader.
+- Text built in code that goes to chat outside a command's answer (`player.SendMessage`) goes through
+  `EmcCommands.ChatSafe` when it can hold anything not written here (an exception's message, a log line).
+
 ## The doctor and Vintage Doctor (1.26.0)
 
 - With the mod Vintage Doctor (github.com/Comp-any/Vintage-Doctor, 1.2.0+) on the server and on a player's game, the

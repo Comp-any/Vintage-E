@@ -295,7 +295,7 @@ def lang_lines():
     out["diag-mach-collector-sun"] = "A Compact Sun on top: full sun all the time, ×{0}."
     out["diag-mach-flower"] = "{0}: owner {1} (in the game: {2}), makes {3} EMC a second (×{4} sun), {5} EMC waiting."
     out["diag-mach-owned-noowner"] = "It has no owner, so it does nothing."
-    out["diag-mach-owned-noowner-fix"] = "Right-click it to make it yours, or an admin can give it to someone with /emc setowner <player> while looking at it."
+    out["diag-mach-owned-noowner-fix"] = "Right-click it to make it yours, or an admin can give it to someone with /emc setowner ‹player› while looking at it."
     out["diag-mach-flower-offline-why"] = "Its owner isn't in the game: it keeps what it makes and pays it all when they're back."
     out["diag-mach-flower-sun-how"] = "A Compact Sun right under it would make it make ×{0}."
     out["diag-mach-link"] = "{0}: owner {1} (in the game: {2}), makes {3}; {4}; {5} EMC waiting for the owner, {6} items waiting to be burned."

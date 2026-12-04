@@ -116,14 +116,14 @@ namespace VintageE
                 .EndSubCommand()
                 .BeginSubCommand("methods")
                     .WithAlias("method")
-                    .WithDescription("Other mods' crafting methods: every method and recipe, what each uses and makes, its extra costs (power, heat) and their prices, with switches; or one mod or method; 'export <modid>' writes what Vintage-E understood, 'copy <modid>' copies a mod's methods to ModConfig/vintagee-methods to change there, 'reload' asks the mods again and reads that folder")
+                    .WithDescription("Other mods' crafting methods: every method and recipe, what each uses and makes, its extra costs (power, heat) and their prices, with switches; or one mod or method; 'export ‹modid›' writes what Vintage-E understood, 'copy ‹modid›' copies a mod's methods to ModConfig/vintagee-methods to change there, 'reload' asks the mods again and reads that folder")
                     .RequiresPrivilege(Privilege.controlserver)
                     .WithArgs(parsers.OptionalWord("what"), parsers.OptionalWord("which"))
                     .HandleWith(Safe(args => Methods(mod, sapi, args, args[0] as string, args[1] as string)))
                 .EndSubCommand()
                 .BeginSubCommand("compat")
                     .WithAlias("compatibility")
-                    .WithDescription("Open a window of the compatibility value files (last-resort values for other mods' raw materials): which are active, and switch them off or on; or: /emc compat disable|enable <name>")
+                    .WithDescription("Open a window of the compatibility value files (last-resort values for other mods' raw materials): which are active, and switch them off or on; or: /emc compat disable|enable ‹name›")
                     .RequiresPrivilege(Privilege.controlserver)
                     .WithArgs(parsers.OptionalWordRange("action", "disable", "enable", "off", "on", "list"), parsers.OptionalWord("name"))
                     .HandleWith(Safe(args => Compat(mod, args, args[0] as string, args[1] as string)))
@@ -225,38 +225,38 @@ namespace VintageE
         {
             ("/emc", "cmdhelp-emc", false),
             ("/emc help", "cmdhelp-help", false),
-            ("/emc diagnose [hand|<code>|<mod id>|mods|sporadic|mapping]", "cmdhelp-diagnose", true),
+            ("/emc diagnose [hand|‹code›|‹mod id›|mods|sporadic|mapping]", "cmdhelp-diagnose", true),
             ("/emc missing", "cmdhelp-missing", true),
             ("/emc blacklist", "cmdhelp-blacklist", true),
             ("/emc contents", "cmdhelp-contents", true),
-            ("/emc contents <item|full|itemprice|default>", "cmdhelp-contentsset", true),
+            ("/emc contents item|full|itemprice|default", "cmdhelp-contentsset", true),
             ("/emc configure [setting] [value]", "cmdhelp-configure", true),
-            ("/emc set <value>", "cmdhelp-set", true),
+            ("/emc set ‹value›", "cmdhelp-set", true),
             ("/emc clear", "cmdhelp-clear", true),
             ("/emc recalc", "cmdhelp-recalc", true),
             ("/emc dump", "cmdhelp-dump", true),
-            ("/emc dump hand|<code>", "cmdhelp-dumphand", true),
+            ("/emc dump hand|‹code›", "cmdhelp-dumphand", true),
             ("/emc loop", "cmdhelp-loop", true),
             ("/emc notransmute", "cmdhelp-notransmute", true),
             ("/emc notransmute add|remove", "cmdhelp-notransmuteset", true),
             ("/emc graylist", "cmdhelp-graylist", true),
             ("/emc graylist add|remove", "cmdhelp-graylistset", true),
             ("/emc recipe", "cmdhelp-recipe", true),
-            ("/emc recipe add|remove <output = ingredients>", "cmdhelp-recipeset", true),
-            ("/emc methods [<mod id>|<method>|export <mod id>|copy <mod id>|reload]", "cmdhelp-methods", true),
+            ("/emc recipe add|remove ‹output = ingredients›", "cmdhelp-recipeset", true),
+            ("/emc methods [‹mod id›|‹method›|export ‹mod id›|copy ‹mod id›|reload]", "cmdhelp-methods", true),
             ("/emc compat", "cmdhelp-compat", true),
-            ("/emc compat disable|enable <name>", "cmdhelp-compatset", true),
-            ("/emc add <amount> [player]", "cmdhelp-add", true),
-            ("/emc remove <amount> [player]", "cmdhelp-remove", true),
-            ("/emc setemc <amount> [player]", "cmdhelp-setemc", true),
-            ("/emc learn [hand|<code>] [player]", "cmdhelp-learn", false),
-            ("/emc unlearn [hand|<code>] [player]", "cmdhelp-unlearn", false),
-            ("/emc knows [hand|<code>] [player]", "cmdhelp-knows", false),
+            ("/emc compat disable|enable ‹name›", "cmdhelp-compatset", true),
+            ("/emc add ‹amount› [player]", "cmdhelp-add", true),
+            ("/emc remove ‹amount› [player]", "cmdhelp-remove", true),
+            ("/emc setemc ‹amount› [player]", "cmdhelp-setemc", true),
+            ("/emc learn [hand|‹code›] [player]", "cmdhelp-learn", false),
+            ("/emc unlearn [hand|‹code›] [player]", "cmdhelp-unlearn", false),
+            ("/emc knows [hand|‹code›] [player]", "cmdhelp-knows", false),
             ("/emc balance [player]", "cmdhelp-balance", false),
             ("/emc knowledge [player]", "cmdhelp-knowledge", false),
-            ("/emc forgetall <player>", "cmdhelp-forgetall", true),
+            ("/emc forgetall ‹player›", "cmdhelp-forgetall", true),
             ("/emc fuels", "cmdhelp-fuels", false),
-            ("/emc setowner <player>", "cmdhelp-setowner", true),
+            ("/emc setowner ‹player›", "cmdhelp-setowner", true),
             ("/emc yes", "cmdhelp-yes", true),
             ("/emc no", "cmdhelp-no", true),
         };

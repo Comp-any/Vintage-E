@@ -2,6 +2,19 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.11 — 2026-12-05
+
+### Fixed
+- **Vintage-E's texts no longer make the game log errors about formatting tags** (reported through Vintage Doctor 1.12.1: "vintagee:diag-compat-disabled-fix: <name> is opened and never closed"). The game reads chat, tooltips, the handbook and its own command help as formatted text, where anything between `<` and `>` is a tag. Vintage-E wrote the part of a command you fill in that way (`/emc compat enable <name>`, `/emc set <value>`), so the game took it for a tag that is never closed and wrote "Found closing tag ... but <name> should be closed first" to the log each time it drew such a text. The text was usually still shown.
+  - Such a part is now written `‹name›` (single angle quotes) everywhere: in 28 texts of the doctor, the settings and the commands, in the list `/emc help` prints, and in the descriptions of `/emc compat` and `/emc methods`. Those two descriptions are the likeliest source of the errors in the report: the game shows them itself, in `/help emc` and in its command handbook, without making them safe first.
+  - What stands in for an address, a user folder or a player id in a log line the doctor quotes is written the same way (`‹address›`, `‹user›`, `‹id›`).
+  - In Vintage-E's own windows a font that lacks `‹ ›` shows `<` and `>` instead. Those windows draw text as it is, so nothing reads them as tags there.
+  - A chat message that quotes an error ("that failed (...)") is made safe for chat first.
+- Nothing else changes: no values, no blocks, no settings. The commands are typed as before, without the marks around the part you fill in.
+
+### For anyone changing texts
+- A placeholder in a text is `‹name›`, never `<name>`. `tools/validate_assets.py` now reads every text the way the game does and refuses a tag the game doesn't know, a tag left open, and a `<` or `>` in a command's description or usage line. The self-test checks the same with the game's own reader, on every text and on the help the game builds for `/emc`.
+
 ## 1.29.10 — 2026-12-04
 
 ### Fixed

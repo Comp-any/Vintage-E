@@ -240,11 +240,11 @@ namespace VintageE
         static readonly Regex HomePath = new Regex(@"(/home/|/Users/|[A-Z]:\\Users\\)[^/\\\s]+", RegexOptions.Compiled);
 
         /// <summary>Addresses, player ids and user folders taken out of a line before it goes into a report someone may post.</summary>
-        static string Anonymise(string line)
+        internal static string Anonymise(string line)
         {
-            line = Ip.Replace(line, "<address>");
-            line = HomePath.Replace(line, "$1<user>"); // before the id pass, so a user folder isn't eaten as an id
-            line = Uid.Replace(line, "<id>");
+            line = Ip.Replace(line, "‹address›");
+            line = HomePath.Replace(line, "$1‹user›"); // before the id pass, so a user folder isn't eaten as an id
+            line = Uid.Replace(line, "‹id›");
             return line;
         }
 
@@ -776,7 +776,7 @@ namespace VintageE
             catch (Exception e) { sb.Append("(could not serialize: ").Append(e.Message).Append(')'); }
             sb.Append('\n');
 
-            string text = HomePath.Replace(Ip.Replace(sb.ToString(), "<address>"), "$1<user>");
+            string text = HomePath.Replace(Ip.Replace(sb.ToString(), "‹address›"), "$1‹user›");
             text = Regex.Replace(text, @"\n{3,}", "\n\n"); text = Regex.Replace(text, @"== Diagnosis ==\n+== Is EMC mapped at all\? ==", "== Diagnosis ==");
             string file = null;
             try

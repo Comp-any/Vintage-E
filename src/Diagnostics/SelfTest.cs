@@ -2698,6 +2698,8 @@ namespace VintageE
             catch (Exception e) { Check(false, "the picked-up clutter checks threw " + e); }
             try { CheckStorageTweaks(); }
             catch (Exception e) { Check(false, "the Storage Tweaks checks threw " + e); }
+            try { CheckLangTags(); }
+            catch (Exception e) { Check(false, "the checks of texts and formatting tags threw " + e); }
             try { CheckDecimalEmc(); }
             catch (Exception e) { Check(false, "the decimal EMC checks threw " + e); }
             try { CheckQuickWins(); }

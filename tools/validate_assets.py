@@ -113,20 +113,47 @@ for f in os.listdir(os.path.join(A, "entities")):
 
 lang = load(os.path.join(A, "lang", "en.json")) or {}
 # The game reads every text it shows in chat, a tooltip or the handbook as formatting tags, and writes an error to
-# the log for a ">" that closes nothing or a "</x>" that was never opened (it then shows the text wrongly or not at
-# all). Vintage Doctor lists such texts under the mod. "A -> B" was one (loop-header, until 1.26.7): write "A to B",
-# or &gt; / &lt; where the character itself has to show.
+# the log for a ">" that closes nothing, a "</x>" that was never opened, or a tag still open when the game's own
+# formatting around the text closes (it then shows the text wrongly or not at all). Vintage Doctor lists such texts
+# under the mod. "A -> B" was one (loop-header, until 1.26.7): write "A to B", or &gt; / &lt; where the character
+# itself has to show. "/emc set <value>" was another (28 texts until 1.29.11): the game takes <value> for a tag that
+# is never closed. A placeholder is written with single angle quotes, ‹value›, which every font of the game has and
+# which mean nothing to it, so the text is right in chat, in a window, in the console and in a saved file alike.
+# The tags are the ones VtmlUtil.Richtextify knows (game 1.22.7); the reading is VtmlParser.Tokenize's.
+VTML_TAGS = {"a", "br", "clear", "code", "font", "hk", "hotkey", "i", "icon", "itemstack", "strong"}
+
+def tag_problems(text):
+    """What the game would trip over in a text it reads as formatting, in words; empty when it is fine."""
+    problems, stack = [], []
+    for m in re.finditer(r"<([^<>]*)>", text):
+        inner = m.group(1)
+        closing = inner.startswith("/")
+        name = (inner[1:] if closing else inner).strip().split(" ")[0].rstrip("/")
+        if name not in VTML_TAGS:
+            problems.append(f"has '<{inner}>', which the game reads as a formatting tag (and it isn't one): write a placeholder as \u2039{inner}\u203a")
+            continue
+        if closing:
+            if not stack: problems.append(f"closes <{name}> that was never opened")
+            elif stack[-1] != name: problems.append(f"closes <{name}> while <{stack[-1]}> is still open")
+            if stack: stack.pop()
+        elif name != "br" and not inner.endswith("/"): stack.append(name)
+    if stack: problems.append("opens " + ", ".join(f"<{n}>" for n in stack) + " and never closes it")
+    rest = re.sub(r"<[^<>]*>", "", text)
+    if ">" in rest: problems.append("has a '>' that isn't part of a tag (the game reads it as one): write &gt; or use words")
+    if "<" in rest: problems.append("has a '<' that isn't part of a tag (the game reads it as one): write &lt; or use words")
+    return problems
+
 for key, text in lang.items():
     if not isinstance(text, str) or ("<" not in text and ">" not in text): continue
-    opened = []
-    rest = text
-    for m in re.finditer(r"<(/?)([a-zA-Z][a-zA-Z0-9]*)[^<>]*>", text):
-        if m.group(1):
-            if m.group(2).lower() not in opened: errors.append(f"lang: {key} closes <{m.group(2)}> that was never opened")
-        else: opened.append(m.group(2).lower())
-    rest = re.sub(r"</?[a-zA-Z][^<>]*>", "", text)
-    if ">" in rest: errors.append(f"lang: {key} has a '>' that isn't part of a tag (the game reads it as one): write &gt; or use words")
-    if "<" in rest: errors.append(f"lang: {key} has a '<' that isn't part of a tag (the game reads it as one): write &lt; or use words")
+    for problem in tag_problems(text): errors.append(f"lang: {key} {problem}")
+# The game puts a command's description into its own help (/help emc, the command handbook) as formatting too, and
+# the usage lines of /emc help go to chat: no < or > in those either.
+for m in re.finditer(r'\.(WithDescription|WithAdditionalInformation|WithExamples)\(\s*"((?:[^"\\]|\\.)*)"', cs):
+    if "<" in m.group(2) or ">" in m.group(2):
+        errors.append(f"code: a command's {m.group(1)[4:]} has a '<' or '>' (the game shows it as formatting): {m.group(2)[:70]}...")
+for m in re.finditer(r'\(\s*"(/emc [^"]*)"\s*,\s*"cmdhelp-', cs):
+    if "<" in m.group(1) or ">" in m.group(1):
+        errors.append(f"code: the usage line '{m.group(1)}' of /emc help has a '<' or '>': write a placeholder as \u2039name\u203a")
 # Not the self-test's text.Contains("vintagee:diag-...") checks: those look for a key that was left untranslated
 # in a report (the start of a family of keys), and aren't keys themselves. They made this script fail, and
 # build/package.sh with it.

@@ -27,6 +27,9 @@ namespace VintageE
             ['✓'] = "OK", ['⚠'] = "!", ['✖'] = "x", ['⚒'] = "»",
             ['▸'] = "»", ['▾'] = "-", ['○'] = "o", ['●'] = "*", ['•'] = "-",
             ['≤'] = "<=", ['≥'] = ">=", ['≠'] = "!=", ['≈'] = "~", ['…'] = "...", ['−'] = "-",
+            // Around a placeholder in a text ("/emc set ‹value›", 1.29.11): the texts can't hold < and >, which chat
+            // and tooltips read as formatting tags. These windows draw text as it is, so here the plain ones are safe.
+            ['‹'] = "<", ['›'] = ">",
         };
 
         static readonly Dictionary<char, bool> known = new Dictionary<char, bool>();
