@@ -122,8 +122,8 @@ namespace VintageE
             string forgetNobody = RunCommand("/emc forgetall");
             Check(!forgetNobody.EndsWith("[Success]", StringComparison.Ordinal), $"/emc forgetall needs a player named ({forgetNobody})");
             string help = RunCommand("/emc help");
-            string[] listed = { "/emc balance", "/emc unlearn", "/emc knows", "/emc knowledge", "/emc forgetall", "/emc fuels", "/emc learn [hand|&lt;code&gt;] [player]" };
-            var missingHelp = listed.Where(l => !help.Contains(l) && !help.Contains(l.Replace("&lt;", "<").Replace("&gt;", ">"))).ToList();
+            string[] listed = { "/emc balance", "/emc unlearn", "/emc knows", "/emc knowledge", "/emc forgetall", "/emc fuels", "/emc learn [hand|\u2039code\u203a] [player]" }; // a placeholder is \u2039code\u203a since 1.29.11
+            var missingHelp = listed.Where(l => !help.Contains(l)).ToList();
             Check(missingHelp.Count == 0, "/emc help lists the new commands" + (missingHelp.Count == 0 ? "" : " (missing " + string.Join(", ", missingHelp) + ")"));
 
             // /emc forgetall asks a second time first.

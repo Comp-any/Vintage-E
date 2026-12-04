@@ -946,8 +946,11 @@ namespace VintageE
             // (The first line was the text "loop-header" until 1.26.7. Nothing showed it any more, and Vintage Doctor
             // rightly listed it as a text with a formatting tag out of place.)
             string raw = "1 value loop(s). A -> B means A is only made from B, so none of them can get a value:\n1. game:a -> game:b -> game:a  /emc set <value>";
-            bool rawBroken = VtmlParser.Tokenize(sapi.Logger, raw).Any(t => !(t is VtmlTextToken));
-            bool safeClean = VtmlParser.Tokenize(sapi.Logger, EmcCommands.ChatSafe(raw)).All(t => t is VtmlTextToken);
+            // Read with a logger of the test's own (1.29.11): the game's reader writes an error for each stray ">", and
+            // with the server's logger those were three errors about formatting tags in the test server's log.
+            var quiet = new TagComplaints();
+            bool rawBroken = VtmlParser.Tokenize(quiet, raw).Any(t => !(t is VtmlTextToken));
+            bool safeClean = VtmlParser.Tokenize(quiet, EmcCommands.ChatSafe(raw)).All(t => t is VtmlTextToken);
             Check(rawBroken && safeClean, $"/emc answers are escaped for the chat's markup (unescaped breaks: {rawBroken}, escaped is plain text: {safeClean})");
             string loopAnswer = RunCommand("/emc loop");
             Check(File.Exists(Path.Combine(dir, "emc-loops.txt")) && loopAnswer.Contains("emc-loops.txt"), "/emc loop writes emc-loops.txt: " + loopAnswer.Split('\n')[0]);
