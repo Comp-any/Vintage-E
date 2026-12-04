@@ -2694,6 +2694,8 @@ namespace VintageE
             catch (Exception e) { Check(false, "the shift-click to burn checks threw " + e); }
             try { CheckCollectedClutter(); }
             catch (Exception e) { Check(false, "the picked-up clutter checks threw " + e); }
+            try { CheckStorageTweaks(); }
+            catch (Exception e) { Check(false, "the Storage Tweaks checks threw " + e); }
             try { CheckDecimalEmc(); }
             catch (Exception e) { Check(false, "the decimal EMC checks threw " + e); }
             try { CheckQuickWins(); }

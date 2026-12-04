@@ -202,6 +202,16 @@ namespace VintageE
                     .RequiresPrivilege(Privilege.chat)
                     .HandleWith(Safe(args => Fuels(mod, sapi, args)))
                 .EndSubCommand()
+                .BeginSubCommand("yes")
+                    .WithDescription("Answer yes to what Vintage-E asked in chat: put the Alchemical Chest on the mod Storage Tweaks' list of containers")
+                    .RequiresPrivilege(Privilege.controlserver)
+                    .HandleWith(Safe(args => TextCommandResult.Success(mod.AnswerStorageTweaks(true, args.LanguageCode, args.Caller.Player?.PlayerName))))
+                .EndSubCommand()
+                .BeginSubCommand("no")
+                    .WithDescription("Answer no to what Vintage-E asked in chat; it isn't asked again")
+                    .RequiresPrivilege(Privilege.controlserver)
+                    .HandleWith(Safe(args => TextCommandResult.Success(mod.AnswerStorageTweaks(false, args.LanguageCode, args.Caller.Player?.PlayerName))))
+                .EndSubCommand()
                 .BeginSubCommand("setowner")
                     .WithDescription("Give the Power Flower or EMC Link you're looking at to an online player")
                     .RequiresPrivilege(Privilege.controlserver)
@@ -247,6 +257,8 @@ namespace VintageE
             ("/emc forgetall <player>", "cmdhelp-forgetall", true),
             ("/emc fuels", "cmdhelp-fuels", false),
             ("/emc setowner <player>", "cmdhelp-setowner", true),
+            ("/emc yes", "cmdhelp-yes", true),
+            ("/emc no", "cmdhelp-no", true),
         };
 
         static TextCommandResult Help(TextCommandCallingArgs args)

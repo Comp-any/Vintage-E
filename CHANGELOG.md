@@ -2,6 +2,17 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.9 — 2026-12-04
+
+### Added
+- **The mod Storage Tweaks can fill the Alchemical Chest with its "store nearby" button** (a player found it worked with every storage but the chest). That mod only uses containers on its own list, and the chest isn't on it. Vintage-E doesn't change another mod's settings by itself, so it asks:
+  - When Vintage-E finds Storage Tweaks and the chest isn't on its list, **an admin who joins is asked in chat** (in single player: you). The server's log has the question too, and the console can answer.
+  - **`/emc yes`** puts the chest on that mod's list and has the mod build its list again. **It works at once: no restart.** (Storage Tweaks has no command for reading its settings again; Vintage-E calls the part of it that builds the list.) The reply says so, or says to restart if a later version of that mod can't be asked to rebuild.
+  - **`/emc no`** leaves it alone and **the question is never asked again**. `/emc yes` still works if you change your mind.
+  - The answer is the new setting `StorageTweaksContainers` (`Ask`, `Yes`, `No`; also in `/emc configure`). With `Yes`, Vintage-E checks at every start and adds the chest back if it is missing.
+  - Only the Alchemical Chest is offered. The Transmutation Table, condensers, EMC Link and matter furnaces are never put on that list: what goes into them is used up.
+  - If that mod's own `ContainerBlacklist` excludes the chest, the reply says so. If a future version of it is built differently, Vintage-E touches nothing and tells the admin the line to add by hand.
+
 ## 1.29.8 — 2026-12-04
 
 ### Added

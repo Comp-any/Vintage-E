@@ -280,6 +280,16 @@ Value files can also hold:
 | `/emc forgetall <player>` | admin | Forget everything a player has learned. Asks you to run it a second time within 30 seconds first; can't be undone |
 | `/emc fuels` | everyone | The fuels an Energy Collector's fuel slot upgrades, cheapest first, with their values and what each step costs |
 | `/emc setowner <player>` | admin | Give the Power Flower or EMC Link you're looking at to an online player |
+| `/emc yes` / `/emc no` | admin | Answer what Vintage-E asked in chat. For now that is one question: with the mod Storage Tweaks installed, whether to put the Alchemical Chest on that mod's list of containers (see below) |
+
+#### Storage Tweaks
+
+The mod [Storage Tweaks](https://mods.vintagestory.at/storagetweaks) has a "store nearby" button that puts what you carry into nearby containers that already hold the same thing. It only uses containers on its own list, and the Alchemical Chest isn't on it. When Vintage-E finds that mod, an admin who joins is asked in chat:
+
+- `/emc yes` puts the chest on that mod's list (the `AdditionalContainerWhitelist` setting in `ModConfig/storagetweaks-server.json`) and has the mod build its list again, so it works at once with no restart. Vintage-E checks again at every start and adds it back if it is missing.
+- `/emc no` leaves it alone, and the question isn't asked again. `/emc yes` still works later.
+
+The answer is the setting `StorageTweaksContainers` (`Ask`, `Yes`, `No`) in `ModConfig/vintagee.json`. Only the Alchemical Chest is offered: what goes into a Transmutation Table, a condenser or a matter furnace is used up there. To take the chest off again, remove `vintagee:alchemicalchest*` from that mod's settings file and set `StorageTweaksContainers` to `No`.
 
 ## Recipes
 

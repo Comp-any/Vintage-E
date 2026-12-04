@@ -245,6 +245,16 @@ namespace VintageE
         public bool ProtectContainersWithContents = true;
 
         /// <summary>
+        /// With the mod Storage Tweaks installed: whether its "store nearby" button also fills Vintage-E's Alchemical
+        /// Chest (1.29.9). That mod only uses containers on its own list, and the chest isn't on it. "Ask" (the
+        /// default): an admin who joins is asked in chat and answers /emc yes or /emc no. "Yes": the chest is put on
+        /// that mod's list (its AdditionalContainerWhitelist setting), again at every start if it is missing. "No":
+        /// never, and nobody is asked. See <see cref="StorageTweaksLink"/>.
+        /// </summary>
+        [System.ComponentModel.Description("With the mod Storage Tweaks installed: whether its \"store nearby\" button also fills the Alchemical Chest. That mod only uses containers on its own list. Ask (the default): an admin who joins is asked in chat and answers /emc yes or /emc no. Yes: Vintage-E puts the chest on that mod's list (its AdditionalContainerWhitelist setting), again at every start if it is missing; it works at once, no restart. No: never, and nobody is asked. Changing Yes to No doesn't take the chest off that list again: remove it from ModConfig/storagetweaks-server.json.")]
+        public string StorageTweaksContainers = StorageTweaksLink.Ask;
+
+        /// <summary>
         /// Post a chat line with the mod version and how many EMC values were calculated / are missing,
         /// to each player when they join and to everyone after /emc recalc, set or clear.
         /// </summary>
@@ -383,6 +393,7 @@ namespace VintageE
             HostileCreatures ??= new List<string>();
             StackDataModes ??= new Dictionary<string, string>();
             CollectorFuels ??= new List<string>();
+            StorageTweaksContainers = StorageTweaksLink.Normalize(StorageTweaksContainers);
             // The game's settings loader adds a saved list to the default one instead of replacing it, so the file's
             // fuels came back after the defaults, and every save wrote the longer list: it grew at each restart (1.29.4).
             CollectorFuels = CollectorFuels.Where(f => !string.IsNullOrWhiteSpace(f)).Select(f => f.Trim()).Distinct().ToList();

@@ -162,6 +162,7 @@ namespace VintageE
             ["Look"] = new[] { ProjectELook.LookNew, ProjectELook.LookMiddle, ProjectELook.LookOriginal },
             // 1.21.1: a mistyped word used to be saved as Both without a word.
             ["CraftingMethods"] = new[] { CraftingRoutes.Both, CraftingRoutes.Grid, CraftingRoutes.Realistic },
+            ["StorageTweaksContainers"] = StorageTweaksLink.Choices,
         };
 
         /// <summary>The words a setting can be set to, or null if it isn't one of those settings.</summary>
@@ -408,6 +409,10 @@ namespace VintageE
                     // Players' games read the default from the world's settings when they join.
                     mod.Sapi?.World?.Config?.SetString(VintageEModSystem.WorldLookKey, ProjectELook.NormalizeLook(mod.Config.Look));
                     return Lang.GetL(lang, "vintagee:cfg-rejoin");
+                case "StorageTweaksContainers":
+                    // Set to Yes here instead of answering in chat: done now, with the same answer as /emc yes gives.
+                    if (mod.Config.StorageTweaksContainers == StorageTweaksLink.Yes && mod.StorageTweaks != null) return mod.AnswerStorageTweaks(true, lang, null);
+                    break;
                 case "SelfTestOnStart":
                 case "CraftingMethods": // recipes and item properties are switched when the server starts
                     return Lang.GetL(lang, "vintagee:cfg-restart");

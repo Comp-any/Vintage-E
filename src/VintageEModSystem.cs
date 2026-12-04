@@ -55,6 +55,8 @@ namespace VintageE
         public EmcMappingReport LastReport { get; private set; }
         /// <summary>Server: whether Ancient Armory is installed with none of its items loaded (see <see cref="AncientArmoryCheck"/>). Null until the game runs.</summary>
         public AncientArmoryCheck.Result ArmoryCheck { get; private set; }
+        /// <summary>The mod Storage Tweaks on this server (null: not installed). See <see cref="StorageTweaksLink"/>.</summary>
+        public StorageTweaksLink.Handle StorageTweaks { get; internal set; }
         /// <summary>A player's game: the same for this computer's own copy of Ancient Armory. Null until a few seconds after joining.</summary>
         public AncientArmoryCheck.Result ArmoryCheckHere { get; private set; }
         /// <summary>Other mods' crafting methods as last collected (game thread; mappings read it from any thread).</summary>
@@ -721,6 +723,7 @@ namespace VintageE
                         ArmoryCheck = AncientArmoryCheck.Look(sapi);
                         if (ArmoryCheck.Broken) Mod.Logger.Warning("{0}", AncientArmoryCheck.Message(ArmoryCheck, "en", admin: true));
                     });
+                    Guard.Run(Mod.Logger, "looking for the mod Storage Tweaks", () => LookForStorageTweaks());
                     EnsureMapped(null);
                     if (Config.SelfTestOnStart) sapi.Event.RegisterCallback(Guard.Tick(Mod.Logger, "starting the self-test", () => new SelfTest(this, sapi).Start()), 5000);
                 });
@@ -771,6 +774,7 @@ namespace VintageE
                         Announce(player, LastReport, joining: true);
                     });
                     Guard.Run(Mod.Logger, "telling a joining player that Ancient Armory's items didn't load", () => TellAboutAncientArmory(player));
+                    Guard.Run(Mod.Logger, "asking a joining admin about the mod Storage Tweaks", () => AskAboutStorageTweaks(player));
                 };
             });
 
@@ -1362,6 +1366,70 @@ namespace VintageE
             if (!admin && !Config.AnnounceInChat) return;
             string text = AncientArmoryCheck.Message(ArmoryCheck, player.LanguageCode, admin);
             if (!string.IsNullOrEmpty(text)) player.SendMessage(GlobalConstants.GeneralChatGroup, text, EnumChatType.Notification);
+        }
+
+        /// <summary>
+        /// When the server is up (every mod has started, so Storage Tweaks has built its list): is that mod here, and
+        /// is the Alchemical Chest on its list. With the setting on Yes a missing chest is added now; on Ask the
+        /// question goes to the server's log, and to each admin as they join (<see cref="AskAboutStorageTweaks"/>).
+        /// </summary>
+        void LookForStorageTweaks()
+        {
+            StorageTweaks = StorageTweaksLink.Find(Sapi);
+            if (StorageTweaks == null) return;
+            string setting = StorageTweaksLink.Normalize(Config.StorageTweaksContainers);
+            int missing = StorageTweaksLink.Missing(StorageTweaks, Sapi.World).Count;
+            if (StorageTweaks.Reachable && missing == 0)
+            {
+                Mod.Logger.Notification("Storage Tweaks {0} is installed and the Alchemical Chest is on its list of containers.", StorageTweaks.Version);
+                return;
+            }
+            if (setting == StorageTweaksLink.Yes && StorageTweaks.Reachable)
+            {
+                StorageTweaksLink.Outcome outcome = StorageTweaksLink.Add(Sapi, StorageTweaks, out string detail);
+                Mod.Logger.Notification("Storage Tweaks {0} (StorageTweaksContainers is Yes): {1}", StorageTweaks.Version, StorageTweaksLink.Reply(outcome, detail, "en"));
+                return;
+            }
+            if (StorageTweaksLink.ShouldAsk(setting, StorageTweaks, missing))
+            {
+                Mod.Logger.Notification("{0} (An admin is asked in chat when they join; from this console, type /emc yes or /emc no.)", StorageTweaksLink.Question(StorageTweaks, "en"));
+            }
+            else
+            {
+                Mod.Logger.Notification("Storage Tweaks {0} is installed and the Alchemical Chest isn't on its list of containers (StorageTweaksContainers is {1}{2}).",
+                    StorageTweaks.Version, setting, StorageTweaks.Reachable ? "" : "; " + StorageTweaks.Problem);
+            }
+        }
+
+        /// <summary>An admin who joins while the question is open is asked it. Nobody else is, and nobody after an answer.</summary>
+        void AskAboutStorageTweaks(IServerPlayer player)
+        {
+            if (player == null || StorageTweaks == null || !player.HasPrivilege(Privilege.controlserver)) return;
+            int missing = StorageTweaksLink.Missing(StorageTweaks, Sapi.World).Count;
+            if (!StorageTweaksLink.ShouldAsk(Config.StorageTweaksContainers, StorageTweaks, missing)) return;
+            player.SendMessage(GlobalConstants.GeneralChatGroup, StorageTweaksLink.Question(StorageTweaks, player.LanguageCode), EnumChatType.Notification);
+        }
+
+        /// <summary>
+        /// /emc yes and /emc no (admins, and the console). Yes: the Alchemical Chest goes on Storage Tweaks' list and
+        /// the answer says whether a restart is needed. No: left alone. Either way the answer is kept in the settings
+        /// (StorageTweaksContainers), so the question isn't asked again. Yes after an earlier no still works.
+        /// </summary>
+        public string AnswerStorageTweaks(bool yes, string lang, string by)
+        {
+            if (StorageTweaks == null) return Lang.GetL(lang, "vintagee:storagetweaks-nothing");
+            if (!yes)
+            {
+                Config.StorageTweaksContainers = StorageTweaksLink.No;
+                SaveConfig();
+                Mod.Logger.Notification("Storage Tweaks: {0} answered no. The Alchemical Chest stays off its list and nobody is asked again (StorageTweaksContainers = No).", by ?? "the console");
+                return Lang.GetL(lang, "vintagee:storagetweaks-no");
+            }
+            StorageTweaksLink.Outcome outcome = StorageTweaksLink.Add(Sapi, StorageTweaks, out string detail);
+            Config.StorageTweaksContainers = StorageTweaksLink.Yes;
+            SaveConfig();
+            Mod.Logger.Notification("Storage Tweaks: {0} answered yes (StorageTweaksContainers = Yes): {1}{2}", by ?? "the console", outcome, detail == null ? "" : " (" + detail + ")");
+            return StorageTweaksLink.Reply(outcome, detail, lang);
         }
 
         void Announce(IServerPlayer player, EmcMappingReport report, bool joining = false)
