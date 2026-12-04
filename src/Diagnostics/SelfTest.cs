@@ -184,6 +184,8 @@ namespace VintageE
                 }
 
                 CheckTalismanInContainers(new BlockPos(x - 6, y + 3, z + 20));
+                try { CheckChestFacing(new BlockPos(x - 9, y + 3, z + 20)); }
+                catch (Exception e) { Check(false, "the Alchemical Chest's way-round checks threw " + e); }
 
                 // 1.11.0: a hopper on top of a transmutation table feeds it (the owner isn't online, so it waits in the table).
                 BETransmutationTable table = Place<BETransmutationTable>(new BlockPos(x + 9, y, z), "vintagee:transmutationtable");

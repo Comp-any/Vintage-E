@@ -34,7 +34,8 @@
   },
   "attributes": {
     "quantitySlots": 104,
-    "interactionHelp": "vintagee:blockhelp-openchest"
+    "interactionHelp": "vintagee:blockhelp-openchest",
+    "turnInteractionHelp": "vintagee:blockhelp-turnchest"
   },
   "resistance": 3,
   "sounds": {

@@ -2,6 +2,15 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.10 — 2026-12-04
+
+### Fixed
+- **The Alchemical Chest turns a lock toward you when you place it** (a player reported it "always facing north"). In the New look the chest has a lock and a gem on two opposite sides and a lid that is longer one way, and it always stood the same way round. Placed from its east or west it now stands a quarter turned.
+  - **A chest that is already standing can be turned with a wrench**: left-click it with the game's wrench (a right-click opens the chest). It turns where it stands, with everything in it.
+  - Chests placed before this version stand as they did. A turned chest is still the same block (`vintagee:alchemicalchest`), so nothing changes in saved worlds, recipes or lists of codes.
+  - In the Middle and Original looks the chest is a cube with four sides alike, so there is nothing to see there.
+- **Every other block was gone through for a front**, since the same could have been true of them: none has one. The relay, condenser, compact sun, interdiction torch, nova explosive, transmutation table and power flower look the same from all four sides; the matter furnace is a ring of stones. Nothing else needed turning.
+
 ## 1.29.9 — 2026-12-04
 
 ### Added

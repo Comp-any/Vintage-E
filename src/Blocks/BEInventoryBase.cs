@@ -146,10 +146,85 @@ namespace VintageE
     /// Repair Talisman repairs everything in it, and a Gem of Eternal Density condenses the cheap things in it into its
     /// target (following the gem's filter).
     /// </summary>
-    public class BEAlchemicalChest : BEInventoryBase
+    public class BEAlchemicalChest : BEInventoryBase, IWrenchOrientable
     {
         public override string InventoryClassName => "vintageechest";
         protected override int Columns => 13;
+
+        /// <summary>
+        /// Which way the chest stands (1.29.10). False: its locks face north and south, as every chest stood before.
+        /// True: it is turned a quarter, and they face east and west. The chest's model in the New look has a lock
+        /// and a gem on two opposite sides and a lid that is longer one way, so two ways of standing are all there
+        /// are. Set when it is placed, from where the player stands (<see cref="TurnedFor"/>), and with a wrench.
+        /// It lives here and not in the block's code, so a turned chest is still vintagee:alchemicalchest: nothing
+        /// in a saved world, a recipe or a list of codes changes.
+        /// </summary>
+        public bool Turned { get; private set; }
+
+        /// <summary>
+        /// A chest placed by someone standing at (dx, dz) from its middle shows them a lock: turned when they stand
+        /// more to its east or west than to its north or south.
+        /// </summary>
+        public static bool TurnedFor(double dx, double dz) => System.Math.Abs(dx) > System.Math.Abs(dz);
+
+        public void SetTurned(bool turned)
+        {
+            if (Turned == turned) return;
+            Turned = turned;
+            MarkDirty(true);
+        }
+
+        /// <summary>
+        /// The game's wrench turns a chest that is already standing, with everything in it: a left-click with the
+        /// wrench (a right-click opens the chest). The wrench looks for this on the block entity too
+        /// (Block.GetInterface, read from 1.22.7), checks the land claim, makes the sound and wears itself.
+        /// </summary>
+        public void Rotate(EntityAgent byEntity, BlockSelection blockSel, int dir) => SetTurned(!Turned);
+
+        public override void ToTreeAttributes(ITreeAttribute tree)
+        {
+            base.ToTreeAttributes(tree);
+            if (Turned) tree.SetBool("vintageeTurned", true);
+        }
+
+        public override void FromTreeAttributes(ITreeAttribute tree, IWorldAccessor worldAccessForResolve)
+        {
+            base.FromTreeAttributes(tree, worldAccessForResolve);
+            bool turned = tree.GetBool("vintageeTurned");
+            bool changed = turned != Turned;
+            Turned = turned;
+            // The player's game draws the chest again when the server says it was turned.
+            if (changed && Api?.Side == EnumAppSide.Client) Api.World.BlockAccessor.MarkBlockDirty(Pos);
+        }
+
+        bool meshFailed;
+
+        /// <summary>
+        /// A turned chest is drawn here, a quarter round, and the block's own mesh is left out. Only a model has a
+        /// front: in the Middle and Original looks the chest is a cube with the same four sides, which the game draws
+        /// as always. The mesh is made from whatever shape the block has at that moment, so a change of look shows.
+        /// </summary>
+        public override bool OnTesselation(ITerrainMeshPool mesher, ITesselatorAPI tesselator)
+        {
+            if (!Turned || Block == null || Block.DrawType != EnumDrawType.JSON) return base.OnTesselation(mesher, tesselator);
+            try
+            {
+                tesselator.TesselateBlock(Block, out MeshData mesh);
+                if (mesh == null) return base.OnTesselation(mesher, tesselator);
+                mesh.Rotate(new Vec3f(0.5f, 0.5f, 0.5f), 0, GameMath.PIHALF, 0);
+                mesher.AddMeshData(mesh);
+                return true;
+            }
+            catch (System.Exception e)
+            {
+                if (!meshFailed)
+                {
+                    meshFailed = true;
+                    Api?.Logger.Warning("Vintage-E: the turned Alchemical Chest at {0} couldn't be drawn turned ({1}: {2}); it is drawn the usual way round. Said once for this chest.", Pos, e.GetType().Name, e.Message);
+                }
+                return base.OnTesselation(mesher, tesselator);
+            }
+        }
 
         protected override InventoryBase CreateInventory()
         {
