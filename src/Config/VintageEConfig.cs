@@ -116,6 +116,7 @@ namespace VintageE
         /// Example: tall grass that takes 1 day to become dry grass makes the dry grass worth 64 more. 0 or missing = no bonus.
         /// </summary>
         [System.ComponentModel.Description("Extra EMC added per in-game day an item takes to transform on its own, by transition type (dry, cure, ripen, harden, melt, convert). The time counted is fresh hours + transition hours. Example: tall grass that takes 1 day to become dry grass makes the dry grass worth 64 more. 0 or missing = no bonus.")]
+        [Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]
         public Dictionary<string, double> TransitionEmcPerDay = new Dictionary<string, double> { ["dry"] = 64 };
 
         /// <summary>Upper bound on relaxation passes over the recipe graph. Values still falling after this are recipe loops and get dropped.</summary>
@@ -201,6 +202,7 @@ namespace VintageE
         /// Codes that aren't in the game, or have no EMC value, are skipped.
         /// </summary>
         [System.ComponentModel.Description("The fuels an Energy Collector upgrades (ProjectE's collector fuel slot), in any order: it climbs them by EMC value, paying the difference from its store, up to the fuel set as its lock (or the most valuable one). Codes that aren't in the game, or have no EMC value, are skipped.")]
+        [Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]
         public List<string> CollectorFuels = new List<string>
         {
             "game:charcoal", "game:ore-lignite", "game:ore-bituminouscoal", "game:ore-anthracite", "game:coke",
@@ -266,6 +268,7 @@ namespace VintageE
         /// (entity codes, wildcards allowed). Livestock and players are never affected.
         /// </summary>
         [System.ComponentModel.Description("Creatures the Ignition Ring burns, the Interdiction Torch repels and the Archangel's Smite targets (entity codes, wildcards allowed). Livestock and players are never affected.")]
+        [Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]
         public List<string> HostileCreatures = new List<string>
         {
             "game:drifter-*", "game:locust-*", "game:bell-*", "game:shiver-*", "game:bowtorn-*", "game:wolf-*", "game:bear-*",
@@ -396,7 +399,11 @@ namespace VintageE
             StorageTweaksContainers = StorageTweaksLink.Normalize(StorageTweaksContainers);
             // The game's settings loader adds a saved list to the default one instead of replacing it, so the file's
             // fuels came back after the defaults, and every save wrote the longer list: it grew at each restart (1.29.4).
+            // Since 1.29.12 the three settings that come with entries (CollectorFuels, HostileCreatures and
+            // TransitionEmcPerDay) are read in place of their defaults (ObjectCreationHandling.Replace on each), so an
+            // entry an admin took out stays out; the lines here tidy a file that already grew.
             CollectorFuels = CollectorFuels.Where(f => !string.IsNullOrWhiteSpace(f)).Select(f => f.Trim()).Distinct().ToList();
+            HostileCreatures = HostileCreatures.Where(c => !string.IsNullOrWhiteSpace(c)).Select(c => c.Trim()).Distinct().ToList();
             // A list saved before 1.29.4 that still ends with aeternalis gets Project Expansion's fuels after it, once.
             if (collectorFuelsVersion < 1)
             {

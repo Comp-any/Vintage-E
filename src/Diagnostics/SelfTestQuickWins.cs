@@ -144,7 +144,9 @@ namespace VintageE
                 "cmd-unlearn-told", "cmd-knows-self-yes", "cmd-knows-self-no", "cmd-knows-yes", "cmd-knows-no", "cmd-showbalance-self", "cmd-showbalance",
                 "cmd-knowledge", "cmd-forgetall-none", "cmd-forgetall-confirm", "cmd-forgetall-done", "cmd-forgetall-told", "cmd-fuels-none", "cmd-fuels-title",
                 "cmd-fuels-first", "cmd-fuels-line", "cmdhelp-unlearn", "cmdhelp-knows", "cmdhelp-balance", "cmdhelp-knowledge", "cmdhelp-forgetall", "cmdhelp-fuels" };
-            var noText = keys.Where(k => Lang.GetMatchingIfExists("vintagee:" + k) == null).ToList();
+            // Asked for without being filled in (1.29.12): GetMatchingIfExists formats the text, and each of the 24 with
+            // places wrote a format error into the test server's log.
+            var noText = keys.Where(k => !Lang.HasTranslation("vintagee:" + k, false, false)).ToList();
             Check(noText.Count == 0, $"every new line of text is in the language file ({keys.Length}{(noText.Count == 0 ? "" : "; missing " + string.Join(", ", noText))})");
         }
     }

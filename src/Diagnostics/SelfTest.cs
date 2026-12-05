@@ -356,6 +356,15 @@ namespace VintageE
                     for (int dx = -1; dx <= 1; dx++)
                         for (int dz = -1; dz <= 1; dz++)
                             ba.SetBlock(0, new BlockPos(x + dx, lensY + dy, z + 12 + dz));
+                // The ground it lands on is gravel (1.29.12), the stuff the game's blasts break least: where the test site
+                // happened to be gravel the smallest charge broke nothing (seen in three runs), because the blast started
+                // in the air above the block that was hit. It starts in that block now.
+                Block lensGravel = sapi.World.GetBlock(new AssetLocation("game:gravel-granite"));
+                if (lensGravel != null && lensGravel.BlockId != 0)
+                    for (int dy = 1; dy <= 2; dy++)
+                        for (int dx = -1; dx <= 1; dx++)
+                            for (int dz = -1; dz <= 1; dz++)
+                                ba.SetBlock(lensGravel.BlockId, new BlockPos(x + dx, lensY - dy, z + 12 + dz));
                 // Nothing in the way (1.29.1): a creature wandering through the column set the charge off in mid-air, too
                 // high to break the ground counted (seen twice, in random worlds).
                 Vec3d lensFrom = new Vec3d(x + 0.5, lensY + 12, z + 12.5);
@@ -387,7 +396,7 @@ namespace VintageE
                         bool hitCreature = lensEnd.StartsWith("hit creature", StringComparison.Ordinal);
                         if (lensInWater || lensEnd.StartsWith("fizzled", StringComparison.Ordinal)) Line($"  lens landed in water (fizzles there, like ProjectE's): {solidBefore} -> {solidAfter} solid ({lensEnd})");
                         else if (hitCreature && solidAfter == solidBefore) Line($"  lens went off on a creature on the way down ({lensEnd}), above the ground counted: {solidBefore} -> {solidAfter} solid");
-                        else Check(solidAfter < solidBefore, $"lens explosion broke blocks ({solidBefore} -> {solidAfter} solid around the impact; the charge {lensEnd})");
+                        else Check(solidAfter < solidBefore, $"lens explosion broke blocks, on gravel ({solidBefore} -> {solidAfter} solid around the impact; the charge {lensEnd})");
                         Check(water == null || !water.Alive, "water shot landed");
                         Block placed = sapi.World.BlockAccessor.GetBlock(new BlockPos(x + 30, ba.GetTerrainMapheightAt(new BlockPos(x + 30, 0, z)) + 1, z), BlockLayersAccess.Fluid);
                         Line("  fluid where the water shot landed: " + (placed?.Code?.ToString() ?? "none"));
@@ -2703,6 +2712,8 @@ namespace VintageE
             catch (Exception e) { Check(false, "the Storage Tweaks checks threw " + e); }
             try { CheckLangTags(); }
             catch (Exception e) { Check(false, "the checks of texts and formatting tags threw " + e); }
+            try { CheckSavedLists(); }
+            catch (Exception e) { Check(false, "the checks of settings saved and read again threw " + e); }
             try { CheckDecimalEmc(); }
             catch (Exception e) { Check(false, "the decimal EMC checks threw " + e); }
             try { CheckQuickWins(); }

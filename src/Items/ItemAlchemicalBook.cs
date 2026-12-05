@@ -219,10 +219,19 @@ namespace VintageE
                 }
             }
             Send(mod, sapi, player, slot, message, error, close);
-            if (close && message != null) player.SendMessage(GlobalConstants.GeneralChatGroup, message, EnumChatType.Notification);
+            // The window shows a place's name as it was typed; chat reads < and > as formatting (1.29.12).
+            if (close && message != null) player.SendMessage(GlobalConstants.GeneralChatGroup, ChatLine(message), EnumChatType.Notification);
         }
 
         /// <summary>Sends the book's places (or only a message, without a book) to the player's window.</summary>
+        /// <summary>
+        /// A message that names a place, for chat: a name is whatever its player typed, and chat takes anything between
+        /// &lt; and &gt; for a formatting tag (the game logs an error for one it can't close, each time chat is drawn).
+        /// Every one is written out, the bold ones too: none of these texts has a tag of its own.
+        /// </summary>
+        public static string ChatLine(string message) =>
+            string.IsNullOrEmpty(message) ? message : message.Replace("<", "&lt;").Replace(">", "&gt;");
+
         static void Send(VintageEModSystem mod, ICoreServerAPI sapi, IServerPlayer player, ItemSlot slot, string message, bool error, bool close = false)
         {
             var packet = new AlchemicalBookStatePacket { Message = message, MessageIsError = error, Close = close, Emc = EmcWallet.Balance(player), Storm = StormNow(sapi) };

@@ -309,7 +309,7 @@ namespace VintageE
             {
                 case "lens":
                     LastLensEnd = $"hit creature {target?.Code} at {at.X:0},{at.Y:0},{at.Z:0}";
-                    Explode(at);
+                    Explode(ToBlockPos(at));
                     break;
                 case "water":
                 case "lava":
@@ -401,7 +401,11 @@ namespace VintageE
             {
                 case "lens":
                     LastLensEnd = $"hit block {World.BlockAccessor.GetBlock(sel.Position)?.Code} at {sel.Position.X},{sel.Position.Y},{sel.Position.Z}";
-                    Explode(at);
+                    // The blast starts in the block that was hit (1.29.12). It started where the charge was, which is the
+                    // air next to the block for a hit from above, the east or the south: the game's blast loses strength
+                    // on its way out of the block it starts in (ServerMain.CreateExplosion, read from 1.22.7), so about a
+                    // block of reach was lost, and the smallest charge (radius 4) broke nothing at all on gravel.
+                    Explode(sel.Position.Copy());
                     break;
                 case "water":
                 case "lava":
@@ -436,9 +440,8 @@ namespace VintageE
         /// bombs follow the same rule; until 1.24.1 only the block that was hit was checked, so a radius-16 blast next
         /// to someone's claim broke into it). A charge that may not go off fizzles and its EMC goes back to the shooter.
         /// </summary>
-        void Explode(Vec3d at)
+        void Explode(BlockPos pos)
         {
-            BlockPos pos = ToBlockPos(at);
             float radius = Radius;
             IPlayer player = Shooter;
             if (!MayEdit(pos) || !ClaimUtil.BlastAllowed(Api, player, pos, radius))

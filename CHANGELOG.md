@@ -2,6 +2,25 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.12 — 2026-12-05
+
+A look through everything that changed since 1.26.10 (decimal EMC, the EMC display and the learned line, Project Expansion's tiers, Power Flowers, EMC Links, the books, "Burn what I mine", the Storm Collector and the fuels, other mods' crafting methods, how sure a value is). This is what it found.
+
+### Fixed
+- **A setting's own entries no longer come back, and one list no longer grows.** Three settings come with entries: `HostileCreatures` (ten creatures), `CollectorFuels` (the fuels a collector upgrades) and `TransitionEmcPerDay` (the drying bonus). The game's settings loader adds what the file says to those entries instead of putting it in their place, so:
+  - `HostileCreatures` got its ten entries again at every start of the server, and the file grew by ten lines each time. A file that already grew is tidied the next time the server starts.
+  - An entry you took out was back after a restart: a creature the Ignition Ring, the Interdiction Torch and the Archangel's Smite should leave alone, a fuel a collector shouldn't make, the drying bonus. The drying bonus was also back in every recalculation of the values that runs in the background, even before a restart.
+  - All three are now read as the file has them. **If you took an entry out before and it came back, take it out once more**: it stays out now. A settings file that doesn't mention them still gets the entries they come with.
+  - 1.29.4 noticed the growing in `CollectorFuels` and stopped it there by dropping doubles; the cause was still in.
+- **A lens charge's blast starts in the block it hit** (Destruction Catalyst, Hyperkinetic Lens). It started where the charge was at that moment, which is the air next to the block when the hit comes from above, the east or the south. The game's blast loses strength on its way out of the block it starts in, so the blast reached about a block less far than from the other three sides, and the smallest charge (radius 4) shot at the ground broke nothing at all when the ground was gravel, though the EMC was paid. Blasts are the same from every side now; from above they dig about a block deeper than before.
+- **An Alchemical Book's place named with `<` or `>`** ("<base>") made the game log its error about formatting tags each time chat was drawn after teleporting there: the line "Teleported to ..." went to chat with the name as typed. The name is written out safely there now. The book's window always showed it right.
+- The Gem of Eternal Density (carried or in an Alchemical Chest) makes nothing when its target's value is too small to count, instead of making it for nothing. No value in the game or in a known mod is that small; a guard, not something that happened.
+
+### For the test server
+- The check that the 1.28.0 texts are there no longer writes 24 format errors into the test server's log (it asked for texts with places without filling them).
+- The lens check lands on gravel that the test puts there, so it proves the fix above in every run. Until now it failed whenever the test site happened to be gravel.
+- New checks save and read the settings again, through the game's own loader too: no list or table grows, an entry taken out stays out, a grown file is tidied, a file without them gets the entries they come with, and the copy the background mapping works on is the same. They also cover every list a later version gives entries of its own.
+
 ## 1.29.11 — 2026-12-05
 
 ### Fixed

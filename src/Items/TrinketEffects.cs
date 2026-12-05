@@ -1116,6 +1116,7 @@ namespace VintageE
             double maxInput = gemSlot.Itemstack.Collectible.Attributes?["maxInputValue"].AsDouble(8) ?? 8;
 
             decimal stored = StoredEmc.Get(gemSlot.Itemstack), each = EmcAmount.From(targetValue);
+            if (each <= 0) return; // a value too small to count: nothing is made for nothing
             var inv = player.InventoryManager;
             foreach (string name in new[] { GlobalConstants.hotBarInvClassName, GlobalConstants.backpackInvClassName })
             {
