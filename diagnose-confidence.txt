@@ -1,0 +1,45 @@
+== How sure the values are ==
+Every value has a confidence from 0 to 100. A value from a file, or worked out from recipes and such values, is certain. A guess scores by how it was guessed: a ratio rule 85, a compatibility or value file's default 80, the same thing in another look 80, a trader's price 75, another mod's version of a base-game thing 60, a value worked out backwards from what something makes 50, the middle value of other variants 40, a fuel or food estimate 30, the fallback value 10. Something made by a recipe scores what its least sure ingredient scores, so a guess shows in everything built on it. Values below 50 are estimates, and their tooltips say so.
+• 44432 values: 21017 certain, 20628 built partly on good guesses, 2787 estimates.
+• The 12 guesses the most estimates rest on:
+  Enchanted stone support chain (rustboundmagic:supportchain-two-enchantedstone): 4 EMC, confidence 40; estimates resting on it: 72
+    guessed from its only valued variant rustboundmagic:supportchain-two-eldrathium (differs in: material)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:supportchain-two-enchantedstone)  Give it a value... (/emc set, holding it)
+  Abysium support chain (rustboundmagic:supportchain-two-abysium): 4 EMC, confidence 40; estimates resting on it: 17
+    guessed from its only valued variant rustboundmagic:supportchain-two-eldrathium (differs in: material)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:supportchain-two-abysium)  Give it a value... (/emc set, holding it)
+  Astralith support chain (rustboundmagic:supportchain-two-astralith): 4 EMC, confidence 40; estimates resting on it: 17
+    guessed from its only valued variant rustboundmagic:supportchain-two-eldrathium (differs in: material)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:supportchain-two-astralith)  Give it a value... (/emc set, holding it)
+  Netherite support chain (rustboundmagic:supportchain-two-netherite): 4 EMC, confidence 40; estimates resting on it: 17
+    guessed from its only valued variant rustboundmagic:supportchain-two-eldrathium (differs in: material)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:supportchain-two-netherite)  Give it a value... (/emc set, holding it)
+  Xegonite support chain (rustboundmagic:supportchain-two-xegonite): 4 EMC, confidence 40; estimates resting on it: 17
+    guessed from its only valued variant rustboundmagic:supportchain-two-eldrathium (differs in: material)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:supportchain-two-xegonite)  Give it a value... (/emc set, holding it)
+  Riftbloom seed (rustboundmagic:riftbloom-permanent-1-slow-rust-free): 5.37 EMC, confidence 30; estimates resting on it: 11
+    as fuel: burns at 600 °C for 15 s (0.0006 EMC per °C·s, like charcoal and coal)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:riftbloom-permanent-1-slow-rust-free)  Give it a value... (/emc set, holding it)
+  Sugar beet juice (wildcraftfruit:juiceportion-sugarbeet): 0.256 EMC, confidence 40; estimates resting on it: 6
+    guessed: the middle value of its 135 valued variants that differ in fruit (wildcraftfruit:juiceportion-pittedbeachalmond)
+    Trace its value down to the raw materials (/emc diagnose trace wildcraftfruit:juiceportion-sugarbeet)  Give it a value... (/emc set, holding it)
+  Enchanted stone chandelier (rustboundmagic:enchantedchandelier-enchantedstone-magecandleritual-candle1): 82.88 EMC, confidence 40; estimates resting on it: 5
+    guessed from its only valued variant rustboundmagic:enchantedchandelier-enchantedstone-candle-candle1 (differs in: candletype)
+    Trace its value down to the raw materials (/emc diagnose trace rustboundmagic:enchantedchandelier-enchantedstone-magecandleritual-candle1)  Give it a value... (/emc set, holding it)
+  Raw North Andean Red Brocket Hide (Female) (capreolinae:pelt-raw-odocoileini-female-mazamarufina): 96 EMC, confidence 40; estimates resting on it: 2
+    guessed: the middle value of its 31 valued variants that differ in species (capreolinae:pelt-raw-odocoileini-female-bretzianebrascensis)
+    Trace its value down to the raw materials (/emc diagnose trace capreolinae:pelt-raw-odocoileini-female-mazamarufina)  Give it a value... (/emc set, holding it)
+  Mountain Anoa Head Mount (Male) (bovinae:headmount-male-bubalusquarlesi-00): 247.25 EMC, confidence 40; estimates resting on it: 1
+    guessed: the middle value of its 28 valued variants that differ in species (bovinae:headmount-male-tragelaphusbuxtoni-00)
+    Trace its value down to the raw materials (/emc diagnose trace bovinae:headmount-male-bubalusquarlesi-00)  Give it a value... (/emc set, holding it)
+  Mountain Anoa Pelt (Male) (bovinae:pelt-pelt-male-bubalusquarlesi): 120 EMC, confidence 40; estimates resting on it: 1
+    guessed: the middle value of its 28 valued variants that differ in species (bovinae:pelt-pelt-male-tragelaphusbuxtoni)
+    Trace its value down to the raw materials (/emc diagnose trace bovinae:pelt-pelt-male-bubalusquarlesi)  Give it a value... (/emc set, holding it)
+  Jackfruit rags (wildcraftfruit:jackfruitrags-raw): 8 EMC, confidence 30; estimates resting on it: 1
+    as food: 40 satiety (vegetable) at 0.2 EMC per point, like other valued vegetable food
+    Trace its value down to the raw materials (/emc diagnose trace wildcraftfruit:jackfruitrags-raw)  Give it a value... (/emc set, holding it)
+  → Setting one of these right (/emc set, or a compatibility file for its mod) makes every value built on it certain. The copy button gives the list to send to the mod's author or to Vintage-E's Mod DB page.
+
+== Next ==
+Everything from one mod has no value (/emc diagnose mods)
+Back to the check-up (/emc diagnose)
