@@ -1,0 +1,47 @@
+name: Read the Mod DB page
+
+# A session can't reach the Mod DB, and the page's description is edited on the site, so the repository has no
+# copy of what is really there. This reads it (the API's "text", and the page as the site serves it) and pushes
+# both to the branch ci-moddb-page. Runs on a push to a branch named work/moddb-page*.
+on:
+  push:
+    branches: ['work/moddb-page*']
+
+permissions:
+  contents: write
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the page
+        run: |
+          mkdir out
+          UA="Vintage-E CI (github.com/Comp-any/Vintage-E)"
+          curl -fsSL -A "$UA" "https://mods.vintagestory.at/api/mod/vintagee" -o out/mod.json || echo '{}' > out/mod.json
+          curl -fsSL -A "$UA" "https://mods.vintagestory.at/show/mod/74355" -o out/page.html || echo "" > out/page.html
+          python3 - <<'PY'
+          import json
+          d = json.load(open('out/mod.json', encoding='utf-8'))
+          m = d.get('mod') or {}
+          open('out/description.html', 'w', encoding='utf-8').write(m.get('text') or '')
+          meta = {k: m.get(k) for k in ('name', 'urlalias', 'assetid', 'modid', 'author', 'side', 'type', 'tags', 'created',
+                                        'lastreleased', 'lastmodified', 'downloads', 'follows', 'comments', 'homepageurl',
+                                        'sourcecodeurl', 'issuetrackerurl', 'wikiurl', 'logofile')}
+          meta['statuscode'] = d.get('statuscode')
+          meta['releases'] = [{'version': r.get('modversion'), 'created': r.get('created'), 'game': (r.get('tags') or [])[:1] + (r.get('tags') or [])[-1:]}
+                              for r in (m.get('releases') or [])[:6]]
+          meta['screenshots'] = m.get('screenshots')
+          json.dump(meta, open('out/meta.json', 'w', encoding='utf-8'), indent=1)
+          PY
+          wc -c out/*
+      - name: Push to the branch
+        run: |
+          cd out
+          git init -q -b ci-moddb-page
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "The Mod DB page as it is (run ${GITHUB_RUN_ID})"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" ci-moddb-page
