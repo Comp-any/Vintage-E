@@ -1,0 +1,266 @@
+<p>Equivalent exchange for Vintage Story 1.22, inspired by the Minecraft mod ProjectE.</p>
+<p><strong>AI disclaimer:</strong> Made with Claude, an AI assistant, which writes the code, automated tests, textures, models and this description. I decide what goes in, direct the work and play-test it. No AI image generator was used; the Original look and optional sounds are ProjectE's.</p>
+<p>Burn items into EMC, learn them, and turn your EMC back into anything you've learned. Every block and item gets its EMC value worked out from the recipes loaded in your game each time the server starts. Items from other mods get values too, with no compatibility patches needed.</p>
+<p><strong>Contents</strong></p>
+<ul>
+<li><a href="#ve-getting-started">Getting started</a></li>
+<li><a href="#ve-what-s-in-it">What's in it</a></li>
+<li><a href="#ve-three-looks-your-choice">Three looks, your choice</a></li>
+<li><a href="#ve-how-emc-values-are-worked-out">How EMC values are worked out</a></li>
+<li><a href="#ve-other-mods-and-compatibility">Other mods and compatibility</a></li>
+<li><a href="#ve-items-that-hold-things-or-keep-their-material">Items that hold things or keep their material</a></li>
+<li><a href="#ve-using-the-items">Using the items</a></li>
+<li><a href="#ve-chutes">Hoppers and chutes</a></li>
+<li><a href="#ve-gameplay-settings-for-server-owners">Gameplay settings for server owners</a></li>
+<li><a href="#ve-every-command">Every command</a></li>
+<li><a href="#ve-troubleshooting">Troubleshooting</a></li>
+<li><a href="#ve-for-mod-and-modpack-authors">For mod and modpack authors</a></li>
+<li><a href="#ve-credits">Credits</a></li>
+</ul>
+<h2 id="ve-getting-started">Getting started</h2>
+<ol>
+<li>Craft a Philosopher's Stone from copper ingots, gold ingots and a temporal gear.</li>
+<li>Craft a Transmutation Table from rock and stone around the Philosopher's Stone (the stone isn't used up).</li>
+<li>Drop items on the table's Burn slot to turn them into EMC and learn them, or on the Learn slot to learn them and keep them. Then click anything you've learned to create it from your EMC. Klein Stars go on the Charge slot, to fill them from your EMC or empty them into it.</li>
+</ol>
+<p>The progression items can also be made the game's own way, for less EMC (the server's CraftingMethods setting, Both by default): heat a temporal gear to 1,100 &deg;C for the Philosopher's Stone; in a firepit or forge, heat alchemical coal into mobius fuel, mobius into aeternalis, aeternalis into dark matter and dark matter into red matter; make covalence dust in the quern (from an iron ingot or a rough diamond) or a barrel (charcoal powder in water); and smith the iron band on the anvil.</p>
+<p>Every recipe is in the in-game handbook. Hover any item to see its EMC value; Vintage-E's own items also list their ranges, costs and speeds in the tooltip. Server owners: /emc configure opens every setting in game, with what each does; /emc help lists every command; Ctrl+H opens the EMC doctor if anything looks wrong.</p>
+<h2 id="ve-what-s-in-it">What's in it</h2>
+<ul>
+<li><strong>Philosopher's Stone:</strong> right-click to transmute blocks in the world (rock and wood types, sand and gravel, soil and grass, water and ice) in 1&times;1, 3&times;3 or 5&times;5, or right-click in the air to open the crafting grid. It's also the catalyst for the alchemy recipes, and is never used up.</li>
+<li><strong>Transmutation Table and Tablet:</strong> a searchable, sortable list of everything you know, with Burn, Learn and Charge slots. The tablet works anywhere and has a magnet slot: with a Black Hole Band or Void Ring and a filter, it pulls nearby items in and turns them into EMC. The Arcane Tablet adds a crafting window, and Emc Craft buttons in the handbook that fill a recipe's grid from your EMC. A hopper or chute pointing into a table feeds it items, which it burns into its owner's EMC.</li>
+<li><strong>Alchemical fuels:</strong> Alchemical Coal, Mobius Fuel and Aeternalis Fuel burn hotter and far longer than charcoal, in forges and fire pits.</li>
+<li><strong>Dark and Red Matter tools:</strong> pickaxe, shovel, axe, sword, hoe, shears and sledgehammer; knife, saw, chisel, scythe, prospecting pick, smithing hammer, spear and bow that work exactly like the game's own; and the red matter Katar and Morning Star. They never wear out, count as the game's tools in recipes, and the digging tools dig up to 3&times;3 (dark) or 5&times;5 (red).</li>
+<li><strong>Energy Collectors and Condensers:</strong> collectors turn sunlight into EMC, and condensers burn what you give them to make copies of a target item. Condensers work with hoppers and chutes.</li>
+<li><strong>Klein Stars:</strong> portable EMC storage, from Ein to Omega.</li>
+<li><strong>Rings, stones and amulets:</strong> Swiftwolf's Rending Gale (flight), Black Hole Band, Harvest Goddess Band, Ignition Ring, Zero Ring, Ring of Arcana, Void Ring, Body, Soul, Mind and Life Stones, Repair Talisman, Gem of Eternal Density, Evertide and Volcanite Amulets, and the Watch of Flowing Time. Rings can be worn in the hand slot, and Klein Stars in the emblem slot.</li>
+<li><strong>Gadgets:</strong> Destruction Catalyst, Hyperkinetic and Catalytic Lenses, Mercurial Eye, Archangel's Smite, Divining Rods and Everlasting Pitch Glue (repairs ruined clutter for EMC instead of glue, and never runs out).</li>
+<li><strong>Armour:</strong> Dark Matter, Red Matter and Gem armour that never wears out. A full red matter set makes you immune to fire. The gem helmet keeps your air full under water, the gem chestplate makes you immune to explosions, and a full gem set makes you immune to fall and fire damage.</li>
+<li><strong>Storage and machines:</strong> Alchemical Chest (104 slots), Alchemical Bags, Dark and Red Matter Furnaces, Anti-Matter Relays, Dark and Red Matter Pedestals, Nova Catalyst and Cataclysm, and the Interdiction Torch.</li>
+</ul>
+<h2 id="ve-three-looks-your-choice">Three looks, your choice</h2>
+<p>Vintage-E's blocks and items come in three looks, and each player picks their own.</p>
+<p>How to change it:</p>
+<ul>
+<li><strong>Your own look:</strong> type .vintagee in chat, pick one from the Look drop-down. It applies at once (worn rings and projectiles change the next time you join).</li>
+<li><strong>The server's default (admin; for players who haven't picked one):</strong> /emc configure Look New, Middle or Original, or the Look drop-down in the /emc configure window. Players see it next time they join.</li>
+<li><strong>ProjectE's sounds (admin):</strong> /emc configure ProjectESounds true.</li>
+</ul>
+<p><strong>New (the default):</strong> 3D models made to blend in with Vintage Story, built from the game's own planks, metal plates, polished stone, gems, linen, leather, paper and candles. Rings are metal bands with a set gem, the Transmutation Table is a slate slab with the circle cut in and a candle at each corner, collectors carry a glowing crystal, matter furnaces are stone-ringed fire pits, the Everlasting Pitch Glue is a banded wooden bucket of pitch, and so on.</p>
+<p><strong>Middle:</strong> Vintage-E's original flat pixel-art textures.</p>
+<p><strong>Original:</strong> ProjectE's own textures wherever ProjectE has one; rings and stones light up while switched on.</p>
+<h2 id="ve-how-emc-values-are-worked-out">How EMC values are worked out</h2>
+<p>Nothing is hard-coded per item. Vintage-E starts from a short list of base values for raw materials (rock, soil, logs, ores, ingots, food&hellip;). From there it follows every way the loaded mods let you make things:</p>
+<ul>
+<li>crafting, smithing, knapping and clay forming;</li>
+<li>alloys, casting, smelting and cooking;</li>
+<li>grinding, drying, curing and other changes over time;</li>
+<li>pressing, sawing and squeezing, and what blocks drop.</li>
+</ul>
+<p>Each item gets the cheapest value any recipe gives it, so crafting something and burning it never earns more EMC than its ingredients. Things no recipe makes are valued from trader prices, from their variants, or from how well they burn or feed you. Those guesses are then checked against the recipes: a guess is lowered when a recipe makes the item for less, and raised when processing it yields more (a fish is worth the fillets it cuts into), so neither crafting nor processing makes free EMC. Worn tools and clothes are worth their remaining durability or condition.</p>
+<p>The values are cached per world, and are only worked out again when something that affects them changes: a mod, a recipe or the config.</p>
+<h2 id="ve-other-mods-and-compatibility">Other mods and compatibility</h2>
+<p>Vintage-E needs no patches for other mods. When the server starts it reads every loaded mod's recipes, including recipe types that other mods add, so their blocks and items get EMC values the same way the game's own do. Other mods' versions of the game's families (their own woods, rocks or metals) borrow the game's values. It has been run on a test server with the Mod DB's 50 most-downloaded content mods loaded.</p>
+<p><strong>Compatibility files:</strong> some mods add raw materials that no recipe makes, so nothing can value them. For these mods, Vintage-E ships last-resort values:</p>
+<ul>
+<li><strong>Primitive Survival &ndash;</strong> fish, crabs, snakes, worms and trophies.</li>
+<li><strong>Wildcraft: Trees and Shrubs &ndash;</strong> tree seeds, saplings, stumps and wild beehives.</li>
+<li><strong>Wildcraft: Fruits and Nuts &ndash;</strong> fruit, nuts, vegetables, spices, seeds, saplings and vines.</li>
+<li><strong>Butchering &ndash;</strong> carcasses, blood, offal, sinew and prime meat.</li>
+<li><strong>From Golden Combs &ndash;</strong> hive frames and stacks.</li>
+<li><strong>Expanded Matter &ndash;</strong> crushed and powdered ores and minerals, ash and salts.</li>
+</ul>
+<p>Each file only loads when its mod does, and any recipe, trader price or variant that values an item wins over it. /emc compat (admin) lists them, whether each one's mod is loaded and how many items it valued, and switches each one off or on (saved as DisabledCompat; the values are worked out again). From the console: /emc compat disable|enable &lt;name&gt;.</p>
+<p><strong>A mod with missing values:</strong> the doctor's report for a mod (Ctrl+H, or /emc diagnose &lt;mod id&gt;) shows how much of it has values and which raw materials would fix the most items at once. /emc diagnose draftcompat &lt;modid&gt; writes a compatibility file for it to ModData/vintagee/vintagee-emc-compat-&lt;modid&gt;.json, with a suggested value for each missing raw material. Adjust it and post it in the comments here so it can ship with Vintage-E. Until then, the report's Pin all missing items that have a suggested value button gives them those values on your server. For things another mod's machines make that Vintage-E can't see being made, teach it the recipe with /emc recipe.</p>
+<p><strong>Other mods' recipes and tools:</strong> matter tools count as the game's tools in any mod's recipes, whether a recipe asks for a tool by code (saw-*, knife-*, hammer-*&hellip;) or by the game's tool tags. With an Arcane Tablet, Emc Craft appears on every crafting recipe in the handbook, other mods' included.</p>
+<p>Making your own mod work with Vintage-E: see <a href="#ve-for-mod-and-modpack-authors">For mod and modpack authors</a> below.</p>
+<h2 id="ve-items-that-hold-things-or-keep-their-material">Items that hold things or keep their material (buckets, bags, shields, chiseled blocks)</h2>
+<p>Some items carry data on the item itself. Containers hold things: buckets, jugs, bowls, pots, crocks, barrels and bags (including the Alchemical Bags). Material items keep what they're made of on the item: round shields (their metal and wood), lanterns (metal, lining and glass), chests and clutter (their type). Chiseled blocks keep their design. Each of these transmutes in one of three modes:</p>
+<ul>
+<li><strong>Item only &ndash;</strong> burning gives the plain item's value, and you learn and create the plain item. A container that still holds something won't burn (see below), so nothing inside is lost by accident.</li>
+<li><strong>Item + contents &ndash;</strong> worth the item plus what it holds or is made of: a gold round shield is worth more than a tin bronze one, a bucket of honey more than an empty bucket, a chiseled block its voxels of each material. You learn and create exactly that version: that shield, that filled bucket, that design.</li>
+<li><strong>Item price only &ndash;</strong> exactly that version, but it costs and burns for the item (and its material) alone; what it holds is free.</li>
+</ul>
+<p><strong>What's on by default:</strong> containers are item only, so a pot is just a pot and bags can't be burned with things inside. Liquid containers (buckets, jugs, bowls) are the exception: they keep their liquid, so burning a bucket of water teaches you a full bucket of water and the table can make one (a part-filled one still burns for what it actually holds). Material items and chiseled blocks are item + contents, because a plain copy of those would be the wrong or default version. Klein Stars are always worth what they hold: their stored EMC is added to their own value.</p>
+<p><strong>How to tell:</strong> the tooltip says which mode an item uses ("Transmutes as the plain item", "Transmutes with its contents (counted in its EMC)", "Transmutes with its contents, for the item's price only") and, for a container whose contents aren't counted, what they would be worth ("Contents EMC: &hellip;"). /emc dump hand lists each thing inside with its value, or each material and its voxels.</p>
+<p><strong>Changing it (admin):</strong> /emc contents opens a window of every such block and item with its mode and kind. Search, filter by mod, kind or mode, select one or many, then pick a mode or Default. /emc contents item|full|itemprice|default sets the held item. Changes are saved to StackDataModes in the server config and apply straight away; a value file can set them for a whole family with stackData.</p>
+<p>Settings that affect them:</p>
+<ul>
+<li><strong>ProtectContainersWithContents (on by default) &ndash;</strong> a container in item only mode that still holds something is refused by the table, condensers and hopper feeding, so you empty it first. Switch it off and such a container burns, and you get the EMC of what was inside as well as the container's.</li>
+<li><strong>MaxExactKnowledge (500) &ndash;</strong> how many exact versions (filled containers, shields of each metal, chiseled designs) one player can know. Things that only exist as an exact version (clutter, tapestry patterns, fruit tree cuttings) don't count toward it. Ctrl + right-click an entry in the table to forget it.</li>
+<li><strong>DurabilityScalesEmc (on) &ndash;</strong> worn tools are worth their remaining durability and clothes their condition; it doesn't change what's inside a container.</li>
+</ul>
+<p>Copies made from EMC always come out new: no wear, full freshness and 100% condition, and a filled container holds exactly what the learned version held. Condensers follow the same modes for their target item.</p>
+<h2 id="ve-using-the-items">Using the items: controls, modes and pedestals</h2>
+<p>Every item's handbook page has a How it works section with the details and costs. The short version:</p>
+<ul>
+<li><strong>Tool-mode key (F by default):</strong> picks the Philosopher's Stone's 1&times;1, 3&times;3 or 5&times;5; the matter tools' dig size (1&times;1 by default, 3&times;3 for dark, up to 5&times;5 for red, and red matter's 3 tall, 3 wide or 3 long; the sledgehammers start at 3&times;3); the Mercurial Eye's 1&times;1 to 9&times;9; Swiftwolf's Rending Gale's flight and shield (both, flight only or shield only) and its 1&times; to 3&times; speed; the Ring of Arcana's four effects, each on or off on its own; the Body and Life Stones' saturation-only or saturation-and-nutrition mode; and the target of the Gem of Eternal Density and Void Ring, with Filter... for what they may eat. Sneak with a matter tool to dig a single block.</li>
+<li><strong>Philosopher's Stone:</strong> right-click a block to transmute it: rock types cycle, wood types cycle, sand &harr; gravel, bare soil &harr; grassy soil, water &harr; ice. Sneak to go backwards. Right-click in the air to open the crafting grid.</li>
+<li><strong>Arcane Tablet:</strong> sneak + right-click (or the button in the tablet) opens its crafting window. While you carry it, every crafting recipe in the handbook has an Emc Craft button that fills the grid from your EMC with the cheapest things you've learned; ingredients you haven't learned are marked red. Tools you carry are used; missing ones are made from EMC and burned back into EMC when you close the window.</li>
+<li><strong>Rings, stones and amulets:</strong> right-click switches them on and off. They work from your hotbar or backpack, and the rings also from the hand slot. They pay their running cost from your personal EMC and any Klein Star you carry (or wear in the emblem slot), and switch off when you can't pay. Swiftwolf's flight: jump to rise, sneak to sink; no fall damage while it's on and for 15 s after. The Black Hole Band pulls in items within 7 blocks and the Void Ring within 12; the Void Ring also teleports with sneak + right-click (up to 64 blocks). The Harvest Goddess Band plants your seeds with right-click on farmland. The Black Hole Band removes a liquid source with right-click. The Zero Ring also lays snow around you. Sneak + right-click with the Zero Ring freezes water and lays snow within 8 blocks (32 EMC); with the Harvest Goddess Band it harvests every ripe crop within 8 blocks and grows the rest a stage (4 EMC a stage). The Mind Stone keeps your body temperature normal whatever you wear and whatever the weather.</li>
+<li><strong>Fire-projectile key (R by default):</strong> shoots with the Hyperkinetic and Catalytic Lenses (hold to charge: the tooltip shows the cost of each charge), the Ignition Ring (a fireball that sets creatures and burnable blocks alight), the Evertide Amulet (water) and the Volcanite Amulet (lava). With Swiftwolf's Rending Gale it calls a lightning strike where you look, up to 64 blocks away (832 EMC; free on the Ring of Arcana when its Ignition effect is off). Archangel's Smite fires a homing arrow with right-click and a volley with left-click; each arrow costs what an arrow is worth.</li>
+<li><strong>Dark and Red Matter Swords and the Katar:</strong> right-click strikes every hostile creature within 6 blocks, and sneak + right-click in the air every creature but players and pets, 8 EMC each.</li>
+<li><strong>Klein Stars:</strong> right-click to empty one into your EMC, sneak + right-click to fill it from your EMC, or use the table's Charge slot. A star is also charged in a condenser's target slot, or in a collector or relay (right-click the block with the star; an empty hand takes it out). Rings and gadgets draw from stars you carry.</li>
+<li><strong>Energy Collectors:</strong> make EMC from sunlight (4, 12 and 40 a second in full sun for MK1&ndash;MK3) and push it into a condenser, matter furnace or relay next to them. Sneak + right-click one with an empty hand to take its EMC yourself.</li>
+<li><strong>Energy Condensers:</strong> put an item in the target slot; everything else inside is burned (plus whatever collectors feed in) to make copies of the target. A Klein Star in the target slot is charged instead of copied. Hoppers and chutes can load them and only take the finished copies out (see <a href="#ve-chutes">Hoppers and chutes</a> below).</li>
+<li><strong>Pedestals:</strong> put a ring, stone or amulet on a Dark Matter Pedestal and it works for everyone nearby: the stones heal and feed players, the Repair Talisman repairs their gear, the Black Hole Band pulls items in and drops them into containers next to the pedestal, the Zero Ring freezes water and puts out burning creatures, the Evertide Amulet makes it rain and the Volcanite Amulet clears the weather, and the Ignition Ring burns hostile creatures. The Red Matter Pedestal reaches twice as far and makes each effect twice as strong.</li>
+<li><strong>Interdiction Torch:</strong> pushes hostile creatures out of an 8-block radius and turns away the arrows and other projectiles they fire. It needs no fuel.</li>
+<li><strong>Matter furnaces:</strong> hotter, faster firepits. Feed them fuel, or EMC from a collector or relay next to them. The Mode button in their window switches to Heating, which keeps them at their top temperature even with nothing to heat, and lights cold fuel without a firestarter.</li>
+<li><strong>Nova Catalyst and Cataclysm:</strong> lit like the game's bombs, by holding right-click with a torch or firestarter.</li>
+<li><strong>Alchemical Bags:</strong> 32-slot bags worn in a backpack slot. Craft one with 4 dark matter for 48 slots, and that one with 4 red matter for 64; upgrading keeps what's inside.</li>
+<li><strong>Everlasting Pitch Glue:</strong> right-click a ruined clutter block (furniture, banners, chest rubble) to repair it by one glue portion's worth, paying what a litre of pitch glue is worth (32 EMC by default).</li>
+<li><strong>Divining Rods:</strong> right-click the ground to see the EMC of the blocks below, 16, 32 or 128 deep, and the most valuable kinds of block found. They wear out after as many uses as 10&times; their EMC value.</li>
+</ul>
+<div id="ve-chutes" class="spoiler">
+<div class="spoiler-toggle">Hoppers and chutes: what goes in and out of each block</div>
+<div class="spoiler-text">
+<p>A chute only takes things out of a block through an opening that pulls: the open top of a chute standing under the block, or the side opening of an elbow, T or 3-way chute that turns down. A chute lying flat and a hopper never take anything out of a block. They only carry or catch what is put into them.</p>
+<p><strong>Alchemical Chest</strong></p>
+<ul>
+<li><strong>In:</strong> hoppers and chutes fill it from any side, including the top and bottom.</li>
+<li><strong>Out:</strong> only a chute directly underneath it, which takes from the first filled slot, like the game's own chests. A hopper underneath gets nothing, because the game's hoppers never take from the block above them.</li>
+</ul>
+<p><strong>Energy Condensers (MK1 and MK2)</strong></p>
+<ul>
+<li><strong>In:</strong> hoppers and chutes fill its storage from any side. They never fill the target slot, so put the target in by hand.</li>
+<li>Everything in storage that isn't the target gets burned into EMC. Klein Stars are never burned (put one in the target slot to charge it). With ProtectContainersWithContents on, containers that still hold something aren't burned either. Both just stay in storage. With no target, everything gets burned and nothing comes out.</li>
+<li><strong>Out:</strong> only copies of the target. A chute that pulls takes them: a chute underneath it, or an elbow, T or 3-way chute on its side that turns down.</li>
+<li>The condenser also pushes copies out by itself, a couple at a time, twice a second, into each chute or hopper that can only carry them away:
+<ul>
+<li>a hopper underneath it, with a container or chute under the hopper;</li>
+<li>one or two straight chutes lying flat on its side that end in a chest or another container, or in an elbow, T or 3-way chute that turns down into a container or chute below;</li>
+<li>a cross chute next to it with a side opening facing it and something below it.</li>
+</ul>
+</li>
+<li>It never pushes copies:
+<ul>
+<li>upwards;</li>
+<li>into a chute that could be bringing things in: a T, a 3-way that splits sideways or a flat cross on its side, or a straight run that ends at an elbow or screw pointing back at it (any of these can be a feed line);</li>
+<li>into a run that ends at another condenser, because the two would pass copies back and forth or burn each other's;</li>
+<li>into a run that ends in air, against a wall, or with nothing under its end, because the copies would spill;</li>
+<li>into more than two straight chutes in a row, because the game stops items travelling more than 3 blocks sideways;</li>
+<li>while the chest at the end is full. The copies wait in the condenser instead of getting stuck in the chute.</li>
+</ul>
+</li>
+<li>Not sure what a layout does? An admin can look at the condenser and open the EMC doctor (Ctrl+H). Its machine check lists every chute and hopper touching the condenser and says whether it takes the copies, gets handed them, or gets nothing and why.</li>
+<li><strong>New in 1.22.1:</strong> before this version, a straight chute lying flat on a condenser's side and a hopper underneath it got nothing. Only chutes that pull took the copies out.</li>
+</ul>
+<p><strong>Transmutation Table</strong></p>
+<ul>
+<li><strong>In:</strong> a hopper or chute pointing into it from any side feeds it. It burns what comes in into its owner's EMC and teaches it to them, up to 16 a second, only while the owner is online. The owner is whoever placed the table; an older table belongs to the next person to open it.</li>
+<li>It only takes things it can burn. It refuses Klein Stars, things with no EMC value or on the no-transmute list, and containers that still hold something (unless ProtectContainersWithContents is off). A table with no owner takes nothing. If something inside stops being burnable, it gets dropped on top of the table.</li>
+<li><strong>Out:</strong> nothing. A chute underneath gets nothing.</li>
+</ul>
+<p><strong>Dark and Red Matter Furnaces</strong> (in Normal and Heating mode alike)</p>
+<ul>
+<li><strong>Top:</strong> a chute or hopper above puts things into the input slot. It only takes things that smelt or cook, plus crucibles and cooking pots.</li>
+<li><strong>Sides:</strong> fuel only (anything that burns).</li>
+<li><strong>Bottom:</strong> a chute underneath takes the finished output. Nothing can be pushed in from below.</li>
+</ul>
+<p><strong>Blocks chutes can't use</strong></p>
+<ul>
+<li>Energy Collectors, Anti-Matter Relays, Dark and Red Matter Pedestals, the Interdiction Torch, and the Nova Catalyst and Cataclysm have no inventory that chutes can reach.</li>
+<li>Klein Stars go into collectors and relays by hand: right-click with the star, and take it out with an empty hand. Rings and stones go on pedestals by hand.</li>
+<li>A Black Hole Band on a pedestal drops what it pulls in into containers next to the pedestal, so a chest beside it can start a chute line.</li>
+</ul>
+</div>
+</div>
+<p><strong>Off until you turn it on:</strong> nutrition from the Body and Life Stones (tool-mode key), flight speed above 1&times; (tool-mode key; it costs more EMC), and ProjectE's sounds (server setting). On by default and changeable: the New look, and the Watch of Flowing Time's on-screen icon and glow, which each player sets with .vintagee.</p>
+<p><strong>Not in Vintage-E:</strong> the Watch can't run time backwards or speed up other mods' machines; the Gem of Eternal Density only eats junk worth 8 EMC or less; ProjectE's Mind Stone stores experience, which the game doesn't have, so here it keeps your body temperature normal instead; chutes can't reach the Klein Stars in collectors and relays; worn rings and Klein Stars, and the projectiles, keep Vintage-E's own look whichever look is picked.</p>
+<h2 id="ve-gameplay-settings-for-server-owners">Gameplay settings for server owners</h2>
+<p>All in /emc configure (or ModConfig/vintagee.json), saved and applied straight away. The settings about EMC values are in the sections above; these change how the items play:</p>
+<ul>
+<li><strong>CraftingMethods (Both) &ndash;</strong> how the progression items (fuels, matter, the Philosopher's Stone, covalence dust, the iron band) can be made: Both, Grid (only the crafting grid, as in ProjectE) or Realistic (only the game's own ways: heating, the quern, the barrel and the anvil). EMC values follow the cheapest way that's on. Takes effect the next time the server starts.</li>
+<li><strong>TableUseRange (8) &ndash;</strong> how far you can walk from a transmutation table before its window closes.</li>
+<li><strong>MachineSpeedMultiplier (1) &ndash;</strong> multiplies every collector's output and every condenser's speed.</li>
+<li><strong>CollectorDarkFactor (0) &ndash;</strong> the share of its output a collector keeps at night or underground.</li>
+<li><strong>CollectorsChargePlayers (on) &ndash;</strong> sneak + right-click on a collector takes its EMC into your own.</li>
+<li><strong>TrinketCostMultiplier (1) &ndash;</strong> multiplies what rings, stones, amulets and gadgets cost to run.</li>
+<li><strong>DiviningRodListsTop (3) &ndash;</strong> how many of the most valuable kinds of block a divining rod lists; 0 turns the list off.</li>
+<li><strong>HostileCreatures &ndash;</strong> which creatures the Ignition Ring burns, the Interdiction Torch repels and Archangel's Smite targets (codes or wildcards; livestock and players never are).</li>
+<li><strong>WatchChangesWorldTime (on), WatchSpeedUp (10) and WatchSlowDown (3) &ndash;</strong> whether the Watch of Flowing Time changes the time of day for the whole world, the way sleeping does, or only crops and creatures near its owner, and by how much.</li>
+<li><strong>RepairTalismanRepairsClothing (on), RepairTalismanClothingPercentPerMinute (1), RepairTalismanClothingMinCondition (0) and RepairTalismanClothingMaxCondition (100) &ndash;</strong> whether and how fast the Repair Talisman restores clothing condition, the condition below which it leaves clothes for a sewing kit, and where it stops.</li>
+<li><strong>ProtectContainersWithContents (on), MaxExactKnowledge (500) and DurabilityScalesEmc (on) &ndash;</strong> see <a href="#ve-items-that-hold-things-or-keep-their-material">the section on items that hold things</a>.</li>
+<li><strong>AnnounceInChat (on) &ndash;</strong> the "Vintage-E version &hellip;: calculated &hellip; EMC values" line when players join.</li>
+<li><strong>CheckupOnStart (on) &ndash;</strong> runs the doctor's check-up after every mapping; the server log says how many things are worth fixing, and admins are told when they join.</li>
+<li><strong>Look (New) &ndash;</strong> the look players get unless they pick their own in .vintagee: New, Middle or Original (a drop-down in the settings window). Players see a change the next time they join.</li>
+<li><strong>ProjectESounds (off) &ndash;</strong> ProjectE's original sounds, for the same actions ProjectE plays them for.</li>
+</ul>
+<h2 id="ve-every-command">Every command</h2>
+<p>Type /emc help in game for this list. Commands marked admin need the controlserver privilege; in singleplayer you have it. Many of them open a window, so they're easiest to use from the chat box while playing.</p>
+<h3>For everyone</h3>
+<ul>
+<li><strong>/emc &ndash;</strong> your personal EMC, and the EMC value of the item you're holding.</li>
+<li><strong>/emc help &ndash;</strong> every command with a short description.</li>
+<li><strong>/emc learn or /emc learn hand &ndash;</strong> learn the held item without burning it: anything the transmutation table could burn (admins can learn anything). The same as the table's Learn slot.</li>
+<li><strong>.vintagee &ndash;</strong> this computer's settings: the look of Vintage-E's blocks and items (the server's default, New, Middle or Original; applies at once), and whether the Watch of Flowing Time shows an icon while it's on (size and position) and glows (colour). Client only; nothing on the server changes.</li>
+<li><strong>Ctrl+K over a block or item (admin) &ndash;</strong> a small box with its EMC value and switches for the blacklist, the gray list and free ingredients. Works on inventory slots, any window, the handbook, the block you're looking at or the held item. Save applies it all; Unpin takes a hand-set value off; Why this value? opens the explanation window. The key can be changed in the game's controls.</li>
+<li><strong>R while holding a lens, the Ignition Ring, the Evertide or Volcanite Amulet, Swiftwolf's Rending Gale or Archangel's Smite &ndash;</strong> fires its projectile (Swiftwolf's: lightning). Change it in the game's controls; the item's tooltip names the key you set.</li>
+</ul>
+<h3>Seeing where values come from (admin)</h3>
+<ul>
+<li><strong>Ctrl+H or /emc diagnose &ndash;</strong> the EMC doctor: a checklist window that works out why EMC isn't working and offers the fixes (see <a href="#ve-troubleshooting">the troubleshooting section</a>). From the console: /emc diagnose hand|&lt;code&gt;|&lt;mod id&gt;|mods|troubleshoot|trace|changes|watch|machines|emccraft|bugreport, and /emc diagnose short for only the problems.</li>
+<li><strong>/emc dump hand or /emc dump &lt;code&gt; (e.g. /emc dump game:ingot-copper) &ndash;</strong> a window explaining everything that makes up an item's value: stored EMC, contents and contents mode, durability or condition, stack size; the value file or setting it comes from, or the recipe with each ingredient's value, the time bonus and what's given back; the other ways of making it; and for something with no value, which ingredients have none and the value loop it's stuck in. Click any item in it to explain that one. Also written to ModData/vintagee/emc-dump-&lt;item&gt;.txt.</li>
+<li><strong>/emc dump &ndash;</strong> writes every value, and what it was worked out from, to ModData/vintagee/emc-values.csv (plus emc-blacklisted.csv and emc-contents.csv).</li>
+<li><strong>/emc missing &ndash;</strong> a searchable list of every block and item without a value, with item icons and filters by mod and by blocks or items (clicking an icon opens its handbook page). Click names to select several, or Select shown for everything the filters show, then give them all one value, Blacklist them or Gray-list them in one go. With a mod picked in the filter, Blacklist whole mod blacklists everything from it (saved as modid:*) and Blacklist its missing only its unvalued things, so what already has a value keeps it. Show blacklisted lists blacklisted things too (in red) to take them off from here, and a button copies the codes ready to paste into BaseValues. Also written to emc-missing.csv.</li>
+<li><strong>/emc loop &ndash;</strong> a window of the value loops: items that are each only made from the next, so none of them can get a value. Click an item to see why; give any one of them a value to break the loop. Also written to emc-loops.txt.</li>
+</ul>
+<h3>Changing values (admin; all of these are saved to the server config and the values are worked out again)</h3>
+<ul>
+<li><strong>/emc set &lt;value&gt; &ndash;</strong> pin the held item's value (0 removes its value entirely). Recipes never change a pinned value.</li>
+<li><strong>/emc clear &ndash;</strong> take that pin off the held item, so recipes decide again.</li>
+<li><strong>/emc recalc &ndash;</strong> work every value out again from the loaded recipes, ignoring the cache.</li>
+<li><strong>/emc recipe &ndash;</strong> the window of hand-written recipes, for things the mod can't see being made (other mods' machines, loot with a sensible cost): put the result and its ingredients in the slots and save, or edit and remove saved ones. From chat: /emc recipe add item:mymod:boat = 40 game:plank-* + 8 game:rope, /emc recipe remove &hellip;, /emc recipe list.</li>
+<li><strong>/emc blacklist &ndash;</strong> everything that never gets a value (lore, maps, creative and technical blocks&hellip;). Select items to give them a value or take them off the blacklist.</li>
+<li><strong>/emc notransmute &ndash;</strong> blocks and items that keep their value for recipes but can't be burned, learned or created. /emc notransmute add and remove do the held item.</li>
+<li><strong>/emc graylist &ndash;</strong> the gray list: things left out of /emc missing and never given a guessed value, but valued as soon as a recipe makes them (for things nothing makes yet, but a mod might later). /emc graylist add and remove do the held item.</li>
+<li><strong>/emc compat &ndash;</strong> the compatibility files for other mods: whether each one's mod is loaded, whether it's switched off, and how many items it valued, with a switch to turn each off or on (saved as DisabledCompat; values are worked out again). From the console: /emc compat disable|enable &lt;name&gt;.</li>
+<li><strong>/emc contents &ndash;</strong> everything that holds things or keeps its material on the item (buckets, pots, bags, round shields, chiseled blocks&hellip;) and how each is transmuted: item only (burns and is made as the plain item), item + contents (worth both; you learn and make exactly that version) or item price (exactly that version, but the contents are free). /emc contents item|full|itemprice|default sets the held item.</li>
+</ul>
+<h3>Settings (admin)</h3>
+<ul>
+<li><strong>/emc configure &ndash;</strong> the settings window: every setting in ModConfig/vintagee.json, what it does, and an editor for it, with a reset button. Long lists are shown 100 lines at a time with a find box.</li>
+<li><strong>/emc configure list &ndash;</strong> prints every setting and its value. /emc configure &lt;setting&gt; explains one; /emc configure &lt;setting&gt; &lt;value&gt; changes it (lists: add, remove, clear; tables: set &lt;key&gt; &lt;value&gt;, remove &lt;key&gt;); /emc configure &lt;setting&gt; default resets one, /emc configure resetall resets everything and /emc configure reload re-reads the file. Saved and applied straight away.</li>
+</ul>
+<h3>Players' EMC (admin)</h3>
+<ul>
+<li><strong>/emc add &lt;amount&gt; [player] &ndash;</strong> add EMC to a player's personal EMC (yours if no name is given). /emc give does the same.</li>
+<li><strong>/emc remove &lt;amount&gt; [player] &ndash;</strong> take EMC from a player's personal EMC (never below 0).</li>
+<li><strong>/emc setemc &lt;amount&gt; [player] &ndash;</strong> set a player's personal EMC to an exact amount (yours if no name is given); 0 empties it.</li>
+</ul>
+<h2 id="ve-troubleshooting">Troubleshooting: no EMC values, or something isn't working</h2>
+<p>Start with the EMC doctor. An admin presses Ctrl+H (or types /emc diagnose; in singleplayer you're the admin). It runs a check-up of the whole mod and shows each check as a card: green passed, yellow worth a look, red a problem, grey just information. The chips at the top filter them. Open a card to see what was found and what to do; green ⚒ buttons apply a fix straight away and run the checks again. Under the cards are questions ("the item I'm holding has no value", "everything from one mod has no value", "values come and go", "nothing has a value") that open a report for just that. Deeper checks looks for recipes that give free EMC, blocked recipes, metal tiers out of order and more. The game keeps running while it works.</p>
+<p>If the window says the server didn't answer, Vintage-E isn't running on the server: check that it's installed there, not only on your computer.</p>
+<p><strong>Is Vintage-E working at all?</strong> When you join, chat shows a line like Vintage-E version 1.22.1: calculated 16,000 EMC values, 300 missing, 1 value loops. No line means AnnounceInChat is off, or the values were never worked out. The doctor's What other mods did at start-up check covers the usual reason for that: another mod crashing while the server starts (often one that needs a library you don't have installed), which can stop the game before it reaches Vintage-E. It names the mod, mods skipped for a missing dependency and what they need, and failed patches. Vintage-E does not need any library mod itself. When this happens it still works out the values on the first tick or when the first player joins, and says so.</p>
+<p><strong>An item shows no EMC value.</strong> Work down this list; most cases end at step 2. The doctor has the same walkthrough (/emc diagnose troubleshoot), filled in with what it already knows about your game and the item you hold.</p>
+<ol>
+<li><strong>Does the tooltip say anything at all?</strong> "No EMC value" (or a number) means your game has the values and the question is only why this item has none: go to step 2. No EMC line at all means your game hasn't got the server's values: rejoin. If that doesn't help, the doctor's Your game check says whether your version matches the server's and whether your copy of the values is missing or out of date, with a Resend button.</li>
+<li><strong>Ask the mod why.</strong> Hold the item and open its report in the doctor (or /emc diagnose &lt;code&gt; from the console). It says which of these it is and offers the fix:
+<ul>
+<li><strong>Blacklisted:</strong> creative, technical and loot blocks, creatures, maps and story items have no value on purpose, so they can't be copied or burned. If this one shouldn't be, click Allow it.</li>
+<li><strong>Nothing makes it:</strong> a raw material, or something another mod gives you in a way Vintage-E can't see. The report suggests a value (taken from its variants or related items) with a one-click Pin it. You can also set one with Ctrl+K, /emc set &lt;value&gt;, or teach the mod the recipe in /emc recipe.</li>
+<li><strong>Waiting on an ingredient:</strong> it has a recipe, but an ingredient has no value. Click the ingredient's why?; fix that and everything made from it follows.</li>
+<li><strong>In a loop:</strong> it and some other items are only made from each other, so none of them can start. Give any one of them a value; /emc loop lists every loop.</li>
+<li><strong>Gray-listed:</strong> left out on purpose until a recipe makes it (/emc graylist).</li>
+</ul>
+</li>
+<li><strong>Values are there, but not for this exact one.</strong> A worn tool, a filled bucket or a gold round shield can be worth something different from the plain item. /emc dump hand explains the number for the stack you hold. If only some variants are missing (one colour, one wood), the doctor's "values come and go" question covers it.</li>
+<li><strong>A whole mod has no values.</strong> The mod's report in the doctor shows how much of it has values and which raw materials would fix the most items at once. It can also draft a compatibility file (/emc diagnose draftcompat &lt;modid&gt;): adjust it and post it in the comments here so it can ship with Vintage-E. Until then, the report's Pin all missing items that have a suggested value button gives them those values on your server.</li>
+<li><strong>It had a value before.</strong> Values are worked out again after a mod update or a settings change. /emc diagnose changes lists what gained, lost or changed a value, and which mods were added, removed or updated.</li>
+<li><strong>It has a value but the table won't take it.</strong> That's about learning, not value: you learn an item by burning one, or with the table's Learn slot. /emc diagnose watch lists every recent refusal by the table and why (not learned, not enough EMC, a container that isn't empty, too many exact versions&hellip;), with the fix.</li>
+<li><strong>Still stuck?</strong> See "Reporting a problem" below.</li>
+</ol>
+<p><strong>A value looks wrong, or crafting and burning something makes EMC.</strong> /emc diagnose trace (holding the item) shows its whole value chain down to the raw materials, with weak links marked and a suggested fix for each. /emc dump hand shows the recipe used and every ingredient's value. Other mods' recipes can change base-game values on purpose: a recipe that really works in your world is the real price. /emc diagnose clean lists every base-game value a mod changed, and you can pin any you don't like with Ctrl+K.</p>
+<p><strong>Reporting a problem.</strong> Open the doctor (Ctrl+H), scroll to the bottom and click Put together a bug report to post, then press Copy this report to put it on your clipboard. You can also type /emc diagnose bugreport. Either way it's saved to VintagestoryData/ModData/vintagee/bug-report.txt too. It holds the versions, your mod list, the check-up's results, the server log's Vintage-E lines and the settings you changed, with addresses, player ids and user folders taken out. Read it over, then post it in the comments with the item's code and what you expected to happen.</p>
+<h2 id="ve-for-mod-and-modpack-authors">For mod and modpack authors</h2>
+<p>When more than one source gives a block or item a value, the first of these that has one is used:</p>
+<ol>
+<li>A value pinned on the server: FixedValues in ModConfig/vintagee.json, which is what /emc set and Ctrl+K write. Recipes never change these.</li>
+<li>The server's BaseValues in the same file (or /emc configure), for a modpack's own starting values.</li>
+<li>An emcValue attribute on the block or item itself ("attributes": { "emcValue": 123 }; 0 means no EMC), for a mod valuing its own things.</li>
+<li>A vintagee-emc.json in another mod's assets/&lt;modid&gt;/config folder, in the same format as Vintage-E's; mods loaded later override earlier ones.</li>
+<li>Vintage-E's own assets/vintagee/config/vintagee-emc.json.</li>
+</ol>
+<p>Everything else is worked out from recipes, so a mod whose things are made in the crafting grid, on the anvil, in a barrel or by any recipe type the game knows gets values with nothing to do. Keys take wildcards, like game:rock-*. Value files can also set liquid values per litre, ratio rules (a metal bit is 1/20 of its ingot), fallback values, hand-written recipes, the blacklist, the gray list and free ingredients. The full reference is in the README on GitHub.</p>
+<h2 id="ve-credits">Credits</h2>
+<p>Inspired by ProjectE by sinkillerj and contributors, and Equivalent Exchange 2 by x3n0ph0b3 before it. Vintage-E is an independent reimplementation; no code was copied. The Klein Star textures, and the Original look's textures and the optional ProjectE sounds, are ProjectE's own artwork and sounds, used under its MIT licence. The New look's models use Vintage Story's own textures and the matter tools its tool and armour models, by reference; nothing from the game is included.</p>

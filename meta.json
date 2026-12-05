@@ -1,0 +1,157 @@
+{
+ "name": "Vintage E",
+ "urlalias": null,
+ "assetid": 74355,
+ "modid": 12625,
+ "author": "Demonic69",
+ "side": "both",
+ "type": "mod",
+ "tags": [
+  "Magic",
+  "QoL",
+  "Weapons",
+  "Flight",
+  "Armor"
+ ],
+ "created": "2026-10-17 02:52:59",
+ "lastreleased": "2026-12-05 02:14:22",
+ "lastmodified": "2026-12-05 19:21:13",
+ "downloads": 971,
+ "follows": 48,
+ "comments": 74,
+ "homepageurl": "",
+ "sourcecodeurl": "https://github.com/Comp-any/Vintage-E",
+ "issuetrackerurl": "",
+ "wikiurl": "",
+ "logofile": "https://moddbcdn.vintagestory.at/card-480x320_26504bdbca8ab64576378a4b48bc9c6d.png",
+ "statuscode": "200",
+ "releases": [
+  {
+   "version": "1.29.12",
+   "created": "2026-12-05 02:14:22",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  },
+  {
+   "version": "1.26.10",
+   "created": "2026-11-26 01:41:46",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  },
+  {
+   "version": "1.26.9",
+   "created": "2026-11-25 17:30:15",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  },
+  {
+   "version": "1.26.7",
+   "created": "2026-11-24 22:23:40",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  },
+  {
+   "version": "1.26.6",
+   "created": "2026-11-22 14:37:14",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  },
+  {
+   "version": "1.26.5",
+   "created": "2026-11-21 15:42:29",
+   "game": [
+    "1.22.0",
+    "1.22.7"
+   ]
+  }
+ ],
+ "screenshots": [
+  {
+   "fileid": 130987,
+   "mainfile": "https://moddbcdn.vintagestory.at/13245_f226f3aeb715e9add828de7b51d2faa6.png",
+   "filename": "13245.png",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/13245_f226f3aeb715e9add828de7b51d2faa6_55_60.png",
+   "created": "2026-10-17 07:26:30"
+  },
+  {
+   "fileid": 144181,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_648e3acdd999f29756a0ea4d88f2c92b.jpg",
+   "filename": "Screenshot from 2026-12-01 15-51-01.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_648e3acdd999f29756a0ea4d88f2c92b_55_60.jpg",
+   "created": "2026-12-01 05:03:20"
+  },
+  {
+   "fileid": 144182,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_c57d3e270ba726429c631bce461fc500.jpg",
+   "filename": "Screenshot from 2026-12-01 15-54-56.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_c57d3e270ba726429c631bce461fc500_55_60.jpg",
+   "created": "2026-12-01 05:03:21"
+  },
+  {
+   "fileid": 144183,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_47fe62d0ea35521b9cde185c6a6d6d06.jpg",
+   "filename": "Screenshot from 2026-12-01 15-55-03.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_47fe62d0ea35521b9cde185c6a6d6d06_55_60.jpg",
+   "created": "2026-12-01 05:03:21"
+  },
+  {
+   "fileid": 144184,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_a933b3780fb4f1566c6d15656842eea9.jpg",
+   "filename": "Screenshot from 2026-12-01 15-54-17.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_a933b3780fb4f1566c6d15656842eea9_55_60.jpg",
+   "created": "2026-12-01 05:03:22"
+  },
+  {
+   "fileid": 144185,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_0e453e354b6aee56be8e4cdcd96fd565.jpg",
+   "filename": "Screenshot from 2026-12-01 15-55-40.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_0e453e354b6aee56be8e4cdcd96fd565_55_60.jpg",
+   "created": "2026-12-01 05:03:22"
+  },
+  {
+   "fileid": 144186,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_6e4af2fe7f462eaf12f2c01ae4f89555.jpg",
+   "filename": "Screenshot from 2026-12-01 15-56-54.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_6e4af2fe7f462eaf12f2c01ae4f89555_55_60.jpg",
+   "created": "2026-12-01 05:03:23"
+  },
+  {
+   "fileid": 144187,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_604fe237f1922bec7872727b0671a119.jpg",
+   "filename": "Screenshot from 2026-12-01 15-52-18.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_604fe237f1922bec7872727b0671a119_55_60.jpg",
+   "created": "2026-12-01 05:03:28"
+  },
+  {
+   "fileid": 144188,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_920a57add7ed296c19dac7dd2db233e7.jpg",
+   "filename": "Screenshot from 2026-12-01 16-05-07.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_920a57add7ed296c19dac7dd2db233e7_55_60.jpg",
+   "created": "2026-12-01 05:05:42"
+  },
+  {
+   "fileid": 144189,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_c4cd5616ac5725e2e5f20e5f8abe9360.jpg",
+   "filename": "Screenshot from 2026-12-01 16-06-30.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_c4cd5616ac5725e2e5f20e5f8abe9360_55_60.jpg",
+   "created": "2026-12-01 05:07:04"
+  },
+  {
+   "fileid": 144190,
+   "mainfile": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_666cddb871b1ad9bb738c9a813ea3855.jpg",
+   "filename": "Screenshot from 2026-12-01 16-06-15.jpg",
+   "thumbnailfilename": "https://moddbcdn.vintagestory.at/Screenshot+from+2026_666cddb871b1ad9bb738c9a813ea3855_55_60.jpg",
+   "created": "2026-12-01 05:07:04"
+  }
+ ]
+}
