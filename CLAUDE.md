@@ -30,6 +30,27 @@ needs no `sleep`.
 - Text built in code that goes to chat outside a command's answer (`player.SendMessage`) goes through
   `EmcCommands.ChatSafe` when it can hold anything not written here (an exception's message, a log line).
 
+## Settings that come with entries (1.29.12)
+
+- The game's settings loader (and `ConfigSnapshot()`, the copy the background mapping works on) adds a file's list or
+  table to the one the class already made. A setting of `VintageEConfig` that starts with entries needs
+  `[Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]`, or its
+  entries come back at every start and an admin can't take one out. `HostileCreatures`, `CollectorFuels` and
+  `TransitionEmcPerDay` have it. `SelfTestSavedLists.cs` fails for any list or table that changes its length when
+  saved and read again, through the game's own loader too.
+- Giving a list that already ships a new entry (the fuels of 1.29.4) needs a number kept in the file
+  (`collectorFuelsVersion`), so a list an admin trimmed isn't added to again.
+
+## Checks that failed now and then
+
+- "lens explosion broke blocks": fixed in 1.29.12. The blast started in the air next to the block that was hit, and the
+  game's blast (ServerMain.CreateExplosion) can't break gravel from there at radius 4. It starts in the block now, and
+  the check lands on gravel it puts there.
+- "dark furnace on charcoal cooked the meat": seen with 50 mods when one server tick took over a minute (the test's own
+  work); the furnace is cold with one charcoal used. Not looked into further.
+- With `-f topMods=50`, six checks fail by design: their expected values were written for the plain set (bass, the
+  Jonas tank, fluorite, kiln shingles, the oil lamp and the tin bronze anvil in Emc Craft).
+
 ## The doctor and Vintage Doctor (1.26.0)
 
 - With the mod Vintage Doctor (github.com/Comp-any/Vintage-Doctor, 1.2.0+) on the server and on a player's game, the
