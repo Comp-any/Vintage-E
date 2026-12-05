@@ -51,6 +51,26 @@ needs no `sleep`.
 - With `-f topMods=50`, six checks fail by design: their expected values were written for the plain set (bass, the
   Jonas tank, fluorite, kiln shingles, the oil lamp and the tin bronze anvil in Emc Craft).
 
+## The Mod DB page (2026-12-06)
+
+- The page's description is edited on the site, so read what is there before changing it. A session can't reach the
+  Mod DB: push anything to a branch named `work/moddb-page*` and `.github/workflows/moddb-page.yml` writes the live
+  description (`description.html`), the page as served and its details (`meta.json`) to the branch `ci-moddb-page`.
+  The user's screenshots are in the page's gallery, not in the description, so a new description doesn't touch them.
+- What was last handed over is `docs/moddb-description.html`, and `python3 tools/moddb_page_check.py` checks it. It
+  goes in through the description editor's **Source code** button.
+- **A description over 65,535 bytes is refused** ("Excessive size"): the site keeps it in a TEXT column and measures it
+  after its editor has written `×`, `–`, `‹ ›` as entities. The check estimates that size. The page for 1.29.12 left
+  about 3,400 bytes, so something new has to take the place of something, or go in the README and be linked. The user
+  asked that whatever is shortened says where the detail is ("More detail: ..." naming the handbook, `/emc help`,
+  `/emc configure` or a part of the README).
+- Long parts are folded in the site's spoilers ("bars"): `<div class="spoiler" id="ve-..."><div class="spoiler-toggle">
+  title</div><div class="spoiler-text">...</div></div>`. A link may point at a heading (`<h2 id="ve-...">`) or at a
+  bar, never into a bar: its text is hidden until it is opened. Bars don't go inside bars. The contents list has every
+  heading and the bars worth jumping to. Ids start with `ve-`, and the old ones are kept so links from elsewhere work.
+- The AI disclaimer at the top stays, in the user's wording. The link for Vintage Doctor goes to its GitHub repository:
+  its Mod DB page (80941) is still a draft.
+
 ## The doctor and Vintage Doctor (1.26.0)
 
 - With the mod Vintage Doctor (github.com/Comp-any/Vintage-Doctor, 1.2.0+) on the server and on a player's game, the
