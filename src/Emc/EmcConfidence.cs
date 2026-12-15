@@ -64,9 +64,12 @@ namespace VintageE
                 derived.Add(c);
             }
             // Each slot counts the choice its value was worked out with: the cheapest one that has a value. Where
-            // several cost the same, the surest of them counts: the value stands on any of them alike. (Until 1.29.15
-            // the first in the list counted, so a forge, made of any cobblestone at 6 EMC, was 80 or 100 depending on
-            // whether obsidian cobble, whose value is a default, happened to come first; adding an item could move it.)
+            // several cost the same, the surest of them counts: the value stands on any of them alike (until 1.29.15
+            // the first in the list counted). This is for the choices inside one slot. Where an item has several whole
+            // recipes that cost the same (the forge: one for each kind of cobblestone, all 42 EMC), report.Via holds
+            // whichever the solver met first, and the score still follows that one: the forge is 80 when it was the
+            // obsidian recipe (obsidian cobble's value is a default) and 100 otherwise, and that can differ between
+            // starts. Not solved here: it needs every recipe of an item and what each costs.
             (byte s, CollectibleObject r) Slot(ConversionInput input)
             {
                 double bestValue = double.MaxValue;
