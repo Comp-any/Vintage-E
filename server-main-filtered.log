@@ -1,0 +1,25 @@
+15.12.2026 13:12:57 [Notification] Savegame ~/work/Vintage-E/Vintage-E/data/Saves/default.vcdbs loaded
+15.12.2026 13:12:57 [Notification]     ~/work/Vintage-E/Vintage-E/vs/Mods
+15.12.2026 13:12:57 [Notification]     ~/work/Vintage-E/Vintage-E/data/Mods
+15.12.2026 13:12:58 [Notification] Mods, sorted by dependency: game, vintagedoctor, vintagee, creative, survival
+15.12.2026 13:12:58 [Notification] External Origins in load order: modorigin@~/work/Vintage-E/Vintage-E/vs/assets/creative/, modorigin@~/work/Vintage-E/Vintage-E/vs/assets/survival/, mod@vintagedoctor_1.13.1.zip, mod@vintagee
+15.12.2026 13:12:59 [Notification] [vintagee] Vintage-E: matter tools: hooked the recipe ingredient checks, so they count as the game's tools in recipes.
+15.12.2026 13:12:59 [Notification] JsonPatch Loader: 17 patches total, successfully applied 17 patches, unmet conditions on 29 patches, no errors
+15.12.2026 13:12:59 [Notification] [vintagee] Expansion: Project Expansion's tiers are on (1 stand-in recipes for when they're off taken out).
+15.12.2026 13:13:12 [Notification] [vintagee] Loaded 140 EMC base value rules and 108 last-resort rules from 1 file(s): vintagee:config/vintagee-emc.json
+15.12.2026 13:13:12 [Notification] [vintagee] EMC: 7 compatibility file(s) not loaded: Butchering (butchering isn't loaded), Expanded Matter (em isn't loaded), From Golden Combs (fromgoldencombs isn't loaded), Primitive Survival (primitivesurvival isn't loaded), Vintage Engineering (vintageengineering isn't loaded), Wildcraft: Fruits and Nuts (wildcraftfruit isn't loaded), Wildcraft: Trees and Shrubs (wildcrafttree isn't loaded)
+15.12.2026 13:13:12 [Notification] [vintagee] Look: players get Original unless they pick their own (.vintagee).
+15.12.2026 13:13:12 [Notification] [vintagee] Crafting methods: Both (0 item properties and 0 recipes switched off).
+15.12.2026 13:13:12 [Notification] [vintagee] Original look on: 0 new models, swapped 720 textures on 255 blocks/items and 8 entity types.
+15.12.2026 13:13:12 [Notification] [vintagee] New look on: 177 new models, swapped 833 textures on 286 blocks/items and 4 entity types.
+15.12.2026 13:13:12 [Notification] [vintagee] Vintage Doctor is installed: the EMC doctor's pages are shown there (/doctor emc), and /emc diagnose opens it for players who have it too.
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ErrorReporter
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.WeatherSystemCommands
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ModSystemControlPoints
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ModSystemCatchCreature
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ModSystemCommandHandbook
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ModSystemCorpseReturnTeleporter
+15.12.2026 13:13:12 [Notification]         Vintagestory.GameContent.ModSystemClimateSpecificTraderTypes
+15.12.2026 13:13:12 [Notification]     Mod 'vintagee' (vintagee):
+15.12.2026 13:13:12 [Notification]         VintageE.ExpansionTiers
+15.12.2026 13:13:12 [Notification]         VintageE.VintageEModSystem

@@ -1,0 +1,32 @@
+15.12.2026 13:12:58.490 [VerboseDebug] [VSCreativeMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+15.12.2026 13:12:58.557 [VerboseDebug] [VSCreativeMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSCreativeMod.dll
+15.12.2026 13:12:58.570 [VerboseDebug] [VSEssentials.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+15.12.2026 13:12:58.588 [VerboseDebug] [VSEssentials.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSEssentials.dll
+15.12.2026 13:12:58.589 [VerboseDebug] [VSSurvivalMod.dll] Check for mod systems in mod ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+15.12.2026 13:12:58.606 [VerboseDebug] [VSSurvivalMod.dll] Selected assembly ~/work/Vintage-E/Vintage-E/vs/Mods/VSSurvivalMod.dll
+15.12.2026 13:12:58.658 [VerboseDebug] [vintagedoctor] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vintagedoctor_1.13.1.zip_f0c8dc6a3d64/VintageDoctor.dll
+15.12.2026 13:12:58.662 [VerboseDebug] [vintagedoctor] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Cache/unpack/vintagedoctor_1.13.1.zip_f0c8dc6a3d64/VintageDoctor.dll
+15.12.2026 13:12:58.662 [VerboseDebug] [vintagee] Check for mod systems in mod /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+15.12.2026 13:12:58.671 [VerboseDebug] [vintagee] Loaded assembly /home/runner/work/Vintage-E/Vintage-E/data/Mods/vintagee/VintageE.dll
+15.12.2026 13:12:58.689 [VerboseDebug] Instantiate mod systems for vintagee
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 0: Unmet DependsOn condition (ancientarmory)
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 1: Unmet DependsOn condition (ancientarmory)
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 2: Unmet DependsOn condition (ancientarmory)
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 3: Unmet DependsOn condition (ancientarmoryfix)
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 4: Unmet DependsOn condition (ancientarmoryfix)
+15.12.2026 13:12:59.210 [VerboseDebug] Patch file vintagee:patches/compat/ancientarmory.json, patch 5: Unmet DependsOn condition (ancientarmoryfix)
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/primitivesurvival.json: its mod 'primitivesurvival' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/fromgoldencombs.json: its mod 'fromgoldencombs' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/em.json: its mod 'em' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/vintageengineering.json: its mod 'vintageengineering' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/wildcrafttree.json: its mod 'wildcrafttree' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/butchering.json: its mod 'butchering' isn't loaded
+15.12.2026 13:13:12.031 [VerboseDebug] [vintagee] EMC: not loading vintagee:config/vintagee-emc-compat/wildcraftfruit.json: its mod 'wildcraftfruit' isn't loaded
+15.12.2026 13:13:12.082 [VerboseDebug] Starting system: ErrorReporter
+15.12.2026 13:13:12.082 [VerboseDebug] Starting system: ModSystemControlPoints
+15.12.2026 13:13:12.105 [VerboseDebug] Starting system: WeatherSystemCommands
+15.12.2026 13:13:12.160 [VerboseDebug] Starting system: ModSystemCatchCreature
+15.12.2026 13:13:12.166 [VerboseDebug] Starting system: ModSystemCommandHandbook
+15.12.2026 13:13:12.166 [VerboseDebug] Starting system: ModSystemCorpseReturnTeleporter
+15.12.2026 13:13:12.171 [VerboseDebug] Starting system: ModSystemClimateSpecificTraderTypes
+15.12.2026 13:13:12.180 [VerboseDebug] Starting system: VintageEModSystem
