@@ -40,3 +40,4 @@ path:recipes/barrel/leather.json
 path:recipes/smithing/hoop.json
 grindingProps
 smeltedRatio
+path:arrow
