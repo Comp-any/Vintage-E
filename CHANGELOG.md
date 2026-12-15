@@ -15,6 +15,9 @@ A player asked what goes with the matter bows.
   - They are in Vintage-E's creative tab and the handbook, and are stored like the game's arrows (quivers take them).
   - Settings: `MatterArrowsReturn` (on) and `MatterArrowReturnCost` (8; 0 is free).
 
+### Fixed
+- **A value's confidence no longer depends on the order of a recipe's ingredient choices.** Where a recipe takes any of several things that cost the same, the surest of them now counts. A forge, made of any cobblestone, scored 80 or 100 depending on which cobblestone happened to be listed first, and the matter furnaces with it. No EMC value changes.
+
 ### For the test server
 - New checks: the arrows as the game's bow reads them, the flying arrow found the way the bow finds it, their recipes and values, the coming back with a stand-in wallet and inventory in every case, and a real flying arrow with nobody behind it.
 - The test run now also saves the game's own arrow files (`path:arrow` in `tools/ci_grep.txt`).

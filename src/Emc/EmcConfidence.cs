@@ -63,17 +63,27 @@ namespace VintageE
                 root[c] = c;
                 derived.Add(c);
             }
-            // Each slot counts the choice its value was worked out with: the cheapest one that has a value.
+            // Each slot counts the choice its value was worked out with: the cheapest one that has a value. Where
+            // several cost the same, the surest of them counts: the value stands on any of them alike. (Until 1.29.15
+            // the first in the list counted, so a forge, made of any cobblestone at 6 EMC, was 80 or 100 depending on
+            // whether obsidian cobble, whose value is a default, happened to come first; adding an item could move it.)
             (byte s, CollectibleObject r) Slot(ConversionInput input)
             {
-                CollectibleObject best = null;
                 double bestValue = double.MaxValue;
                 foreach (CollectibleObject ch in input.Choices)
                 {
-                    if (ch == null || !report.Values.TryGetValue(ch, out double v) || v >= bestValue) continue;
-                    best = ch; bestValue = v;
+                    if (ch != null && report.Values.TryGetValue(ch, out double v) && v < bestValue) bestValue = v;
                 }
-                return best != null && score.TryGetValue(best, out byte bs) ? (bs, root[best]) : ((byte)Certain, null);
+                if (bestValue == double.MaxValue) return ((byte)Certain, null);
+                CollectibleObject best = null;
+                byte bestScore = 0;
+                foreach (CollectibleObject ch in input.Choices)
+                {
+                    if (ch == null || !report.Values.TryGetValue(ch, out double v) || v > bestValue) continue;
+                    byte cs = score.TryGetValue(ch, out byte known) ? known : (byte)Certain;
+                    if (best == null || cs > bestScore) { best = ch; bestScore = cs; }
+                }
+                return best != null && score.ContainsKey(best) ? (bestScore, root[best]) : ((byte)Certain, null);
             }
             // Scores only fall, and each is the smallest of a finite set, so this settles; loops take their weakest member's.
             for (int pass = 0; pass < 64; pass++)
