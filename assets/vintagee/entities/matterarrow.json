@@ -1,0 +1,82 @@
+{
+  "code": "matterarrow",
+  "class": "EntityProjectile",
+  "tags": [
+    "inanimate",
+    "projectile"
+  ],
+  "variantgroups": [
+    {
+      "code": "material",
+      "states": [
+        "dark",
+        "red"
+      ]
+    }
+  ],
+  "attributes": {
+    "isProjectile": true
+  },
+  "hitboxSize": {
+    "x": 0.1,
+    "y": 0.1
+  },
+  "behaviorConfigs": {
+    "passivephysics": {
+      "groundDragFactor": 1,
+      "airDragFactor": 0.25,
+      "gravityFactor": 0.75
+    }
+  },
+  "client": {
+    "size": 0.75,
+    "renderer": "Shape",
+    "shape": {
+      "base": "game:entity/nonliving/projectile/arrow/copper"
+    },
+    "texturesByType": {
+      "*-dark": {
+        "material": {
+          "base": "vintagee:item/tool/material/darkmatter"
+        },
+        "handle": {
+          "base": "game:block/wood/debarked/ebony"
+        }
+      },
+      "*-red": {
+        "material": {
+          "base": "vintagee:item/tool/material/redmatter"
+        },
+        "handle": {
+          "base": "vintagee:item/tool/material/darkmatter"
+        }
+      }
+    },
+    "behaviors": [
+      {
+        "code": "passivephysics"
+      },
+      {
+        "code": "interpolateposition"
+      }
+    ]
+  },
+  "server": {
+    "behaviors": [
+      {
+        "code": "passivephysics"
+      },
+      {
+        "code": "despawn",
+        "minSeconds": 600
+      },
+      {
+        "code": "entitystatetags"
+      },
+      {
+        "code": "vintageereturningarrow"
+      }
+    ]
+  },
+  "sounds": {}
+}

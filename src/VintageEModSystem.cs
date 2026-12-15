@@ -202,6 +202,8 @@ namespace VintageE
             api.RegisterBlockEntityClass("VintageEStormCollector", typeof(BEStormCollector));
             api.RegisterEntityBehaviorClass(EntityBehaviorVintageE.Code, typeof(EntityBehaviorVintageE));
             api.RegisterEntity("VintageEProjectile", typeof(EntityVintageEProjectile));
+            // On a flying matter arrow: it comes back to who shot it (1.29.15).
+            api.RegisterEntityBehaviorClass(MatterArrows.BehaviorCode, typeof(EntityBehaviorReturningArrow));
 
             api.Network.RegisterChannel(ChannelName)
                 .RegisterMessageType<EmcTablePacket>()

@@ -2,6 +2,23 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.15 — 2026-12-16
+
+A player asked what goes with the matter bows.
+
+### Added
+- **Dark Matter Arrows and Red Matter Arrows.** They are the game's own kind of arrow, so they work in the matter bows and in every bow that shoots the game's arrows.
+  - **Stronger:** they add 3.5 (dark) and 4.5 (red) to the bow's damage. A steel arrow, the best in the game, adds 2.5. A Red Matter Bow with a Red Matter Arrow does 11.5.
+  - **They never break.** A steel arrow breaks on 7 hits in 100.
+  - **They come back.** A second after an arrow comes to rest it goes back into the inventory of whoever shot it, for 8 EMC. If it never comes to rest it comes back 8 seconds after the shot. Without the EMC, without room for it, or if you have left, it stays where it landed and can be picked up like any arrow.
+  - **Recipes:** one dark matter over a stick over a feather makes eight Dark Matter Arrows; one red matter over eight Dark Matter Arrows makes eight Red Matter Arrows. Their EMC values come from that.
+  - They are in Vintage-E's creative tab and the handbook, and are stored like the game's arrows (quivers take them).
+  - Settings: `MatterArrowsReturn` (on) and `MatterArrowReturnCost` (8; 0 is free).
+
+### For the test server
+- New checks: the arrows as the game's bow reads them, the flying arrow found the way the bow finds it, their recipes and values, the coming back with a stand-in wallet and inventory in every case, and a real flying arrow with nobody behind it.
+- The test run now also saves the game's own arrow files (`path:arrow` in `tools/ci_grep.txt`).
+
 ## 1.29.14 — 2026-12-15
 
 ### Fixed

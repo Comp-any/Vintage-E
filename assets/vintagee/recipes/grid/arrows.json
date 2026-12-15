@@ -1,0 +1,49 @@
+[
+  {
+    "ingredientPattern": "M,S,F",
+    "ingredients": {
+      "M": {
+        "type": "item",
+        "code": "vintagee:matter-dark"
+      },
+      "S": {
+        "type": "item",
+        "code": "game:stick"
+      },
+      "F": {
+        "type": "item",
+        "code": "game:feather"
+      }
+    },
+    "width": 1,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "vintagee:arrow-dark",
+      "quantity": 8
+    },
+    "name": "vintagee:darkmatter-arrow"
+  },
+  {
+    "ingredientPattern": "R,A",
+    "ingredients": {
+      "R": {
+        "type": "item",
+        "code": "vintagee:matter-red"
+      },
+      "A": {
+        "type": "item",
+        "code": "vintagee:arrow-dark",
+        "quantity": 8
+      }
+    },
+    "width": 1,
+    "height": 2,
+    "output": {
+      "type": "item",
+      "code": "vintagee:arrow-red",
+      "quantity": 8
+    },
+    "name": "vintagee:redmatter-arrow"
+  }
+]

@@ -1,0 +1,107 @@
+{
+  "code": "arrow",
+  "class": "ItemArrow",
+  "variantgroups": [
+    {
+      "code": "material",
+      "states": [
+        "dark",
+        "red"
+      ]
+    }
+  ],
+  "maxstacksize": 64,
+  "storageFlags": 513,
+  "shape": {
+    "base": "game:item/tool/arrow-copper"
+  },
+  "texturesByType": {
+    "*-dark": {
+      "material": {
+        "base": "vintagee:item/tool/material/darkmatter"
+      },
+      "handle": {
+        "base": "game:block/wood/debarked/ebony"
+      }
+    },
+    "*-red": {
+      "material": {
+        "base": "vintagee:item/tool/material/redmatter"
+      },
+      "handle": {
+        "base": "vintagee:item/tool/material/darkmatter"
+      }
+    }
+  },
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ],
+    "vintagee": [
+      "*"
+    ]
+  },
+  "guiTransform": {
+    "rotation": {
+      "x": -23,
+      "y": -45,
+      "z": -145
+    },
+    "origin": {
+      "x": 0.7,
+      "y": -0.45,
+      "z": 0
+    },
+    "scale": 1.44
+  },
+  "tpHandTransform": {
+    "translation": {
+      "x": -1.05,
+      "y": -0.4599,
+      "z": -0.87
+    },
+    "rotation": {
+      "x": 0,
+      "y": 2,
+      "z": 3
+    },
+    "scale": 0.55
+  },
+  "groundTransform": {
+    "translation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "origin": {
+      "x": 0.5,
+      "y": -0.03,
+      "z": 0.5
+    },
+    "scale": 2.64
+  },
+  "attributes": {
+    "arrowEntityCode": "vintagee:matterarrow-{material}",
+    "damageByType": {
+      "*-dark": 3.5,
+      "*-red": 4.5
+    },
+    "breakChanceOnImpact": 0,
+    "handbook": {
+      "groupBy": [
+        "arrow-*"
+      ]
+    }
+  }
+}

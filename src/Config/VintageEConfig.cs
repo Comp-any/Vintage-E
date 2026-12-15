@@ -298,6 +298,14 @@ namespace VintageE
         [System.ComponentModel.Description("Development only: builds a few test furnaces/projectiles near spawn after start-up and writes ModData/vintagee/selftest.txt. Used by the GitHub server test.")]
         public bool SelfTestOnStart = false;
 
+        /// <summary>Dark and Red Matter arrows go back to whoever shot them a moment after they land (1.29.15). False: they stay where they land.</summary>
+        [System.ComponentModel.Description("Dark and Red Matter arrows come back into the inventory of whoever shot them, a second after they come to rest, for MatterArrowReturnCost EMC each. False: they stay where they land, to be picked up like any arrow (they never break either way).")]
+        public bool MatterArrowsReturn = true;
+
+        /// <summary>EMC taken from the shooter for each matter arrow that comes back. 0 = free.</summary>
+        [System.ComponentModel.Description("EMC it takes for one Dark or Red Matter arrow to come back to whoever shot it. 0 makes it free. An arrow whose shooter can't pay stays where it landed.")]
+        public double MatterArrowReturnCost = 8;
+
         /// <summary>With a thirst mod (Hydrate or Diedrate), whatever feeds a player quenches their thirst too (1.29.13). False turns that off.</summary>
         [System.ComponentModel.Description("With Hydrate or Diedrate installed, the Body Stone and Life Stone (0.5 EMC a point, like food), a pedestal holding one and the gem chestplate (both free) quench thirst as well as hunger. False turns that off. Without a thirst mod it does nothing.")]
         public bool StonesQuenchThirst = true;
