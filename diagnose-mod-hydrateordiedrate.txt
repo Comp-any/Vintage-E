@@ -1,0 +1,37 @@
+== Hydrate Or Diedrate (hydrateordiedrate) ==
+38 of its 47 blocks and items have a value (80.9%); 0 are blacklisted on purpose (creative, technical or story items).
+Vintage-E has no compatibility file for 'hydrateordiedrate'. Its raw materials only get a value if a recipe makes them, you pin them, or the mod gives them an emcValue attribute.
+
+== Why the rest has no value ==
+⚠ 9 items: nothing the mapper can read makes them.
+  They're found in the world, dropped by creatures, bought from traders, or made by a machine or process Vintage-E doesn't know. The mapper only works values out from recipes, so raw materials like these have to be given a value.
+    wellwater (8): Fresh Well Water (hydrateordiedrate:wellwater-fresh-clean-natural-still-7), Salty Well Water (hydrateordiedrate:wellwater-salt-clean-natural-still-7), Muddy Well Water (hydrateordiedrate:wellwater-fresh-muddy-natural-still-7), ...
+    wellspring (1): Well Spring (hydrateordiedrate:wellspring)
+  → Hold one and run /emc set ‹value›, or add it to BaseValues in ModConfig/vintagee.json. Everything made from it then gets a value by itself.
+  → To do a whole mod at once for everyone, write a compatibility file: assets/vintagee/config/vintagee-emc-compat/hydrateordiedrate.json with "requiresMod" and "values" (the files shipped with Vintage-E show the format). Please share it so it can be included.
+  → Start with the families above: one value for a raw material fixes everything made from it.
+Draft a compatibility file for its 9 raw materials (/emc diagnose draftcompat hydrateordiedrate)
+
+== Next steps ==
+These are Hydrate Or Diedrate (hydrateordiedrate) items made in a way Vintage-E can't read (its own machine, a custom recipe type, a drop it doesn't know). Vintage-E can be taught them with a compatibility file; the fastest way to get one is to ask:
+  Post a comment on the Vintage-E Mod DB page: https://mods.vintagestory.at/show/mod/74355
+    Suggested text: "Vintage-E 1.29.13 with Hydrate Or Diedrate (hydrateordiedrate) 2.5.12: these items have no value: hydrateordiedrate:wellwater-fresh-clean-natural-still-7, hydrateordiedrate:wellwater-salt-clean-natural-still-7, hydrateordiedrate:wellwater-fresh-muddy-natural-still-7, hydrateordiedrate:wellwater-salt-muddy-natural-still-7, hydrateordiedrate:wellwater-fresh-tainted-natural-still-7, hydrateordiedrate:wellwater-salt-tainted-natural-still-7, hydrateordiedrate:wellwater-fresh-poisoned-natural-still-7, hydrateordiedrate:wellwater-salt-poisoned-natural-still-7, hydrateordiedrate:wellspring. /emc diagnose says nothing the mapper reads makes them."
+  If the mod makes them in its own machine or recipe type, its author can help too: items can carry "attributes": { "emcValue": ‹n› } in their JSON, which Vintage-E reads directly.
+  Meanwhile, values pinned on this server (/emc set, or BaseValues in the settings) fill the gap for your players right away.
+  Put together a bug report to post (/emc diagnose bugreport)
+
+== Every missing item (9) ==
+Click an item for the full story of its value, or 'why?' for the short answer.
+  Well Spring (hydrateordiedrate:wellspring)  why? (/emc diagnose item hydrateordiedrate:wellspring)
+  Fresh Well Water (hydrateordiedrate:wellwater-fresh-clean-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-fresh-clean-natural-still-7)
+  Muddy Well Water (hydrateordiedrate:wellwater-fresh-muddy-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-fresh-muddy-natural-still-7)
+  Poisoned Well Water (hydrateordiedrate:wellwater-fresh-poisoned-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-fresh-poisoned-natural-still-7)
+  Tainted Well Water (hydrateordiedrate:wellwater-fresh-tainted-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-fresh-tainted-natural-still-7)
+  Salty Well Water (hydrateordiedrate:wellwater-salt-clean-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-salt-clean-natural-still-7)
+  Muddy Salty Well Water (hydrateordiedrate:wellwater-salt-muddy-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-salt-muddy-natural-still-7)
+  Poisoned Salty Well Water (hydrateordiedrate:wellwater-salt-poisoned-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-salt-poisoned-natural-still-7)
+  Tainted Salty Well Water (hydrateordiedrate:wellwater-salt-tainted-natural-still-7)  why? (/emc diagnose item hydrateordiedrate:wellwater-salt-tainted-natural-still-7)
+
+== Next ==
+Everything from one mod has no value (/emc diagnose mods)
+Back to the check-up (/emc diagnose)
