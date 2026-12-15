@@ -15,6 +15,8 @@ namespace VintageE
     {
         public static bool Below(IWorldAccessor world, BlockPos pos) => pos != null && world?.BlockAccessor.GetBlock(pos.DownCopy()) is BlockCompactSun;
         public static bool Above(IWorldAccessor world, BlockPos pos) => pos != null && world?.BlockAccessor.GetBlock(pos.UpCopy()) is BlockCompactSun;
+        /// <summary>A Compact Sun against a Power Flower's base plate: the block on that side of it (under it, for one on the ground).</summary>
+        public static bool Behind(IWorldAccessor world, BlockPos pos, BlockFacing side) => pos != null && world?.BlockAccessor.GetBlock(pos.AddCopy(side ?? BlockFacing.DOWN)) is BlockCompactSun;
 
         /// <summary>The multiplier, at least 1 (the setting, or 10 without one).</summary>
         public static int Bonus(ICoreAPI api) => Math.Max(1, VintageEModSystem.Of(api)?.Config?.CompactSunBonus ?? 10);

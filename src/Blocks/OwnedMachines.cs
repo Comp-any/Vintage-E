@@ -51,6 +51,8 @@ namespace VintageE
                 decimal held = EmcAmount.Read(byItemStack?.Attributes, OwnedMachine.HeldKey);
                 if (held > 0) owned.Held = EmcAmount.Add(owned.Held, held);
             }
+            // A Power Flower's base plate goes against the side that was clicked: the ground, a wall or a ceiling (1.29.13).
+            if (placed && world.BlockAccessor.GetBlockEntity(blockSel.Position) is BEPowerFlower flower) flower.SetBase(BEPowerFlower.BaseFor(blockSel));
             return placed;
         }
 

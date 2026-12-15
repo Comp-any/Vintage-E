@@ -62,52 +62,68 @@
   "lightAbsorption": 0,
   "attributesByType": {
     "*-mk1": {
-      "emcPerSecond": 102
+      "emcPerSecond": 102,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk2": {
-      "emcPerSecond": 306
+      "emcPerSecond": 306,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk3": {
-      "emcPerSecond": 1020
+      "emcPerSecond": 1020,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk4": {
-      "emcPerSecond": 3060
+      "emcPerSecond": 3060,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk5": {
-      "emcPerSecond": 10200
+      "emcPerSecond": 10200,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk6": {
-      "emcPerSecond": 30600
+      "emcPerSecond": 30600,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk7": {
-      "emcPerSecond": 102000
+      "emcPerSecond": 102000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk8": {
-      "emcPerSecond": 306000
+      "emcPerSecond": 306000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk9": {
-      "emcPerSecond": 1020000
+      "emcPerSecond": 1020000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk10": {
-      "emcPerSecond": 3060000
+      "emcPerSecond": 3060000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk11": {
-      "emcPerSecond": 10200000
+      "emcPerSecond": 10200000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk12": {
-      "emcPerSecond": 30600000
+      "emcPerSecond": 30600000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk13": {
-      "emcPerSecond": 102000000
+      "emcPerSecond": 102000000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk14": {
-      "emcPerSecond": 306000000
+      "emcPerSecond": 306000000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk15": {
-      "emcPerSecond": 1020000000
+      "emcPerSecond": 1020000000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     },
     "*-mk16": {
-      "emcPerSecond": 3060000000
+      "emcPerSecond": 3060000000,
+      "turnInteractionHelp": "vintagee:blockhelp-turnflower"
     }
   },
   "lightHsvByType": {

@@ -66,10 +66,11 @@ namespace VintageE
                     && Math.Abs(sel[0].X1 - selTurned[0].Z1) < 1e-4 && Math.Abs(sel[0].X2 - selTurned[0].Z2) < 1e-4;
                 Check(boxTurned && selFollows, $"a turned chest's selection box is turned with it ({turned.X1:0.##}-{turned.X2:0.##} by {turned.Z1:0.##}-{turned.Z2:0.##})");
 
-                // Nothing else of Vintage-E's is wrench-turnable or turned on placing: no other block has a front.
+                // No block of Vintage-E's is wrench-turnable through its block class. The chest is through its block entity,
+                // and since 1.29.13 so is the Power Flower (SelfTestFlowerSides): no other block has a front or a side to stand on.
                 string[] others = sapi.World.Blocks.Where(b => b?.Code != null && b.Code.Domain == "vintagee" && b != block && b.GetInterface<IWrenchOrientable>(sapi.World, null) != null).Select(b => b.Code.ToString()).ToArray();
                 Check(others.Length == 0 && block.Attributes?["turnInteractionHelp"].AsString(null) == "vintagee:blockhelp-turnchest" && Vintagestory.API.Config.Lang.HasTranslation("vintagee:blockhelp-turnchest", false, false),
-                    "only the chest says it can be turned with a wrench, and says so in its help" + (others.Length > 0 ? ": also " + string.Join(", ", others) : ""));
+                    "no block is turned with a wrench by its block class, and the chest says in its help that it can be" + (others.Length > 0 ? ": also " + string.Join(", ", others) : ""));
             }
             finally
             {

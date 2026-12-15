@@ -1011,14 +1011,41 @@ namespace VintageE
 
         void Feed(IServerPlayer player, bool nutrition)
         {
+            // Hunger, and with a thirst mod thirst (1.29.13): one sound for the two.
+            bool fed = FeedHunger(player, nutrition), drank = Quench(player);
+            if (fed || drank) PESounds.Play(sapi.World, PESounds.Heal, null, player.Entity, 8); // ProjectE's stones play it each time they feed or heal
+        }
+
+        bool FeedHunger(IServerPlayer player, bool nutrition)
+        {
             ITreeAttribute hunger = player.Entity.WatchedAttributes.GetTreeAttribute("hunger");
-            if (hunger == null) return;
+            if (hunger == null) return false;
             float cur = hunger.GetFloat("currentsaturation"), max = hunger.GetFloat("maxsaturation");
-            if (max <= 0 || cur > max - 100) return;
+            if (max <= 0 || cur > max - 100) return false;
             float add = Math.Min(200, max - cur);
-            if (!EmcWallet.TryPay(player, Cost(add * (nutrition ? NutritionFeedCost : FeedCost)))) return;
+            if (!EmcWallet.TryPay(player, Cost(add * (nutrition ? NutritionFeedCost : FeedCost)))) return false;
             GiveSaturation(player.Entity, add, nutrition);
-            PESounds.Play(sapi.World, PESounds.Heal, null, player.Entity, 8); // ProjectE's stones play it each time they feed or heal
+            return true;
+        }
+
+        /// <summary>
+        /// Thirst, the way hunger is fed (1.29.13): once the player is 100 below full, up to 200 points every time, for
+        /// <see cref="Thirst.Cost"/> EMC each. Only with a thirst mod (Hydrate or Diedrate) and the setting on. It is
+        /// paid for after it was given, and only what was given, so nothing is ever paid for a drink that didn't happen.
+        /// </summary>
+        bool Quench(IServerPlayer player) => QuenchFor(player.Entity, mod.Config, c => EmcWallet.Balance(player) >= (decimal)c, c => EmcWallet.TryPay(player, c));
+
+        /// <summary>The same with the wallet handed in, so the server test can run it on a stand-in with no player.</summary>
+        public static bool QuenchFor(Entity entity, VintageEConfig config, System.Func<double, bool> canPay, System.Func<double, bool> pay)
+        {
+            if (config == null || !config.StonesQuenchThirst) return false;
+            if (!Thirst.TryRead(entity, out float cur, out float max) || cur > max - 100) return false;
+            float add = Math.Min(200, max - cur);
+            if (!canPay(add * Thirst.Cost * config.TrinketCostMultiplier)) return false;
+            float got = Thirst.Give(entity, add);
+            if (got <= 0) return false;
+            pay(got * Thirst.Cost * config.TrinketCostMultiplier);
+            return true;
         }
 
         static readonly (EnumFoodCategory cat, string level)[] FoodGroups =

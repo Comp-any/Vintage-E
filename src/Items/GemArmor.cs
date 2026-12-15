@@ -59,6 +59,8 @@ namespace VintageE
                 ITreeAttribute hunger = e.WatchedAttributes.GetTreeAttribute("hunger");
                 float cur = hunger?.GetFloat("currentsaturation") ?? 0, max = hunger?.GetFloat("maxsaturation") ?? 0;
                 if (max > 0 && cur < max) TrinketEffects.GiveSaturation(e, Math.Min(max - cur, max * 0.1f), false);
+                // With a thirst mod, thirst as well: a tenth of a full bar each time, as for hunger (1.29.13).
+                if (VintageEModSystem.Of(e.Api)?.Config?.StonesQuenchThirst == true && Thirst.TryRead(e, out float thirst, out float full) && thirst < full) Thirst.Give(e, full * 0.1f);
             }
             bool legs = Worn(player, "legs") != null;
             SetStat(e, "walkspeed", legs);

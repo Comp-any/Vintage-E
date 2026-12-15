@@ -83,7 +83,8 @@ def types():
         "sidesolid": {"all": False, "down": True},
         "emitsideao": {"all": False},
         "lightAbsorption": 0,
-        "attributesByType": {f"*-mk{mk}": {"emcPerSecond": flower_rate(mk)} for mk, *_ in ALL},
+        # turnInteractionHelp (1.29.13): a wrench moves its base plate to another side (BEPowerFlower.Rotate).
+        "attributesByType": {f"*-mk{mk}": {"emcPerSecond": flower_rate(mk), "turnInteractionHelp": "vintagee:blockhelp-turnflower"} for mk, *_ in ALL},
         "lightHsvByType": {f"*-mk{mk}": [hue, sat, min(14, 8 + mk // 3)] for mk, name, core, hue, sat in ALL},
         "resistance": 4,
         "requiredMiningTier": 2,
@@ -207,7 +208,9 @@ def n(v):
 
 def lang_lines():
     out = {}
-    sun_how = "A Compact Sun right under it makes it make ten times as much."
+    # 1.29.13: a flower goes on a wall or a ceiling too, and its sun is whatever its base plate is against.
+    sun_how = ("It can go on a wall or a ceiling too: its base plate goes against the side you place it on, and a wrench turns one "
+               "that's already there. A Compact Sun against its base plate (right under it, when it stands on the ground) makes it make ten times as much.")
     for mk, name, *_ in ALL:
         title = TITLE[name]
         rate = n(flower_rate(mk))
@@ -231,7 +234,7 @@ def lang_lines():
         out[f"blockdesc-emclink-mk{mk}"] = link
         out[f"vintagee:block-handbooktitle-vintagee:emclink-mk{mk}"] = "How it works"
         out[f"vintagee:block-handbooktext-vintagee:emclink-mk{mk}"] = link
-    sun = ("A star you can hold: placed under a Power Flower it makes ten times as much, and on top of an Energy Collector the collector "
+    sun = ("A star you can hold: against a Power Flower's base plate (under one that stands on the ground) the flower makes ten times as much, and on top of an Energy Collector the collector "
            "works as in full sun all day and night, ten times over. It warms like a fire and sets alight whatever stands on it. "
            "Made from Final Stars and Final Star Shards around yellow matter.")
     out["block-compactsun"] = "Compact Sun"
@@ -260,7 +263,14 @@ def lang_lines():
     out["owned-owner"] = "Owner: {0}"
     out["owned-held"] = "Holding {0} EMC for its owner (paid to whoever places it)"
     out["flower-rate"] = "Makes {0} EMC a second"
-    out["flower-rate-sun"] = "Makes {0} EMC a second (×{1}: a Compact Sun under it)"
+    out["flower-rate-sun"] = "Makes {0} EMC a second (×{1}: a Compact Sun against its base plate)"
+    # Where its base plate is, when that isn't the ground (1.29.13); the doctor names the same block as where a sun would go.
+    out["flower-base"] = "Its base plate is against {0}"
+    out["flower-base-down"] = "the block under it"
+    out["flower-base-up"] = "the block above it"
+    for side in ("north", "east", "south", "west"):
+        out[f"flower-base-{side}"] = f"the block to its {side}"
+    out["blockhelp-turnflower"] = "Move its base plate to another side"
     out["flower-waiting"] = "{0} EMC waiting for its owner to come back"
     out["link-info-notset"] = "Makes nothing yet: right-click with something you've learned"
     out["link-info-target"] = "Makes: {0}"
@@ -297,7 +307,9 @@ def lang_lines():
     out["diag-mach-owned-noowner"] = "It has no owner, so it does nothing."
     out["diag-mach-owned-noowner-fix"] = "Right-click it to make it yours, or an admin can give it to someone with /emc setowner ‹player› while looking at it."
     out["diag-mach-flower-offline-why"] = "Its owner isn't in the game: it keeps what it makes and pays it all when they're back."
-    out["diag-mach-flower-sun-how"] = "A Compact Sun right under it would make it make ×{0}."
+    out["diag-mach-flower-sun-how"] = "A Compact Sun against its base plate ({1}) would make it make ×{0}."
+    out["diag-mach-flower-sun-side"] = "There is a Compact Sun next to it ({0}), but not against its base plate ({1}), so it doesn't count."
+    out["diag-mach-flower-sun-side-fix"] = "Left-click the flower with a wrench until its base plate is against the sun, or move the sun."
     out["diag-mach-link"] = "{0}: owner {1} (in the game: {2}), makes {3}; {4}; {5} EMC waiting for the owner, {6} items waiting to be burned."
     out["diag-mach-link-unlimited"] = "no limits"
     out["diag-mach-link-limits"] = "a second: {0} EMC in, {1} items, {2} L, {3} input slots"

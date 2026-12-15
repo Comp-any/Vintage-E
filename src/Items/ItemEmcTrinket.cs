@@ -453,6 +453,8 @@ namespace VintageE
             else if (UsesFoodModes)
             {
                 dsc.AppendLine(Lang.Get("vintagee:trinket-mode", Lang.Get("vintagee:food-" + FoodModes[GameMath.Clamp(GetMode(stack), 0, FoodModes.Length - 1)])));
+                // With a thirst mod it quenches thirst too (1.29.13): said only where there is one.
+                if (Thirst.Check(world?.Api, out _) == Thirst.State.Works) dsc.AppendLine(Lang.Get("vintagee:stone-thirst", EmcFormat.Format(Thirst.Cost)));
             }
             if (UsesDensityModes)
             {

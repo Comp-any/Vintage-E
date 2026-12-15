@@ -191,7 +191,19 @@ namespace VintageE
                         x.Info(x.L("diag-mach-flower", name, fl.OwnerName ?? x.L("diag-mach-table-noowner"), online ? x.L("diag-yes") : x.L("diag-no"), EmcFormat.Format(fl.PerSecond), fl.SunBonus, EmcFormat.Total(fl.Stored)));
                         if (fl.OwnerUid == null) { x.Warn(x.L("diag-mach-owned-noowner")); x.Fix(x.L("diag-mach-owned-noowner-fix")); }
                         else if (!online && fl.Stored > 0) x.Explain(x.L("diag-mach-flower-offline-why"));
-                        if (fl.SunBonus <= 1) x.Explain(x.L("diag-mach-flower-sun-how", BlockCompactSun.Bonus(x.Sapi)));
+                        if (fl.SunBonus <= 1)
+                        {
+                            // 1.29.13: a flower's sun is whatever its base plate is against. One beside it that isn't there
+                            // doesn't count, which is worth saying: until then "next to it" could only mean under it.
+                            BlockFacing sunAt = null;
+                            foreach (BlockFacing nextTo in BlockFacing.ALLFACES) if (nextTo != fl.Base && BlockCompactSun.Behind(world, pos, nextTo)) { sunAt = nextTo; break; }
+                            if (sunAt != null)
+                            {
+                                x.Warn(x.L("diag-mach-flower-sun-side", x.L("flower-base-" + sunAt.Code), x.L("flower-base-" + fl.Base.Code)));
+                                x.Fix(x.L("diag-mach-flower-sun-side-fix"));
+                            }
+                            else x.Explain(x.L("diag-mach-flower-sun-how", BlockCompactSun.Bonus(x.Sapi), x.L("flower-base-" + fl.Base.Code)));
+                        }
                         break;
                     }
                 case BEEmcLink ln:

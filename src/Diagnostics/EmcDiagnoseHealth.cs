@@ -100,6 +100,46 @@ namespace VintageE
         /// often temporal storms come round in real time: worth saying, because "the world warps like a temporal
         /// storm" is exactly how a storm that arrived ten times sooner looks.
         /// </summary>
+        /// <summary>
+        /// 1.29.13: with a thirst mod (Hydrate or Diedrate) the stones quench thirst. Says so, or why not; nothing at
+        /// all on a server without one. Whether it can work is read from what is registered, so no player is needed.
+        /// </summary>
+        static void ThirstCheck(Ctx x)
+        {
+            Thirst.State state = Thirst.Check(x.Sapi, out string detail);
+            if (state == Thirst.State.None) return;
+            string modName = "Hydrate or Diedrate";
+            try
+            {
+                ModInfo info = x.Sapi.ModLoader.IsModEnabled(Thirst.ModId) ? x.Sapi.ModLoader.GetMod(Thirst.ModId)?.Info : null;
+                if (info != null) modName = info.Name + " " + info.Version;
+                else if (detail != null) modName = detail;
+            }
+            catch (Exception) { }
+            switch (state)
+            {
+                case Thirst.State.Works:
+                    if (x.Mod.Config.StonesQuenchThirst)
+                    {
+                        x.Ok(x.L("diag-thirst-works", modName));
+                        x.Explain(x.L("diag-thirst-works-why", EmcFormat.Format(Thirst.Cost * x.Mod.Config.TrinketCostMultiplier)));
+                    }
+                    else
+                    {
+                        x.Info(x.L("diag-thirst-off", modName));
+                        x.Fix(x.L("diag-thirst-off-fix"));
+                    }
+                    break;
+                case Thirst.State.SwitchedOff:
+                    x.Info(x.L("diag-thirst-switchedoff", modName));
+                    break;
+                case Thirst.State.Unknown:
+                    x.Warn(x.L("diag-thirst-unknown", modName));
+                    x.Explain(x.L("diag-thirst-unknown-why"));
+                    break;
+            }
+        }
+
         static void WorldTime(Ctx x)
         {
             try
@@ -404,6 +444,7 @@ namespace VintageE
             Guarded(x, "files", () => Writable(x));
             Guarded(x, "join cost", () => JoinCost(x));
             Guarded(x, "players", () => PlayerData(x));
+            Guarded(x, "thirst", () => ThirstCheck(x));
             Guarded(x, "value swings", () => Swings(x, full));
             Guarded(x, "solver", () => SolverSkipped(x, full));
             Guarded(x, "trader prices", () => TraderOverRecipe(x, full));

@@ -2,6 +2,26 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.13 — 2026-12-15
+
+Two things players asked for.
+
+### Added
+- **Power Flowers go on walls and ceilings.** A flower's base plate goes against the side you place it on: the ground as before, a wall, or a ceiling. A wrench (left-click) moves the plate of a flower that is already placed to another side, keeping its owner and what it holds.
+  - It is still the same block, so flowers already placed stay as they are, and nothing changes in recipes, the Matter Upgrader, values or what you have learned.
+  - A **Compact Sun** now counts when it is against the flower's base plate: under a flower on the ground, as before, above one on a ceiling, behind one on a wall. The flower's tooltip says which block its plate is against.
+  - The doctor's machines page says when a Compact Sun is beside a flower but not against its plate, and how to turn the flower.
+- **Thirst, with the mod Hydrate or Diedrate.** Whatever of Vintage-E's feeds you now quenches your thirst too, when that mod is on the server:
+  - the **Body Stone** and **Life Stone**: up to 200 points every 2 seconds once you are 100 below full, for 0.5 EMC a point, the same as food;
+  - a **pedestal** holding one: 25 points a second for players within 6 blocks, free;
+  - the **gem chestplate**: a tenth of a full bar at a time, free.
+  - The new setting `StonesQuenchThirst` (on) turns it off. Without a thirst mod nothing changes.
+  - The check-up says whether it works: that the stones quench thirst, that the setting is off, that thirst is switched off in that mod, or that the mod has changed and Vintage-E can't find its thirst any more (with what to report).
+  - Vintage-E doesn't use that mod's files: it finds the thirst on the player by name. Written against Hydrate or Diedrate 2.5.12.
+
+### For the test server
+- New checks: where a flower's plate goes for each side clicked, the model's turn for all six sides (through the game's own mesh maths), the wrench, saving and reading back, and the Compact Sun on every side; thirst on a stand-in, and on Hydrate or Diedrate's own thirst when the test runs with that mod.
+
 ## 1.29.12 — 2026-12-05
 
 A look through everything that changed since 1.26.10 (decimal EMC, the EMC display and the learned line, Project Expansion's tiers, Power Flowers, EMC Links, the books, "Burn what I mine", the Storm Collector and the fuels, other mods' crafting methods, how sure a value is). This is what it found.

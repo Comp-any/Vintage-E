@@ -298,6 +298,10 @@ namespace VintageE
         [System.ComponentModel.Description("Development only: builds a few test furnaces/projectiles near spawn after start-up and writes ModData/vintagee/selftest.txt. Used by the GitHub server test.")]
         public bool SelfTestOnStart = false;
 
+        /// <summary>With a thirst mod (Hydrate or Diedrate), whatever feeds a player quenches their thirst too (1.29.13). False turns that off.</summary>
+        [System.ComponentModel.Description("With Hydrate or Diedrate installed, the Body Stone and Life Stone (0.5 EMC a point, like food), a pedestal holding one and the gem chestplate (both free) quench thirst as well as hunger. False turns that off. Without a thirst mod it does nothing.")]
+        public bool StonesQuenchThirst = true;
+
         /// <summary>The Repair Talisman also restores clothing condition (clothes you wear or carry). False turns that off.</summary>
         [System.ComponentModel.Description("The Repair Talisman also restores clothing condition (clothes you wear or carry). False turns that off.")]
         public bool RepairTalismanRepairsClothing = true;

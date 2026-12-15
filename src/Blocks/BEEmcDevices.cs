@@ -641,6 +641,8 @@ namespace VintageE
                         float cur = hunger.GetFloat("currentsaturation"), max = hunger.GetFloat("maxsaturation");
                         if (max > 0 && cur < max) TrinketEffects.GiveSaturation(ep, Math.Min(max - cur, 25 * power), ItemEmcTrinket.FeedsNutrition(held));
                     }
+                    // With a thirst mod, thirst as well, at the same rate (1.29.13).
+                    if (VintageEModSystem.Of(Api)?.Config?.StonesQuenchThirst == true) Thirst.Give(ep, 25 * power);
                 }
                 if (effect == "repairtalisman")
                 {

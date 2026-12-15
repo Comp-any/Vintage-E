@@ -44,12 +44,14 @@ ITEM = {
                             "Fire-projectile key: shoots a fireball while its Ignition effect is on.",
     "trinket-bodystone": "While on: when you are 100 saturation or more below full, it feeds you up to 200 saturation for 0.5 EMC each (every 2 seconds).\n"
                          "Tool-mode key: saturation only, or saturation and nutrition (1 EMC each), which also fills your food groups, the emptiest first.\n"
-                         "On a pedestal: feeds players within 6 blocks 25 saturation a second, free (with nutrition too in that mode).",
+                         "On a pedestal: feeds players within 6 blocks 25 saturation a second, free (with nutrition too in that mode).\n"
+                         "With Hydrate or Diedrate installed: quenches thirst the same way, up to 200 points every 2 seconds once you are 100 below full, for 0.5 EMC each; from a pedestal 25 a second, free.",
     "trinket-soulstone": "While on: heals you 1 health a second for 64 EMC each.\n"
                          "On a pedestal: heals players within 6 blocks 0.5 health a second, free.",
     "trinket-lifestone": "Body Stone and Soul Stone in one: feeds you (0.5 EMC per saturation) and heals you (64 EMC per health) while on.\n"
                          "Tool-mode key: saturation only, or saturation and nutrition (1 EMC per saturation), which also fills your food groups.\n"
-                         "On a pedestal: feeds and heals players within 6 blocks, free.",
+                         "On a pedestal: feeds and heals players within 6 blocks, free.\n"
+                         "With Hydrate or Diedrate installed: quenches thirst the same way (0.5 EMC a point; free from a pedestal).",
     "trinket-repairtalisman": "Always works while you carry it: repairs 1 durability a second on every damaged tool, weapon and piece of armour you carry or wear, and restores clothing condition (1% a minute by default; the server can change or turn that off). Free.\n"
                               "On a pedestal: does the same for players within 6 blocks.",
     "trinket-gemofeternaldensity": "While on: every 2 seconds it eats cheap junk you carry (anything worth 8 EMC or less: stone, soil, sand, gravel, sticks...) and turns it into the target.\n"
