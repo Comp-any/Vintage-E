@@ -512,11 +512,19 @@ namespace VintageE
         /// {{copy|text|label}} → its copy button, {{copy|text||label}} (the text is the button's target there);
         /// {{log||label}} and {{startup||label}} → Vintage Doctor's own pages for those;
         /// any other {{action|arg|label}} → its page "emc" with "action arg".
+        ///
+        /// Vintage-E's own window draws a link as words you can click, where it stands in the sentence. Vintage
+        /// Doctor's takes every button out of the line, draws it under the line, and can hide them all (its Buttons
+        /// switch). A link in the middle of a sentence would take its words with it: "{{mod|x|Some Mod}}: 6 of 54
+        /// valued" was shown as ": 6 of 54 valued" (seen in a player's game, 1.29.13). So a link that is part of a
+        /// sentence (<see cref="InSentence"/>) leaves its label as words where it stood, and its button goes to the end
+        /// of the line. A link that stands by itself after a sentence, or in a row of links, is a button as before.
         /// </summary>
         public static string Convert(string text)
         {
             if (string.IsNullOrEmpty(text) || (text.IndexOf("[[", StringComparison.Ordinal) < 0 && text.IndexOf("{{", StringComparison.Ordinal) < 0)) return text ?? "";
-            return EmcReport.AnyToken.Replace(text, m =>
+            List<string> atTheEnd = null;
+            string converted = EmcReport.AnyToken.Replace(text, m =>
             {
                 if (m.Groups[1].Success)
                 {
@@ -525,13 +533,44 @@ namespace VintageE
                     return key;
                 }
                 string action = m.Groups[2].Value, arg = Clean(m.Groups[3].Value), label = Clean(m.Groups[4].Value);
-                if (action.StartsWith("fix-", StringComparison.Ordinal)) return "{{fix|" + FixPrefix + action.Substring(4) + "|" + arg.Split(';')[0] + "|" + label + "}}";
-                if (action == "setvalue") return "{{fix|c:bus:" + FixPrefix + "setvalue|" + arg + "|" + label + "}}";
+                // A copy button holds the text to copy; it is never part of a sentence.
                 if (action == EmcReport.CopyAction) return "{{copy|" + arg + "||" + label + "}}";
-                if (action == EmcDiagnose.ActionLog) return "{{open|log|" + VintageEModSystem.ModId + "|" + label + "}}";
-                if (action == EmcDiagnose.ActionStartup) return "{{open|startup||" + label + "}}";
-                return "{{open|" + Topic + "|" + Join(action, arg) + "|" + label + "}}";
+                string button;
+                if (action.StartsWith("fix-", StringComparison.Ordinal)) button = "{{fix|" + FixPrefix + action.Substring(4) + "|" + arg.Split(';')[0] + "|" + label + "}}";
+                else if (action == "setvalue") button = "{{fix|c:bus:" + FixPrefix + "setvalue|" + arg + "|" + label + "}}";
+                else if (action == EmcDiagnose.ActionLog) button = "{{open|log|" + VintageEModSystem.ModId + "|" + label + "}}";
+                else if (action == EmcDiagnose.ActionStartup) button = "{{open|startup||" + label + "}}";
+                else button = "{{open|" + Topic + "|" + Join(action, arg) + "|" + label + "}}";
+                if (label.Length == 0 || !InSentence(text, m.Index, m.Index + m.Length)) return button;
+                (atTheEnd ??= new List<string>()).Add(button);
+                return label;
             });
+            return atTheEnd == null ? converted : converted.TrimEnd() + " " + string.Join(" ", atTheEnd);
+        }
+
+        /// <summary>
+        /// Whether the link from <paramref name="start"/> to <paramref name="end"/> of a line is part of its sentence,
+        /// so that the line would lose words without the link's label: words follow it on the line ("‹link›: 6 of 54
+        /// valued", "‹link› or ‹link›"), or the words before it run straight into it ("see ‹link›"). A link after a
+        /// finished sentence, after a colon or an arrow, or among nothing but other links, isn't. Other links don't
+        /// count as words; the names of items and blocks ([[i:code]]) do.
+        /// </summary>
+        public static bool InSentence(string line, int start, int end) => WordsAfter(line, end) || RunsInto(line, start);
+
+        /// <summary>Words (not just marks, spaces or other links) follow on the line from <paramref name="end"/>.</summary>
+        public static bool WordsAfter(string line, int end)
+        {
+            foreach (char c in EmcReport.ActionToken.Replace(line.Substring(end), "")) if (char.IsLetterOrDigit(c)) return true;
+            return false;
+        }
+
+        /// <summary>The words before <paramref name="start"/> run straight into what stands there: they don't end a sentence.</summary>
+        public static bool RunsInto(string line, int start)
+        {
+            string before = EmcReport.ActionToken.Replace(line.Substring(0, start), "").TrimEnd();
+            if (before.Length == 0) return false;
+            char last = before[before.Length - 1];
+            return char.IsLetterOrDigit(last) || last == ',' || last == '(' || last == '"' || last == '\'';
         }
     }
 }

@@ -2,6 +2,14 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.14 — 2026-12-15
+
+### Fixed
+- **In Vintage Doctor's window, lines of the EMC doctor had lost the name they were about.** The check-up's "Mod coverage" listed its mods as ": 6 of 54 valued (11.1%)", with no mod named, and other lines that name a mod or an item the same way lost it too. Vintage-E writes such a name as a link inside the sentence; Vintage Doctor's window takes every button out of its line, shows it under the line, and its **Buttons** switch can hide them all, so the name went with the button. A link that is part of a sentence now leaves its words in the line, and its button comes after the line as before. Vintage-E's own doctor window was never affected.
+
+### For the test server
+- New checks: how a link inside a sentence, after a sentence, after a colon and in a row of links is handed to Vintage Doctor; and every page of the doctor as Vintage Doctor shows it with its buttons hidden, where no line may be left starting with the mark that came after a name.
+
 ## 1.29.13 — 2026-12-15
 
 Two things players asked for.

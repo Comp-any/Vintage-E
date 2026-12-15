@@ -80,6 +80,28 @@ namespace VintageE
                 + "{{fix|c:bus:vintagee:setvalue|i:game:stick|Set it}} {{open|emc|item game:stick|Its page}} {{open|emc||Back}} {{open|log|vintagee|The log}} {{open|startup||Start-up}} {{open|emc|mods|Mods}}",
                 "handover: a report's links become Vintage Doctor's (" + converted + ")");
             Check(DoctorBridge.Convert("plain words, 1 {2} three") == "plain words, 1 {2} three" && DoctorBridge.Convert(null) == "", "handover: a line without links is left as it is");
+
+            // 1.29.14: Vintage Doctor's window takes every button out of a line (and can hide them all), so a link
+            // that is part of a sentence leaves its label as words. Seen in a player's game: the check-up's lines for
+            // mods with few values read ": 6 of 54 valued (11.1%)", with the mod's name gone.
+            string modLine = DoctorBridge.Convert("{{mod|somemod|Some Mod (somemod)}}: 6 of 54 valued (11.1%)");
+            string either = DoctorBridge.Convert("Pin it with {{item|game:stick|its page}} or {{mods||the list of mods}}");
+            string runsIn = DoctorBridge.Convert("For why, see {{mods||the list of mods}}");
+            string after = DoctorBridge.Convert("It has no value. {{trace|game:stick|Trace it}} {{mods||Mods}}");
+            string afterColon = DoctorBridge.Convert("→ To fix it: {{fix-pin|i:game:stick;item;game:stick|Pin it}}");
+            string row = DoctorBridge.Convert("{{mapping||Mapping}} · {{mods||Mods}}");
+            string named = DoctorBridge.Convert("{{item|game:stick|Stick}} is made from [[i:game:log-placed-oak-ud]] {{trace|game:stick|Trace it}}");
+            string copy = DoctorBridge.Convert("{{copy|some words to copy|Copy this warning}} then words");
+            bool sentences = modLine == "Some Mod (somemod): 6 of 54 valued (11.1%) {{open|emc|mod somemod|Some Mod (somemod)}}"
+                && either == "Pin it with its page or the list of mods {{open|emc|item game:stick|its page}} {{open|emc|mods|the list of mods}}"
+                && runsIn == "For why, see the list of mods {{open|emc|mods|the list of mods}}"
+                && after == "It has no value. {{open|emc|trace game:stick|Trace it}} {{open|emc|mods|Mods}}"
+                && afterColon == "→ To fix it: {{fix|vintagee:pin|i:game:stick|Pin it}}"
+                && row == "{{open|emc|mapping|Mapping}} · {{open|emc|mods|Mods}}"
+                && named == "Stick is made from [[item:game:log-placed-oak-ud]] {{open|emc|trace game:stick|Trace it}} {{open|emc|item game:stick|Stick}}"
+                && copy == "{{copy|some words to copy||Copy this warning}} then words";
+            Check(sentences, "handover: a link inside a sentence leaves its words in the line, with its button after it; a link after a sentence, a colon or in a row of links is a button as before"
+                + (sentences ? "" : " (" + string.Join(" // ", modLine, either, runsIn, after, afterColon, row, named, copy) + ")"));
             DoctorBridge.Split("item game:ingot-copper", out string action, out string arg);
             DoctorBridge.Split("  ", out string noAction, out string noArg);
             Check(action == "item" && arg == "game:ingot-copper" && noAction == "" && noArg == "" && DoctorBridge.Join("item", "game:ingot-copper") == "item game:ingot-copper"
@@ -122,6 +144,42 @@ namespace VintageE
                 catch (Exception e) { firstBad ??= a + " " + b + " threw " + e.Message; }
             }
             Check(firstBad == null, "handover: every page of the doctor can be handed over (" + pages + " tried" + (firstBad != null ? "; not " + firstBad : "") + ")");
+
+            // The same pages as Vintage Doctor's window shows them with its buttons hidden: every button taken out of
+            // its line. No line may be left starting with a mark that belonged after a name (": 6 of 54 valued").
+            int seenLines = 0, wordsAfter = 0, runsInto = 0, alone = 0;
+            var afterSamples = new System.Collections.Generic.List<string>();
+            var intoSamples = new System.Collections.Generic.List<string>();
+            string headless = null;
+            var doctorsButton = new System.Text.RegularExpressions.Regex(@"\{\{(open|fix|url|copy|folder)\|([^|{}]*)\|([^|{}]*)\|([^{}|]*)\}\}");
+            foreach (var (a, b) in new[] { ("", ""), ("mapping", ""), ("mods", ""), ("item", "game:ingot-copper"), ("checks", ""), ("health", ""), ("machines", ""), ("emccraft", ""), ("methods", ""),
+                ("novalue", ""), ("players", ""), ("changes", ""), ("confidence", ""), ("trace", "game:ingot-copper"), ("mod", "game"), ("short", "") })
+            {
+                try
+                {
+                    foreach (EmcReportLine l in EmcDiagnose.Run(mod, sapi, null, "en", a, b, null, null, null, handover: true).Lines)
+                    {
+                        if (string.IsNullOrEmpty(l.Text) || l.Text.IndexOf("{{", StringComparison.Ordinal) < 0) continue;
+                        string doctors = DoctorBridge.Convert(l.Text);
+                        string shown = doctorsButton.Replace(doctors, "").Trim();
+                        seenLines++;
+                        // Which links kept their words, and why: listed in the results, to see the rule at work.
+                        foreach (System.Text.RegularExpressions.Match m in EmcReport.ActionToken.Matches(l.Text))
+                        {
+                            if (m.Groups[1].Value == EmcReport.CopyAction) continue;
+                            if (DoctorBridge.WordsAfter(l.Text, m.Index + m.Length)) { wordsAfter++; if (afterSamples.Count < 6) afterSamples.Add(shown.Length > 110 ? shown.Substring(0, 110) : shown); }
+                            else if (DoctorBridge.RunsInto(l.Text, m.Index)) { runsInto++; if (intoSamples.Count < 14 && !intoSamples.Contains(shown.Length > 110 ? shown.Substring(0, 110) : shown)) intoSamples.Add(shown.Length > 110 ? shown.Substring(0, 110) : shown); }
+                            else alone++;
+                        }
+                        if (shown.Length > 0 && (shown[0] == ':' || shown[0] == ',' || shown[0] == ';' || shown[0] == ')' || shown[0] == '.')) headless ??= (a + " " + b).Trim() + ": \"" + (shown.Length > 80 ? shown.Substring(0, 80) : shown) + "\" from \"" + (l.Text.Length > 120 ? l.Text.Substring(0, 120) : l.Text) + "\"";
+                    }
+                }
+                catch (Exception e) { headless ??= a + " " + b + " threw " + e.Message; }
+            }
+            Line($"  links in those lines: {wordsAfter} with words after them, {runsInto} that the words before run into, {alone} standing alone (buttons as before)");
+            foreach (string sample in afterSamples) Line("    words after: " + sample);
+            foreach (string sample in intoSamples) Line("    run into: " + sample);
+            Check(headless == null && seenLines > 20, "handover: with Vintage Doctor's buttons hidden, no line of any page is left without the name it began with (" + seenLines + " lines with links looked at" + (headless == null ? "" : "; not " + headless) + ")");
 
             // The bridge, asked the way Vintage Doctor asks.
             handoverBridge = DoctorBridge.ForTest(mod, sapi);
