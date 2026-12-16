@@ -51,6 +51,7 @@
   "attributesByType": {
     "*-dark": {
       "emcQuiver": true,
+      "emcQuiverAtLeast": 2,
       "attachableToEntity": {
         "categoryCode": "backpack",
         "attachedShape": {
@@ -71,6 +72,7 @@
     },
     "*-red": {
       "emcQuiver": true,
+      "emcQuiverAtLeast": 2,
       "backpack": {
         "quantitySlots": 8,
         "slotBgColor": "#b34a3e"

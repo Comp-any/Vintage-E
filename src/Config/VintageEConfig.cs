@@ -311,7 +311,7 @@ namespace VintageE
         public bool StonesQuenchThirst = true;
 
         /// <summary>The Ever-full Quiver and the Ever-full Pouch keep their slots stocked from the wearer's EMC (1.29.17). False: they are plain bags.</summary>
-        [System.ComponentModel.Description("The Ever-full Quiver and the Ever-full Pouch, worn in a bag slot, keep each of their slots at the most it has held: whatever is used or taken is made again for its EMC value from the wearer's EMC. False: they are plain bags.")]
+        [System.ComponentModel.Description("The Ever-full Quiver and the Ever-full Pouch, worn in a bag slot, keep each of their slots at the most it has held (at least two): whatever is used or taken is made again for its EMC value from the wearer's EMC. False: they are plain bags.")]
         public bool QuiversRestock = true;
 
         /// <summary>The quiver and the pouch only make more of what the wearer has learned.</summary>

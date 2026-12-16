@@ -1176,7 +1176,7 @@ def lang():
             name = {"alchemicalbag": "Alchemical Bag", "alchemicalbagdark": "Dark Matter Alchemical Bag", "alchemicalbagred": "Red Matter Alchemical Bag"}[code]
             d[f"item-{code}-{c}"] = f"{name} ({c})" if c not in ("white", "plain") else (name if c == "white" else f"{name} (plain)")
             d[f"itemdesc-{code}-{c}"] = f"A {slots}-slot bag. Wear it in a backpack slot." + (
-                {"alchemicalbag": " Upgrade it with 4 dark matter for 48 slots.", "alchemicalbagdark": " Upgrade it with 4 red matter for 64 slots; upgrading keeps what's inside.",
+                {"alchemicalbag": " Upgrade it with 4 dark matter for 48 slots (empty it first).", "alchemicalbagdark": " Upgrade it with 4 red matter for 64 slots (empty it first).",
                  "alchemicalbagred": ""}[code])
     for m, mn in (("dark", "Dark Matter"), ("red", "Red Matter"), ("gem", "Gem")):
         for p, pn in (("head", "Helmet"), ("body", "Chestplate"), ("legs", "Leggings")):

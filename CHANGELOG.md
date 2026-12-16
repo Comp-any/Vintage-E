@@ -2,6 +2,22 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.18 — 2026-12-17
+
+A look for bugs through 1.29.17: the Ever-full Quiver, the Ever-full Pouch, the restocking and the bag slots, held against the game's own code (the bow, the slots, the bags). Four things were found and fixed; none had been reported.
+
+### Fixed
+- **A single arrow in the quiver was shot and never made again.** The game's bow takes the whole stack out of a slot that holds one arrow, and an empty slot says nothing of what it held. A slot is now never kept at fewer than two: put one thing in and a second is made at once, so there is always one left to copy. Things that don't stack stay one, and can't be kept stocked.
+- **A stack swapped for a smaller one of the same kind was filled up to the old amount.** A slot kept at 64 arrows went on being kept at 64 when ten of the same arrows were put in its place with one click, or a whole quiver was swapped for another, and 54 were bought unasked. A slot now goes by the stack itself: another stack starts again at what it holds.
+- **Now and then nothing was made although the EMC covered it.** The count of what your EMC covers and the paying round in different ways, so the paying could refuse the sum. One fewer is now tried.
+- **The Ever-full Pouch has its eight slots at once.** Its recipe handed the quiver's data to the pouch, which gave a pouch made from a worn quiver four slots for the first second. The recipe no longer does; a pouch made by 1.29.17 gets its slots as before.
+
+### Changed
+- **Texts: a bag has to be empty to be crafted with.** The game lets no ordinary slot, the crafting grid's included, take a bag that holds something, so "upgrading keeps what's inside" (the Alchemical Bags, and 1.29.17's pouch) promised something that can't happen. The tooltips and the handbook now say "empty it first".
+
+### Good to know
+- Still not seen in a game by the author's assistant: how the two look, the slot colours, and a bow drawing from the quiver. The server test now also checks that the game read each one's own model, textures and placement from the item file.
+
 ## 1.29.17 — 2026-12-17
 
 Two bags that never run out: the Ever-full Quiver for arrows and the Ever-full Pouch for anything.

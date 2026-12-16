@@ -32,31 +32,52 @@ namespace VintageE
             Check(Bag(dark) && Bag(red) && Slots(dark) == 4 && Slots(red) == 8 && Flags(dark) == (int)EnumItemStorageFlags.Arrow && Flags(red) == 0
                 && Colour(dark) != null && Colour(red) != null && Colour(dark) != Colour(red),
                 $"both are the game's kind of bag for a bag slot, in Vintage-E's creative tab: {Slots(dark)} and {Slots(red)} slots, the quiver's for arrows only (flag {Flags(dark)}), slot colours {Colour(dark)} and {Colour(red)}");
+            // 1.29.18: the parts of the item file that differ between the two were read (shape, textures and placement are
+            // written "by type"), and both keep at least two.
+            string ShapeOf(Item i) => i.Shape?.Base?.ToString() ?? "none";
+            string TexturesOf(Item i) => i.Textures == null ? "none" : string.Join(" ", i.Textures.Keys.OrderBy(t => t, StringComparer.Ordinal));
+            bool placed = dark.GuiTransform == null || red.GuiTransform == null
+                || (Math.Abs(dark.GuiTransform.Rotation.X + 47) < 0.01 && Math.Abs(red.GuiTransform.Rotation.X - 150) < 0.01 && Math.Abs(red.GuiTransform.Rotation.Y - 45) < 0.01);
+            if (dark.GuiTransform == null || red.GuiTransform == null) Line("  note: the server keeps no inventory placement for these items, so that part of the file wasn't looked at");
+            Check(ShapeOf(dark).EndsWith("item/bag/quiver") && ShapeOf(red).EndsWith("item/everfullpouch") && TexturesOf(dark) == "quiver" && TexturesOf(red) == "dark gem red" && placed
+                && MatterQuivers.AtLeastOf(new ItemStack(dark)) == 2 && MatterQuivers.AtLeastOf(new ItemStack(red)) == 2 && MatterQuivers.AtLeastOf(new ItemStack(stick)) == 1,
+                $"the game read each one's own model, textures and placement from the item file ({ShapeOf(dark)} with {TexturesOf(dark)}; {ShapeOf(red)} with {TexturesOf(red)}), and both keep at least {MatterQuivers.AtLeastOf(new ItemStack(dark))}");
             string nameDark = Lang.Get("vintagee:item-matterquiver-dark"), nameRed = Lang.Get("vintagee:item-matterquiver-red");
             Check(nameDark == "Ever-full Quiver" && nameRed == "Ever-full Pouch", $"they are called \"{nameDark}\" and \"{nameRed}\"");
 
-            // Recipes and values: the game's quiver in four dark matter; that in four red matter, keeping what is inside.
+            // Recipes and values: the game's quiver in four dark matter; that in four red matter. Neither hands data on (1.29.18).
             GridRecipe makeDark = sapi.World.GridRecipes.FirstOrDefault(r => r.Output?.Code?.ToString() == "vintagee:matterquiver-dark");
             GridRecipe makeRed = sapi.World.GridRecipes.FirstOrDefault(r => r.Output?.Code?.ToString() == "vintagee:matterquiver-red");
             double V(string code) => mod.Emc.GetValue(new ItemStack(sapi.World.GetItem(new AssetLocation(code))));
             double vDark = mod.Emc.GetValue(new ItemStack(dark)), vRed = mod.Emc.GetValue(new ItemStack(red));
             double wantDark = 4 * V("vintagee:matter-dark") + V("game:quiver"), wantRed = wantDark + 4 * V("vintagee:matter-red");
-            Check(makeDark != null && makeRed != null && makeRed.CopyAttributesFrom == "Q" && Math.Abs(vDark - wantDark) < 0.01 && Math.Abs(vRed - wantRed) < 0.01,
-                $"the quiver is the game's quiver in four dark matter ({vDark:0.##} EMC, expected {wantDark:0.##}); the pouch is the quiver in four red matter, keeping what is inside ({vRed:0.##}, expected {wantRed:0.##})");
+            Check(makeDark != null && makeRed != null && makeRed.CopyAttributesFrom == null && Math.Abs(vDark - wantDark) < 0.01 && Math.Abs(vRed - wantRed) < 0.01,
+                $"the quiver is the game's quiver in four dark matter ({vDark:0.##} EMC, expected {wantDark:0.##}); the pouch is the quiver in four red matter, made new ({vRed:0.##}, expected {wantRed:0.##})");
 
-            // The rule by itself.
+            // The rule by itself. What is in a slot is told apart by the stack object the game holds there.
+            object a = new object(), b = new object();
             var k = new MatterQuivers.Kept();
-            bool rule = MatterQuivers.Missing(k, 7, 10, 64) == 0 && k.Mark == 10      // put in: kept at what is there
-                && MatterQuivers.Missing(k, 7, 9, 64) == 1                             // one used
-                && MatterQuivers.Missing(k, 7, 10, 64) == 0 && k.Mark == 10            // made up again
-                && MatterQuivers.Missing(k, 7, 16, 64) == 0 && k.Mark == 16            // more put in: kept at more
-                && MatterQuivers.Missing(k, 7, 80, 64) == 0 && k.Mark == 64            // never past a full stack
-                && MatterQuivers.Missing(k, 9, 5, 64) == 0 && k.Mark == 5 && k.Id == 9 // something else: starts again
-                && MatterQuivers.Missing(k, 0, 0, 0) == 0 && k.Mark == 0 && k.Id == 0  // emptied: kept at nothing
-                && MatterQuivers.Missing(k, 9, 3, 64) == 0 && k.Mark == 3;             // put back: kept at what is there
+            bool rule = MatterQuivers.Missing(k, a, 10, 64) == 0 && k.Mark == 10                       // put in: kept at what is there
+                && MatterQuivers.Missing(k, a, 9, 64) == 1                                              // one used
+                && MatterQuivers.Missing(k, a, 10, 64) == 0 && k.Mark == 10                             // made up again
+                && MatterQuivers.Missing(k, a, 16, 64) == 0 && k.Mark == 16                             // more put in: kept at more
+                && MatterQuivers.Missing(k, a, 80, 64) == 0 && k.Mark == 64                             // never past a full stack
+                && MatterQuivers.Missing(k, b, 5, 64) == 0 && k.Mark == 5 && ReferenceEquals(k.What, b) // another stack: starts again
+                && MatterQuivers.Missing(k, null, 0, 0) == 0 && k.Mark == 0 && k.What == null           // emptied: kept at nothing
+                && MatterQuivers.Missing(k, b, 3, 64) == 0 && k.Mark == 3;                              // put back: kept at what is there
+            // 1.29.18: never fewer than two, or the one arrow put in is shot and nothing is left to copy.
+            var two = new MatterQuivers.Kept();
+            var whole = new MatterQuivers.Kept();
+            var swapped = new MatterQuivers.Kept();
+            bool least = MatterQuivers.Missing(two, a, 1, 64, 2) == 1 && two.Mark == 2                 // one put in: a second is made
+                && MatterQuivers.Missing(two, a, 2, 64, 2) == 0 && MatterQuivers.Missing(two, a, 1, 64, 2) == 1   // and again after each one used
+                && MatterQuivers.Missing(whole, a, 1, 1, 2) == 0 && whole.Mark == 1                     // a thing that doesn't stack stays one
+                && MatterQuivers.Missing(swapped, a, 64, 64, 2) == 0                                    // a full stack...
+                && MatterQuivers.Missing(swapped, b, 10, 64, 2) == 0 && swapped.Mark == 10;             // ...swapped for ten of the same: kept at ten, nothing bought
             bool afford = MatterQuivers.Affordable(5, 10, 1000m) == 5 && MatterQuivers.Affordable(5, 10, 25m) == 2 && MatterQuivers.Affordable(5, 10, 9.99m) == 0
                 && MatterQuivers.Affordable(5, 0, 1000m) == 0 && MatterQuivers.Affordable(0, 10, 1000m) == 0 && MatterQuivers.Affordable(3, double.MaxValue, decimal.MaxValue) == 0;
-            Check(rule, "a slot is kept at the most it has held since its thing was put in, never past a full stack; something else starts again; emptied, it is kept at nothing");
+            Check(rule, "a slot is kept at the most it has held since its stack was put in, never past a full stack; another stack starts again; emptied, it is kept at nothing");
+            Check(least, "a slot is never kept at fewer than two: one put in gets a second at once, and each one used after that is made again; a thing that doesn't stack stays one; a stack swapped for a smaller one of the same kind is kept at the smaller, with nothing bought");
             Check(afford, "as many of the missing ones are made as the EMC covers: all five, two of five with 25 EMC at 10 each, none with less than one's worth or without a value");
 
             // The game's own backpack inventory, as a player's bag slots are.
@@ -91,9 +112,9 @@ namespace VintageE
             Put(4, new ItemStack(arrow, 10));
             int first = Run();
             Take(4, 3);
-            bool notFull = !MatterQuivers.HoldsFull(inv, state, MatterQuivers.IdOf(inv[4].Itemstack));
+            bool notFull = !MatterQuivers.HoldsFull(inv, state, arrow);
             int made = Run();
-            bool full = MatterQuivers.HoldsFull(inv, state, MatterQuivers.IdOf(inv[4].Itemstack));
+            bool full = MatterQuivers.HoldsFull(inv, state, arrow) && !MatterQuivers.HoldsFull(inv, state, stick);
             ItemStack[] saved = quiver.Collectible.GetCollectibleInterface<IHeldBag>().GetContents(quiver, sapi.World);
             Check(first == 0 && made == 3 && Count(4) == 10 && wallet == 985m && told.Count == 0 && notFull && full && saved != null && saved.Length == 4 && saved[0]?.StackSize == 10,
                 $"ten arrows put in are kept at ten: three taken are made again for 5 EMC each ({made} made, {Count(4)} in the slot, the wallet at {wallet}), and the bag's own record of its contents has them ({saved?[0]?.StackSize})");
@@ -125,7 +146,58 @@ namespace VintageE
             Check(rest == 1 && emptied == 0 && back == 0 && more == 0 && one == 1 && Count(4) == 20 && told.Count == 0,
                 $"with EMC again the last one is made; the whole stack taken out stops it; four put back are kept at four; twenty put in are kept at twenty ({Count(4)} after one was used)");
 
-            // Upgraded to the pouch as the recipe does it (the output takes the quiver's data): the arrows stay, and the slots take anything.
+            // 1.29.18: a single arrow. The game's bow takes its arrow with TakeOut(1), which empties a slot that holds one.
+            Put(6, new ItemStack(arrow, 1));
+            int second = Run();
+            Take(6, 1);
+            int third = Run();
+            bool held = Count(6) == 2;
+            Put(6, null);
+            Run();
+            Check(second == 1 && third == 1 && held, $"one arrow put in gets a second at once ({second} made), so a shot leaves one to copy and is made up again ({third} made)");
+
+            // 1.29.18: the twenty arrows swapped for ten of the same (a player's click, or a whole quiver swapped for another).
+            Put(4, new ItemStack(arrow, 10));
+            int unasked = Run();
+            Take(4, 1);
+            int ofTen = Run();
+            Check(unasked == 0 && ofTen == 1 && Count(4) == 10, $"a stack swapped for a smaller one of the same arrows is kept at the smaller ({unasked} bought unasked, {Count(4)} kept)");
+
+            // 1.29.18: a wallet that refuses the sum the count said it covers (it rounds its own way): one fewer goes through.
+            Put(4, new ItemStack(arrow, 20));
+            Run();
+            Take(4, 3);
+            decimal purse = 20m;
+            int rounded = MatterQuivers.Process(inv, state, _ => MatterQuivers.Why.None, _ => 5, () => purse,
+                cost => { if (cost > 12) return false; purse -= (decimal)cost; return true; }, (why, st, unit) => told.Add(why));
+            bool fewer = rounded == 2 && Count(4) == 19 && purse == 10m && told.Count == 1 && told[0] == MatterQuivers.Why.CantPay;
+            told.Clear();
+            int topped = Run();
+            Check(fewer && topped == 1 && Count(4) == 20, $"when the wallet refuses three it is asked for two ({rounded} made, the purse at {purse}), and the wearer is told once");
+            told.Clear();
+
+            // A bag with something in it can't be crafted with: no ordinary slot takes it, the crafting grid's neither.
+            // So the pouch is made from an empty quiver, and no recipe has contents to keep.
+            try
+            {
+                ItemStack emptyQuiver = new ItemStack(dark);
+                var grid = new EmcCraftGrid(EmcCraft.InventoryClass, "vintagee-selftest-quiver", sapi);
+                bool fullRefused = !grid[0].CanHold(new DummySlot(quiver)), emptyTaken = grid[0].CanHold(new DummySlot(emptyQuiver));
+                Check(fullRefused && emptyTaken, $"a crafting grid refuses the quiver while it holds arrows and takes an empty one (refused: {fullRefused}, taken: {emptyTaken})");
+            }
+            catch (Exception e) { Check(false, "whether a crafting grid takes a quiver that holds arrows couldn't be looked at: " + e.GetType().Name + ": " + e.Message); }
+
+            // Made now: a new pouch has its eight slots at once.
+            Wear(null);
+            Run();
+            Wear(new ItemStack(red));
+            int newPouch = inv.Count - 4;
+            int newGrew = BagSlots.GrowWorn(inv);
+            Check(newPouch == 8 && newGrew == 0 && Takes(11, stick) && SlotColour(11) == Colour(red), $"a pouch as the recipe makes it now has its {newPouch} slots at once");
+            Wear(quiver);
+            Run();
+
+            // A pouch made by 1.29.17's recipe took the quiver's data, its record of four slots included: the arrows stay, and the slots take anything.
             ItemStack pouch = new ItemStack(red);
             pouch.Attributes = (ITreeAttribute)quiver.Attributes.Clone();
             Wear(null);
@@ -137,7 +209,7 @@ namespace VintageE
             int grewPouch = BagSlots.GrowWorn(inv);     // what the server does within a second of it being worn
             bool upgraded = off == 4 && forgotten == 0 && cleared && asMade == 4 && grewPouch == 1 && inv.Count == 12 && Count(4) == 20 && inv[4].Itemstack?.Collectible == arrow
                 && Takes(5, arrow) && Takes(5, stick) && Takes(11, stick) && SlotColour(5) == Colour(red) && SlotColour(11) == Colour(red);
-            Check(upgraded, $"taken off, its slots are gone and nothing is remembered; made into an Ever-full Pouch it still holds the {Count(4)} arrows and gets its eight slots ({asMade} at first, {inv.Count - 4} once the server has looked), red ({SlotColour(11)}), taking a stick too");
+            Check(upgraded, $"taken off, its slots are gone and nothing is remembered; a pouch 1.29.17 made from a worn quiver gets its eight slots ({asMade} at first, {inv.Count - 4} once the server has looked), red ({SlotColour(11)}), taking a stick too");
 
             Put(5, new ItemStack(stick, 12));
             Run();

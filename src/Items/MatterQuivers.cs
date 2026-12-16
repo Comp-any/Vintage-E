@@ -14,10 +14,19 @@ namespace VintageE
     /// about how a player's bags are saved or sent changes. The quiver's slots take what the game's quiver takes
     /// (the arrow storage flag); the pouch's take anything. The slots have their own colour (the bag's slotBgColor).
     ///
-    /// A slot is kept at the most it has held since the thing in it was put there: whenever it holds fewer, the missing
-    /// ones are made for their EMC value (what burning one gives, so nothing is gained), as many as the wearer can pay
-    /// for. An empty slot is kept at nothing, so taking the whole stack out stops it. Only things the wearer has
-    /// learned are made (the setting QuiversNeedLearned), and nothing without a value or barred from transmuting.
+    /// A slot is kept at the most it has held since the stack in it was put there, and never at fewer than two (the
+    /// item's emcQuiverAtLeast): whenever it holds fewer, the missing ones are made for their EMC value (what burning
+    /// one gives, so nothing is gained), as many as the wearer can pay for. An empty slot is kept at nothing, so taking
+    /// the whole stack out stops it. Only things the wearer has learned are made (the setting QuiversNeedLearned), and
+    /// nothing without a value or barred from transmuting.
+    ///
+    /// Why two (1.29.18): the game's bow takes its arrow with ItemSlot.TakeOut(1), which empties a slot that holds
+    /// one. A single arrow put in was shot and never made again, since an empty slot says nothing of what it held.
+    ///
+    /// "The stack that was put there" is the stack object itself, not the kind of thing (1.29.18). The game keeps a
+    /// slot's stack object while it is added to, taken from or shot from, and puts another object there when a player
+    /// swaps the stack or the whole quiver for another. Going by the kind, a slot kept at 64 arrows went on being kept
+    /// at 64 when a quiver holding ten of the same arrows was swapped in within one look, and 54 were bought unasked.
     ///
     /// The bow needs no change: the game's bow takes the first arrow it finds in the shooter's slots, bags included
     /// (ItemBow.GetNextArrow, read from 1.22.7), and the server puts another in its place within a fifth of a second.
@@ -45,11 +54,14 @@ namespace VintageE
             CantPay
         }
 
+        /// <summary>The item attribute for the fewest a slot is kept at (2: one to use, one to copy).</summary>
+        public const string AtLeast = "emcQuiverAtLeast";
+
         /// <summary>What one slot is kept at.</summary>
         public class Kept
         {
-            /// <summary>What is in the slot (<see cref="IdOf"/>); 0 for nothing.</summary>
-            public long Id;
+            /// <summary>The stack in the slot (the object the game holds there); null for nothing.</summary>
+            public object What;
             /// <summary>The most it has held since that was put in.</summary>
             public int Mark;
             /// <summary>What the wearer was last told about this slot, so it is said once and not five times a second.</summary>
@@ -72,9 +84,8 @@ namespace VintageE
 
         public static bool IsQuiver(ItemStack stack) => stack?.Collectible?.Attributes?[Marker].AsBool(false) == true;
 
-        /// <summary>One number for what a stack is: its block or item id. Two stacks of the same thing with different data count as the same.</summary>
-        public static long IdOf(ItemStack stack) =>
-            stack?.Collectible == null ? 0 : ((long)stack.Collectible.Id << 1 | (stack.Collectible.ItemClass == EnumItemClass.Block ? 1L : 0L)) + 2;
+        /// <summary>The fewest a slot of this bag is kept at.</summary>
+        public static int AtLeastOf(ItemStack bag) => Math.Max(1, bag?.Collectible?.Attributes?[AtLeast].AsInt(1) ?? 1);
 
         public static int KeyOf(int bagIndex, int slotIndex) => bagIndex * 1000 + slotIndex;
 
@@ -82,29 +93,28 @@ namespace VintageE
 
         /// <summary>
         /// Looks at one slot: brings what it is kept at up to date and returns how many are missing.
-        /// An empty slot is kept at nothing; something else in the slot starts again at what is there; more than
-        /// before raises the mark (never past a full stack); fewer than the mark is what is missing.
+        /// An empty slot is kept at nothing; another stack in the slot starts again at what is there, or at
+        /// <paramref name="atLeast"/> if that is more; more than before raises the mark (never past a full stack);
+        /// fewer than the mark is what is missing.
         /// </summary>
-        public static int Missing(Kept slot, long id, int count, int maxStack)
+        /// <param name="what">The stack in the slot, as the object it is; null for an empty slot.</param>
+        public static int Missing(Kept slot, object what, int count, int maxStack, int atLeast = 1)
         {
             if (slot == null) return 0;
-            if (id == 0 || count <= 0)
+            if (what == null || count <= 0)
             {
-                slot.Id = 0; slot.Mark = 0; slot.Told = Why.None;
+                slot.What = null; slot.Mark = 0; slot.Told = Why.None;
                 return 0;
             }
             int full = Math.Max(1, maxStack);
-            if (slot.Id != id)
+            if (!ReferenceEquals(slot.What, what))
             {
-                slot.Id = id; slot.Mark = Math.Min(count, full); slot.Told = Why.None;
-                return 0;
+                slot.What = what;
+                slot.Mark = Math.Max(Math.Min(count, full), Math.Min(Math.Max(1, atLeast), full));
+                slot.Told = Why.None;
             }
-            if (count >= slot.Mark)
-            {
-                slot.Mark = Math.Min(count, full);
-                return 0;
-            }
-            return slot.Mark - count;
+            else if (count >= slot.Mark) slot.Mark = Math.Min(count, full);
+            return Math.Max(0, slot.Mark - count);
         }
 
         /// <summary>How many of the missing ones the wearer's EMC covers at <paramref name="unit"/> each.</summary>
@@ -155,7 +165,7 @@ namespace VintageE
 
                 ItemStack stack = slot.Itemstack;
                 int have = stack?.StackSize ?? 0;
-                int missing = Missing(k, have > 0 ? IdOf(stack) : 0, have, stack?.Collectible?.MaxStackSize ?? 0);
+                int missing = Missing(k, have > 0 ? stack : null, have, stack?.Collectible?.MaxStackSize ?? 0, AtLeastOf(inv[slot.BagIndex].Itemstack));
                 if (missing <= 0) continue;
 
                 Why why = allowed(stack);
@@ -163,7 +173,12 @@ namespace VintageE
                 if (why == Why.None && !(unit > 0)) why = Why.NoValue;
                 int buy = why == Why.None ? Affordable(missing, unit, balance()) : 0;
                 if (why == Why.None && buy <= 0) why = Why.CantPay;
-                if (why == Why.None && !pay(unit * buy)) { why = Why.CantPay; buy = 0; }
+                if (why == Why.None && !pay(unit * buy))
+                {
+                    // The wallet rounds a sum its own way, so it can refuse what the count above said it covers: one fewer may go through.
+                    if (buy > 1 && pay(unit * (buy - 1))) buy--;
+                    else { why = Why.CantPay; buy = 0; }
+                }
                 if (buy > 0)
                 {
                     stack.StackSize += buy;
@@ -269,19 +284,18 @@ namespace VintageE
             if (player == null || stack?.Collectible == null || mod.Config?.QuiversRestock != true) return false;
             if (!kept.TryGetValue(player.PlayerUID, out var state) || state.Count == 0) return false;
             IInventory inv = player.InventoryManager?.GetOwnInventory(GlobalConstants.backpackInvClassName);
-            return inv != null && HoldsFull(inv, state, IdOf(stack));
+            return inv != null && HoldsFull(inv, state, stack.Collectible);
         }
 
-        public static bool HoldsFull(IInventory inv, Dictionary<int, Kept> state, long id)
+        public static bool HoldsFull(IInventory inv, Dictionary<int, Kept> state, CollectibleObject what)
         {
-            if (inv == null || state == null || id == 0) return false;
+            if (inv == null || state == null || what == null) return false;
             int count = inv.Count;
             for (int i = 0; i < count; i++)
             {
-                if (!(inv[i] is ItemSlotBagContent slot) || slot.Itemstack == null) continue;
+                if (!(inv[i] is ItemSlotBagContent slot) || slot.Itemstack?.Collectible != what) continue;
                 if (slot.BagIndex < 0 || slot.BagIndex >= count || !IsQuiver(inv[slot.BagIndex]?.Itemstack)) continue;
-                if (IdOf(slot.Itemstack) != id) continue;
-                if (state.TryGetValue(KeyOf(slot.BagIndex, slot.SlotIndex), out Kept k) && k.Id == id && k.Mark > 0 && slot.Itemstack.StackSize >= k.Mark) return true;
+                if (state.TryGetValue(KeyOf(slot.BagIndex, slot.SlotIndex), out Kept k) && ReferenceEquals(k.What, slot.Itemstack) && k.Mark > 0 && slot.Itemstack.StackSize >= k.Mark) return true;
             }
             return false;
         }
