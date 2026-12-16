@@ -1,0 +1,1 @@
+game=1.22.7 commit=ea4748d0d72c1351d30e774373a75dbe962fec33 run=49811306052 extraMods=primitivesurvival,wildcrafttree,herbarium,wildcraftfruit,butchering,fromgoldencombs,em doctor=false

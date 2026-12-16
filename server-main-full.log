@@ -1,0 +1,68 @@
+16.12.2026 13:46:48 [Notification] Server logger started.
+16.12.2026 13:46:48 [Notification] Game Version: v1.22.7 (Stable)
+16.12.2026 13:46:48 [Notification] C# Framework: .net 10.0.16
+16.12.2026 13:46:48 [Notification] Zstd Version: 1.5.7
+16.12.2026 13:46:48 [Notification] Operating System: Linux (Ubuntu 26.04.1 LTS) [Kernel 7.0.0.1020]
+16.12.2026 13:46:48 [Notification] CPU Cores: 4
+16.12.2026 13:46:48 [Notification] CPU: AMD EPYC 7763 64-Core Processor
+16.12.2026 13:46:48 [Notification] Available RAM: 15983 MB
+16.12.2026 13:46:48 [Event] It begins...
+16.12.2026 13:46:48 [Event] Launching server...
+16.12.2026 13:46:48 [Event] It senses...
+16.12.2026 13:46:48 [Event] Server v1.22.7, network v1.22.6, api v1.22.0
+16.12.2026 13:46:48 [Notification] Entering runphase Initialization
+16.12.2026 13:46:48 [Event] Loading configuration...
+16.12.2026 13:46:48 [Notification] Entering runphase Configuration
+16.12.2026 13:46:48 [Notification] serverconfig.json not found, creating new one
+16.12.2026 13:46:49 [Notification] Loading savegame
+16.12.2026 13:46:49 [Notification] Create new save game data. Playstyle: surviveandbuild
+16.12.2026 13:46:49 [Notification] Savegame ~/work/Vintage-E/Vintage-E/data/Saves/default.vcdbs loaded
+16.12.2026 13:46:49 [Notification] World size = 1024000 256 1024000
+16.12.2026 13:46:49 [Notification] Start discovering assets
+16.12.2026 13:46:49 [Notification] Found 2 base assets in category blocktypes
+16.12.2026 13:46:49 [Notification] Found 0 base assets in category itemtypes
+16.12.2026 13:46:49 [Notification] Found 35 base assets in category lang
+16.12.2026 13:46:49 [Notification] Found 0 base assets in category patches
+16.12.2026 13:46:49 [Notification] Found 24 base assets in category config
+16.12.2026 13:46:49 [Notification] Found 0 base assets in category worldproperties
+16.12.2026 13:46:49 [Notification] Found 1 base assets in category sounds
+16.12.2026 13:46:49 [Notification] Found 230 base assets in category shapes
+16.12.2026 13:46:49 [Notification] Found 21 base assets in category textures
+16.12.2026 13:46:49 [Notification] Found 0 base assets in category recipes
+16.12.2026 13:46:49 [Notification] Found 0 base assets in category worldgen
+16.12.2026 13:46:49 [Notification] Found 3 base assets in category entities
+16.12.2026 13:46:49 [Notification] Found 316 base assets in total
+16.12.2026 13:46:49 [Event] Building assets...
+16.12.2026 13:46:49 [Notification] Entering runphase LoadAssets
+16.12.2026 13:46:49 [Notification] Will search the following paths for mods:
+16.12.2026 13:46:49 [Notification]     ~/work/Vintage-E/Vintage-E/vs/Mods
+16.12.2026 13:46:49 [Notification]     ~/work/Vintage-E/Vintage-E/data/Mods
+16.12.2026 13:46:49 [Notification] Found 11 mods (0 disabled)
+16.12.2026 13:46:49 [Notification] Mods, sorted by dependency: primitivesurvival, game, butchering, fromgoldencombs, herbarium, vintagee, creative, survival, em, wildcraftfruit, wildcrafttree
+16.12.2026 13:46:50 [Notification] Instantiated 158 mod systems from 11 enabled mods
+16.12.2026 13:46:50 [Notification] External Origins in load order: modorigin@~/work/Vintage-E/Vintage-E/vs/assets/creative/, modorigin@~/work/Vintage-E/Vintage-E/vs/assets/survival/, mod@primitivesurvival_5.1.4.zip, mod@butchering_1.14.3.zip, mod@FromGoldenCombs-1.22-v2.1.0.zip, mod@herbarium_1.4.4.zip, mod@vintagee, mod@expanded_matter-3.8.3.zip, mod@wildcraftfruit_1.5.0.zip, mod@wildcrafttree_1.3.4.zip
+16.12.2026 13:46:50 [Notification] Found 749 external assets in category blocktypes
+16.12.2026 13:46:50 [Notification] Found 546 external assets in category itemtypes
+16.12.2026 13:46:50 [Notification] Found 87 external assets in category lang
+16.12.2026 13:46:50 [Notification] Found 187 external assets in category patches
+16.12.2026 13:46:50 [Notification] Found 156 external assets in category config
+16.12.2026 13:46:50 [Notification] Found 28 external assets in category worldproperties
+16.12.2026 13:46:50 [Notification] Found 27 external assets in category sounds
+16.12.2026 13:46:50 [Notification] Found 7705 external assets in category shapes
+16.12.2026 13:46:51 [Notification] Found 4563 external assets in category textures
+16.12.2026 13:46:51 [Notification] Found 705 external assets in category recipes
+16.12.2026 13:46:51 [Notification] Found 1597 external assets in category worldgen
+16.12.2026 13:46:51 [Notification] Found 92 external assets in category entities
+16.12.2026 13:46:51 [Notification] Found 37 external assets in category compatibility
+16.12.2026 13:46:51 [Notification] Reloaded lang file with mod assets
+16.12.2026 13:46:51 [Notification] No Mod Config specified. Falling back to default settings
+16.12.2026 13:46:51 [Notification] Generating new client config.
+16.12.2026 13:46:51 [Notification] Generating new server config.
+16.12.2026 13:46:51 [Notification] nomodconfig
+16.12.2026 13:46:51 [Notification] [vintagee] Vintage-E: matter tools: hooked the recipe ingredient checks, so they count as the game's tools in recipes.
+16.12.2026 13:46:51 [Notification] Compatibility lib: 3 assets added, 0 assets replaced.
+16.12.2026 13:46:51 [Notification] JsonPatch Loader: 2445 patches total, successfully applied 2445 patches, unmet conditions on 446 patches, no errors
+16.12.2026 13:46:51 [Notification] [vintagee] Expansion: Project Expansion's tiers are on (1 stand-in recipes for when they're off taken out).
+16.12.2026 13:46:53 [Event] It remembers...
+16.12.2026 13:46:57 [Notification] Loaded 7376 unique items
+16.12.2026 13:46:57 [Event] All that came before...

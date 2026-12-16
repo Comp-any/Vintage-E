@@ -1,0 +1,8 @@
+16.12.2026 13:46:49 [Notification] Savegame ~/work/Vintage-E/Vintage-E/data/Saves/default.vcdbs loaded
+16.12.2026 13:46:49 [Notification]     ~/work/Vintage-E/Vintage-E/vs/Mods
+16.12.2026 13:46:49 [Notification]     ~/work/Vintage-E/Vintage-E/data/Mods
+16.12.2026 13:46:49 [Notification] Mods, sorted by dependency: primitivesurvival, game, butchering, fromgoldencombs, herbarium, vintagee, creative, survival, em, wildcraftfruit, wildcrafttree
+16.12.2026 13:46:50 [Notification] External Origins in load order: modorigin@~/work/Vintage-E/Vintage-E/vs/assets/creative/, modorigin@~/work/Vintage-E/Vintage-E/vs/assets/survival/, mod@primitivesurvival_5.1.4.zip, mod@butchering_1.14.3.zip, mod@FromGoldenCombs-1.22-v2.1.0.zip, mod@herbarium_1.4.4.zip, mod@vintagee, mod@expanded_matter-3.8.3.zip, mod@wildcraftfruit_1.5.0.zip, mod@wildcrafttree_1.3.4.zip
+16.12.2026 13:46:51 [Notification] [vintagee] Vintage-E: matter tools: hooked the recipe ingredient checks, so they count as the game's tools in recipes.
+16.12.2026 13:46:51 [Notification] JsonPatch Loader: 2445 patches total, successfully applied 2445 patches, unmet conditions on 446 patches, no errors
+16.12.2026 13:46:51 [Notification] [vintagee] Expansion: Project Expansion's tiers are on (1 stand-in recipes for when they're off taken out).
