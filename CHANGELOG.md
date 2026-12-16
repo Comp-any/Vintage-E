@@ -16,6 +16,9 @@ Two bags that never run out: the Dark Matter Quiver for arrows and the Ever-full
 - **Dark and Red Matter Arrows from a quiver:** an arrow that comes back while its slot is full goes back into EMC, since the quiver has already made the one that replaced it. A shot still costs only what coming back costs.
 - **Settings:** `QuiversRestock` (on; off makes both plain 4-slot bags) and `QuiversNeedLearned` (on; off lets them make anything with an EMC value that may be transmuted, as an Energy Condenser does).
 
+### Fixed
+- **An Alchemical Bag upgraded after it had been worn kept its old number of slots.** The upgrade keeps what is inside by handing the old bag's data to the new one, and the game makes a worn bag's slots from that data, not from the bag's size: 32 slots in a Dark Matter Alchemical Bag (48) and in a Red Matter one (64). Only a bag that had never been worn got them all. Bags you wear now get their missing slots within a second, with their contents untouched. Found by the new server test, not reported.
+
 ### Good to know
 - They are ordinary bags in an ordinary bag slot: nothing about how your bag slots are saved changes.
 - What a slot is kept at is remembered while the server runs. After a restart a slot is kept at what it holds then.

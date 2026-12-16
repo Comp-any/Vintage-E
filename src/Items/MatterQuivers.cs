@@ -192,20 +192,30 @@ namespace VintageE
 
         public void Tick()
         {
-            if (mod.Config?.QuiversRestock != true || mod.Emc == null) return;
+            // Once a second: a Vintage-E bag upgraded after it was worn gets the slots it should have (see BagSlots).
+            bool grow = ++ticks % 5 == 0;
+            bool restock = mod.Config?.QuiversRestock == true && mod.Emc != null;
+            if (!grow && !restock) return;
             foreach (IPlayer p in sapi.World.AllOnlinePlayers)
             {
                 if (!(p is IServerPlayer player) || player.ConnectionState != EnumClientState.Playing || player.Entity?.Alive != true) continue;
-                try { Restock(player); }
+                try
+                {
+                    if (grow) BagsGrown += BagSlots.GrowWorn(player.InventoryManager?.GetOwnInventory(GlobalConstants.backpackInvClassName));
+                    if (restock) Restock(player);
+                }
                 catch (Exception e)
                 {
                     if (!failed.Add(player.PlayerUID)) continue;
-                    sapi.Logger.Warning("Vintage-E: restocking {0}'s quiver failed ({1}: {2}). Said once for this player.", player.PlayerName, e.GetType().Name, e.Message);
+                    sapi.Logger.Warning("Vintage-E: looking after {0}'s bags failed ({1}: {2}). Said once for this player.", player.PlayerName, e.GetType().Name, e.Message);
                 }
             }
         }
 
         readonly HashSet<string> failed = new HashSet<string>();
+        int ticks;
+        /// <summary>Worn Vintage-E bags given their missing slots since the server started.</summary>
+        public int BagsGrown { get; private set; }
 
         Dictionary<int, Kept> StateOf(string uid)
         {

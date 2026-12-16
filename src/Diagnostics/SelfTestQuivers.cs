@@ -145,26 +145,35 @@ namespace VintageE
             Check(both == 8 && Count(5) == 12 && Count(4) == 20, $"the pouch keeps sticks stocked as well as arrows ({both} made: back to {Count(5)} sticks and {Count(4)} arrows)");
             Wear(null);
 
-            // Looked at, not judged: what a worn Alchemical Bag is after its upgrade (the game makes a bag's slots from the stack's own record once it has one).
-            try
+            // 1.29.17: an Alchemical Bag upgraded after it was worn. The game makes a bag's slots from the stack's own
+            // record once it has one, and the upgrade hands that record on: 32 slots in a 48-slot bag until BagSlots adds them.
+            Item bag32 = sapi.World.GetItem(new AssetLocation("vintagee:alchemicalbag-white")), bag48 = sapi.World.GetItem(new AssetLocation("vintagee:alchemicalbagdark-white"));
+            if (bag32 == null || bag48 == null) { Check(false, "the Alchemical Bag and its dark matter upgrade exist"); return; }
+            ItemStack small = new ItemStack(bag32);
+            Wear(small);
+            int worn = inv.Count - 4;
+            Put(4 + 31, new ItemStack(stick, 7));
+            ItemStack big = new ItemStack(bag48);
+            big.Attributes = (ITreeAttribute)small.Attributes.Clone();
+            Wear(big);
+            int before = inv.Count - 4;
+            int grew = BagSlots.GrowWorn(inv);
+            int after = inv.Count - 4;
+            int again = BagSlots.GrowWorn(inv);
+            bool kept = Count(4 + 31) == 7 && inv[4 + 47] is ItemSlotBagContent && Takes(4 + 47, stick);
+            Wear(new ItemStack(bag48));
+            int fresh = inv.Count - 4;
+            int freshGrew = BagSlots.GrowWorn(inv);
+            Item sack = sapi.World.GetItem(new AssetLocation("game:linensack"));
+            int others = 0;
+            if (sack != null)
             {
-                Item bag32 = sapi.World.GetItem(new AssetLocation("vintagee:alchemicalbag-white")), bag48 = sapi.World.GetItem(new AssetLocation("vintagee:alchemicalbagdark-white"));
-                if (bag32 != null && bag48 != null)
-                {
-                    ItemStack small = new ItemStack(bag32);
-                    Wear(small);
-                    int worn = inv.Count - 4;
-                    ItemStack big = new ItemStack(bag48);
-                    big.Attributes = (ITreeAttribute)small.Attributes.Clone();
-                    Wear(big);
-                    int after = inv.Count - 4;
-                    Wear(new ItemStack(bag48));
-                    int fresh = inv.Count - 4;
-                    Wear(null);
-                    Line($"  note: an Alchemical Bag worn ({worn} slots), then upgraded with dark matter, has {after} slots when worn again; one never worn before its upgrade has {fresh}");
-                }
+                Wear(new ItemStack(sack));
+                others = BagSlots.GrowWorn(inv);
             }
-            catch (Exception e) { Line("  note: the Alchemical Bag upgrade couldn't be looked at: " + e.GetType().Name + ": " + e.Message); }
+            Wear(null);
+            Check(worn == 32 && before == 32 && grew == 1 && after == 48 && again == 0 && kept && fresh == 48 && freshGrew == 0 && others == 0,
+                $"an Alchemical Bag worn ({worn} slots) and then upgraded with dark matter had {before} slots; it now gets its {after}, with what was in it kept, once ({grew}, then {again}); a bag never worn has {fresh} without help, and the game's own sack is left alone");
         }
     }
 }
