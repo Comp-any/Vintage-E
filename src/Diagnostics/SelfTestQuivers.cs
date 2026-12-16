@@ -35,13 +35,19 @@ namespace VintageE
             // 1.29.18: the parts of the item file that differ between the two were read (shape, textures and placement are
             // written "by type"), and both keep at least two.
             string ShapeOf(Item i) => i.Shape?.Base?.ToString() ?? "none";
-            string TexturesOf(Item i) => i.Textures == null ? "none" : string.Join(" ", i.Textures.Keys.OrderBy(t => t, StringComparer.Ordinal));
-            bool placed = dark.GuiTransform == null || red.GuiTransform == null
+            string TexturesOf(Item i) => i.Textures == null || i.Textures.Count == 0 ? "none" : string.Join(" ", i.Textures.Keys.OrderBy(t => t, StringComparer.Ordinal));
+            // A server keeps neither an item's textures nor its placements (seen 2026-12-17: both empty), so those two
+            // are only compared where there is something to compare, and the line says what wasn't looked at.
+            bool noTextures = TexturesOf(dark) == "none" && TexturesOf(red) == "none";
+            bool noPlacement = dark.GuiTransform == null || red.GuiTransform == null;
+            bool textured = noTextures || (TexturesOf(dark) == "quiver" && TexturesOf(red) == "dark gem red");
+            bool placed = noPlacement
                 || (Math.Abs(dark.GuiTransform.Rotation.X + 47) < 0.01 && Math.Abs(red.GuiTransform.Rotation.X - 150) < 0.01 && Math.Abs(red.GuiTransform.Rotation.Y - 45) < 0.01);
-            if (dark.GuiTransform == null || red.GuiTransform == null) Line("  note: the server keeps no inventory placement for these items, so that part of the file wasn't looked at");
-            Check(ShapeOf(dark).EndsWith("item/bag/quiver") && ShapeOf(red).EndsWith("item/everfullpouch") && TexturesOf(dark) == "quiver" && TexturesOf(red) == "dark gem red" && placed
+            if (noTextures || noPlacement)
+                Line($"  note: the server keeps no {(noTextures && noPlacement ? "textures and no inventory placement" : noTextures ? "textures" : "inventory placement")} for these items, so that part of the file wasn't looked at (tools/validate_assets.py checks that the textures exist)");
+            Check(ShapeOf(dark).EndsWith("item/bag/quiver") && ShapeOf(red).EndsWith("item/everfullpouch") && textured && placed
                 && MatterQuivers.AtLeastOf(new ItemStack(dark)) == 2 && MatterQuivers.AtLeastOf(new ItemStack(red)) == 2 && MatterQuivers.AtLeastOf(new ItemStack(stick)) == 1,
-                $"the game read each one's own model, textures and placement from the item file ({ShapeOf(dark)} with {TexturesOf(dark)}; {ShapeOf(red)} with {TexturesOf(red)}), and both keep at least {MatterQuivers.AtLeastOf(new ItemStack(dark))}");
+                $"the game read each one's own model from the item file ({ShapeOf(dark)}{(noTextures ? "" : " with " + TexturesOf(dark))}; {ShapeOf(red)}{(noTextures ? "" : " with " + TexturesOf(red))}), and both keep at least {MatterQuivers.AtLeastOf(new ItemStack(dark))}");
             string nameDark = Lang.Get("vintagee:item-matterquiver-dark"), nameRed = Lang.Get("vintagee:item-matterquiver-red");
             Check(nameDark == "Ever-full Quiver" && nameRed == "Ever-full Pouch", $"they are called \"{nameDark}\" and \"{nameRed}\"");
 
