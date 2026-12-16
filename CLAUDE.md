@@ -57,11 +57,15 @@ needs no `sleep`.
   Mod DB: push anything to a branch named `work/moddb-page*` and `.github/workflows/moddb-page.yml` writes the live
   description (`description.html`), the page as served and its details (`meta.json`) to the branch `ci-moddb-page`.
   The user's screenshots are in the page's gallery, not in the description, so a new description doesn't touch them.
+- The files on the Mod DB are the user's to upload (their Mod DB Uploader app), and not every GitHub release goes
+  there: on 2026-12-16 its newest was 1.29.12 while GitHub had 1.29.16. `meta.json` on `ci-moddb-page` lists the
+  site's releases. A description that tells of newer things should go up together with that version's file: say so.
 - What was last handed over is `docs/moddb-description.html`, and `python3 tools/moddb_page_check.py` checks it. It
   goes in through the description editor's **Source code** button.
 - **A description over 65,535 bytes is refused** ("Excessive size"): the site keeps it in a TEXT column and measures it
-  after its editor has written `×`, `–`, `‹ ›` as entities. The check estimates that size. The page for 1.29.12 left
-  about 3,400 bytes, so something new has to take the place of something, or go in the README and be linked. The user
+  after its editor has written `×`, `–`, `‹ ›` as entities. The check estimates that size. The page for 1.29.16
+  (2026-12-16: the flowers' sides, thirst, the matter arrows, three settings) left about 2,300 bytes, so something
+  new has to take the place of something, or go in the README and be linked. The user
   asked that whatever is shortened says where the detail is ("More detail: ..." naming the handbook, `/emc help`,
   `/emc configure` or a part of the README).
 - Long parts are folded in the site's spoilers ("bars"): `<div class="spoiler" id="ve-..."><div class="spoiler-toggle">
