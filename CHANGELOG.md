@@ -16,7 +16,7 @@ A look for bugs through 1.29.17: the Ever-full Quiver, the Ever-full Pouch, the 
 - **Texts: a bag has to be empty to be crafted with.** The game lets no ordinary slot, the crafting grid's included, take a bag that holds something, so "upgrading keeps what's inside" (the Alchemical Bags, and 1.29.17's pouch) promised something that can't happen. The tooltips and the handbook now say "empty it first".
 
 ### Good to know
-- Still not seen in a game by the author's assistant: how the two look, the slot colours, and a bow drawing from the quiver. The server test now also checks that the game read each one's own model, textures and placement from the item file.
+- Still not seen in a game by the author's assistant: how the two look, the slot colours, and a bow drawing from the quiver. The server test now also checks that the game read each one's own model from the item file; a server keeps no textures or inventory placements, so those are only checked to exist.
 
 ## 1.29.17 — 2026-12-17
 
