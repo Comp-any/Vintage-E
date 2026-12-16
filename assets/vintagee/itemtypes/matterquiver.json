@@ -18,11 +18,14 @@
       }
     },
     "*-red": {
-      "linen": {
+      "red": {
         "base": "vintagee:item/tool/material/redmatter"
       },
-      "top": {
+      "dark": {
         "base": "vintagee:item/tool/material/darkmatter"
+      },
+      "gem": {
+        "base": "vintagee:item/tool/material/gem"
       }
     }
   },
@@ -84,7 +87,7 @@
       "base": "game:item/bag/quiver"
     },
     "*-red": {
-      "base": "game:item/bag/linensack"
+      "base": "vintagee:item/everfullpouch"
     }
   },
   "guiTransformByType": {
@@ -108,23 +111,22 @@
       "rotate": true
     },
     "*-red": {
-      "rotate": true,
       "translation": {
         "x": 0,
         "y": 0,
         "z": 0
       },
       "rotation": {
-        "x": -25,
-        "y": 23,
-        "z": 180
+        "x": 150,
+        "y": 45,
+        "z": 0
       },
       "origin": {
-        "x": 0.5299,
-        "y": 0.23,
+        "x": 0.5,
+        "y": 0.3,
         "z": 0.5
       },
-      "scale": 2.7
+      "scale": 1.56
     }
   },
   "tpHandTransformByType": {
@@ -148,16 +150,21 @@
     },
     "*-red": {
       "translation": {
-        "x": -0.7,
-        "y": -0.5,
-        "z": -0.6
+        "x": -0.8,
+        "y": -0.1,
+        "z": -0.7
       },
       "rotation": {
-        "x": -4,
-        "y": 47,
-        "z": -17
+        "x": 5,
+        "y": 82,
+        "z": 16
       },
-      "scale": 0.81
+      "origin": {
+        "x": 0.5,
+        "y": 0.3,
+        "z": 0.5
+      },
+      "scale": 0.47
     }
   },
   "groundTransformByType": {
@@ -186,16 +193,16 @@
         "z": 0
       },
       "rotation": {
-        "x": 180,
-        "y": 33,
-        "z": -180
+        "x": 0,
+        "y": 0,
+        "z": 0
       },
       "origin": {
         "x": 0.5,
-        "y": 0,
+        "y": 0.0,
         "z": 0.5
       },
-      "scale": 2.5
+      "scale": 1.67
     }
   }
 }
