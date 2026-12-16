@@ -1,0 +1,39 @@
+== A compatibility file for Hydrate Or Diedrate (hydrateordiedrate) ==
+Drafted values for 9 raw materials: 0 guessed from related items, 9 left at 1 for you to set. 0 more items will follow once these have values.
+✓ Saved to /home/runner/work/Vintage-E/Vintage-E/data/ModData/vintagee/vintagee-emc-compat-hydrateordiedrate.json
+  Open it and adjust the numbers. Each has a // line saying where its guess came from; think stone 1, copper ingot 128, a fish 24. 0 means 'no EMC on purpose'.
+  Then post it on the Vintage-E Mod DB page (https://mods.vintagestory.at/show/mod/74355) so it can ship with Vintage-E for everyone. The suggested comment:
+    "Vintage-E 1.29.16: a compatibility file for Hydrate Or Diedrate (hydrateordiedrate) 2.5.12 (9 raw materials), drafted with /emc diagnose and adjusted: [paste the file]"
+  Until it ships, the same values can be pinned on this server now (they go into FixedValues in your settings):
+
+== The file ==
+{
+  "name": "Hydrate Or Diedrate",
+  "requiresMod": "hydrateordiedrate",
+  "//": "Drafted by /emc diagnose draftcompat on 2026-12-16 for Hydrate Or Diedrate (hydrateordiedrate) 2.5.12 with Vintage-E 1.29.16. Last-resort values for raw materials nothing the mapper reads makes; a recipe, trader price, ratio rule or variant always wins over them. Each number is a guess from related items (see its // line) - adjust them to what the item is worth next to the base game's (stone 1, copper ingot 128, a fish 24), then share the file on the Vintage-E Mod DB page so it can ship with the mod.",
+  "values": {
+    "//hydrateordiedrate:wellspring": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellspring": 1,
+    "//hydrateordiedrate:wellwater-fresh-clean-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-fresh-clean-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-fresh-muddy-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-fresh-muddy-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-fresh-poisoned-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-fresh-poisoned-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-fresh-tainted-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-fresh-tainted-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-salt-clean-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-salt-clean-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-salt-muddy-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-salt-muddy-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-salt-poisoned-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-salt-poisoned-natural-still-7": 1,
+    "//hydrateordiedrate:wellwater-salt-tainted-natural-still-7": "no related item has a value: set this by hand (0 means no EMC on purpose)",
+    "hydrateordiedrate:wellwater-salt-tainted-natural-still-7": 1
+  }
+}
+
+
+== Next ==
+Everything from Hydrate Or Diedrate (hydrateordiedrate) (/emc diagnose mod hydrateordiedrate)
+Back to the check-up (/emc diagnose)
