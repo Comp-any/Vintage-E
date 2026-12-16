@@ -41,8 +41,33 @@ namespace VintageE
             return null;
         }
 
+        /// <summary>
+        /// A plain recipe: what goes in times what it costs, nothing else (no machine's costs, nothing handed back, no
+        /// second output). Only such recipes are compared as "costing the same", because their cost can be worked out
+        /// here exactly as the solver did.
+        /// </summary>
+        static bool Plain(Conversion k) => k != null && k.Method == null && k.Costs == null && k.JointOutputs == null && k.Returned == null && k.ExtraCost == 0 && k.OutputQuantity > 0;
+
+        /// <summary>What one output of a plain recipe costs with each slot's cheapest valued choice, or NaN when a slot has none.</summary>
+        static double PlainCostEach(Conversion k, IReadOnlyDictionary<CollectibleObject, double> values)
+        {
+            double total = 0;
+            foreach (ConversionInput input in k.Inputs)
+            {
+                double best = double.MaxValue;
+                foreach (CollectibleObject ch in input.Choices) if (ch != null && values.TryGetValue(ch, out double v) && v < best) best = v;
+                if (best == double.MaxValue) return double.NaN;
+                total += best * input.Quantity;
+            }
+            return total / k.OutputQuantity;
+        }
+
         /// <summary>Scores and weakest links for every value in <paramref name="report"/> (fills its Confidence and ConfidenceRoot).</summary>
-        public static void Compute(EmcMappingReport report)
+        /// <param name="conversions">
+        /// Every recipe the values were worked out from. With them, an item that several recipes make for the same
+        /// cost takes the surest of those (1.29.16); without them (null) only the recipe in report.Via counts.
+        /// </param>
+        public static void Compute(EmcMappingReport report, IEnumerable<Conversion> conversions = null)
         {
             var score = new Dictionary<CollectibleObject, byte>();
             var root = new Dictionary<CollectibleObject, CollectibleObject>();
@@ -65,11 +90,8 @@ namespace VintageE
             }
             // Each slot counts the choice its value was worked out with: the cheapest one that has a value. Where
             // several cost the same, the surest of them counts: the value stands on any of them alike (until 1.29.15
-            // the first in the list counted). This is for the choices inside one slot. Where an item has several whole
-            // recipes that cost the same (the forge: one for each kind of cobblestone, all 42 EMC), report.Via holds
-            // whichever the solver met first, and the score still follows that one: the forge is 80 when it was the
-            // obsidian recipe (obsidian cobble's value is a default) and 100 otherwise, and that can differ between
-            // starts. Not solved here: it needs every recipe of an item and what each costs.
+            // the first in the list counted). This is for the choices inside one slot; whole recipes that cost the
+            // same are the "twins" further down.
             (byte s, CollectibleObject r) Slot(ConversionInput input)
             {
                 double bestValue = double.MaxValue;
@@ -88,7 +110,47 @@ namespace VintageE
                 }
                 return best != null && score.ContainsKey(best) ? (bestScore, root[best]) : ((byte)Certain, null);
             }
-            // Scores only fall, and each is the smallest of a finite set, so this settles; loops take their weakest member's.
+            // Other recipes that make the same thing for the same cost (1.29.16). report.Via holds whichever of them
+            // the solver met first, and that differed from one start to the next: a forge has a recipe for each kind
+            // of cobblestone, all 42 EMC, and scored 80 when the obsidian one came first (obsidian cobble's value is a
+            // default) and 100 otherwise, with the matter furnaces following it. The value stands on any of them alike,
+            // so the surest counts, as with the choices inside one slot.
+            var twins = new Dictionary<CollectibleObject, List<Conversion>>();
+            if (conversions != null)
+            {
+                var plainVia = new Dictionary<CollectibleObject, double>();
+                foreach (CollectibleObject c in derived)
+                {
+                    Conversion via = report.Via[c];
+                    if (via.Output != c || !Plain(via)) continue;
+                    double each = PlainCostEach(via, report.Values);
+                    if (!double.IsNaN(each)) plainVia[c] = each;
+                }
+                foreach (Conversion k in conversions)
+                {
+                    if (k?.Output == null || !plainVia.TryGetValue(k.Output, out double each) || !Plain(k)) continue;
+                    Conversion via = report.Via[k.Output];
+                    if (ReferenceEquals(k, via) || k.Kind != via.Kind) continue;
+                    double mine = PlainCostEach(k, report.Values);
+                    if (double.IsNaN(mine) || Math.Abs(mine - each) > 1e-9 * Math.Max(1, Math.Abs(each))) continue;
+                    if (!twins.TryGetValue(k.Output, out List<Conversion> list)) twins[k.Output] = list = new List<Conversion>();
+                    list.Add(k);
+                }
+            }
+            var byTwin = new HashSet<CollectibleObject>();
+            // The weakest slot of one recipe that makes c.
+            (byte s, CollectibleObject r) Weakest(Conversion k, CollectibleObject c)
+            {
+                byte s = Certain;
+                CollectibleObject weakest = c;
+                foreach (ConversionInput input in k.Inputs)
+                {
+                    var (ss, sr) = Slot(input);
+                    if (ss < s) { s = ss; weakest = sr ?? weakest; }
+                }
+                return (s, weakest);
+            }
+            // Scores only fall, and each is the smallest of a finite set (or the largest of a few such), so this settles; loops take their weakest member's.
             for (int pass = 0; pass < 64; pass++)
             {
                 bool changed = false;
@@ -108,6 +170,16 @@ namespace VintageE
                         var (ss, sr) = Slot(input);
                         Take(ss, sr);
                     }
+                    // A recipe that costs the same and rests on surer things counts in this one's place.
+                    byTwin.Remove(c);
+                    if (madeHere && s < Certain && twins.TryGetValue(c, out List<Conversion> same))
+                    {
+                        foreach (Conversion k in same)
+                        {
+                            var (ks, kr) = Weakest(k, c);
+                            if (ks > s) { s = ks; weakest = kr; byTwin.Add(c); }
+                        }
+                    }
                     if (!madeHere)
                     {
                         // Worked backwards: it's worth what it makes, so it's at most a floor, and only as sure as that is.
@@ -122,6 +194,7 @@ namespace VintageE
             }
             report.Confidence = score;
             report.ConfidenceRoot = root;
+            report.ConfidenceByTwin = byTwin;
         }
 
         /// <summary>The value's score, or <see cref="Certain"/> when it isn't known (no mapping, or an item without a value).</summary>

@@ -102,6 +102,11 @@ namespace VintageE
         public Dictionary<CollectibleObject, byte> Confidence;
         /// <summary>For each value, the value its score comes from (its weakest link; itself for a value with a source of its own).</summary>
         public Dictionary<CollectibleObject, CollectibleObject> ConfidenceRoot;
+        /// <summary>
+        /// Items whose score comes from another recipe than the one in <see cref="Via"/>: one that costs the same and
+        /// rests on surer things (1.29.16). Not kept in the cache; null when the scores came from there.
+        /// </summary>
+        public HashSet<CollectibleObject> ConfidenceByTwin;
         /// <summary>Every recipe and process the mapper read (for /emc dump's "other ways to make it"). Empty from the cache.</summary>
         public List<Conversion> Conversions = new List<Conversion>();
         /// <summary>What became of every recipe of other mods' crafting methods (read, skipped and why, switched off). Empty from the cache.</summary>
@@ -646,7 +651,7 @@ namespace VintageE
                 report.Origins[c] = origin;
             }
 
-            EmcConfidence.Compute(report);
+            EmcConfidence.Compute(report, collector.Conversions);
             Lap(report, "confidence");
 
             foreach (var src in collector.SourceCounts)

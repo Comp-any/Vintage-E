@@ -37,13 +37,31 @@ namespace VintageE
             {
                 Conversion conv = kv.Value;
                 if (conv.Output != kv.Key || conv.JointOutputs != null || report.Inferred.Contains(kv.Key)) continue;
+                // Not one that another recipe of the same cost speaks for (1.29.16): that one may rest on surer things.
+                if (report.ConfidenceByTwin != null && report.ConfidenceByTwin.Contains(kv.Key)) continue;
                 foreach (ConversionInput input in conv.Inputs)
                 {
-                    CollectibleObject pick = input.Choices.Where(ch => report.Values.ContainsKey(ch)).OrderBy(ch => report.Values[ch]).FirstOrDefault();
+                    // The slot's choice as the scores count it: the cheapest, and of several that cost the same the surest.
+                    CollectibleObject pick = input.Choices.Where(ch => report.Values.ContainsKey(ch)).OrderBy(ch => report.Values[ch]).ThenByDescending(ch => EmcConfidence.Of(report, ch)).FirstOrDefault();
                     if (pick != null && EmcConfidence.Of(report, pick) < EmcConfidence.EstimateBelow) { made = kv.Key; from = pick; break; }
                 }
                 if (made != null) break;
             }
+            // 1.29.16: several recipes that cost the same. A forge is made of any one kind of cobblestone, a recipe for
+            // each, all at one price; it is as sure as the surest cobblestone at that price, whichever recipe the
+            // solver happened to meet first (it was 80 or 100 from one start to the next).
+            Block forge = sapi.World.GetBlock(new AssetLocation("game:forge"));
+            if (forge != null && report.Via.TryGetValue(forge, out Conversion forgeVia) && forgeVia.Output == forge && forgeVia.Inputs.Count > 0
+                && forgeVia.Inputs.All(i => i.Choices.All(ch => ch != null && ch.Code.Path.StartsWith("cobblestone-", StringComparison.Ordinal)) && i.Choices.Any(ch => report.Values.ContainsKey(ch))))
+            {
+                double price = forgeVia.Inputs.Min(i => i.Choices.Where(ch => report.Values.ContainsKey(ch)).Min(ch => report.Values[ch]));
+                var cobbles = report.Values.Keys.Where(c => c is Block && c.Code.Domain == "game" && c.Code.Path.StartsWith("cobblestone-", StringComparison.Ordinal) && Math.Abs(report.Values[c] - price) < 1e-9).ToList();
+                byte surest = cobbles.Count == 0 ? (byte)0 : cobbles.Max(c => EmcConfidence.Of(report, c));
+                byte forgeScore = EmcConfidence.Of(report, forge);
+                Check(forgeScore >= surest && surest > 0,
+                    $"confidence: a forge, made of any cobblestone for the same cost, is as sure as the surest of them ({forgeScore}; {cobbles.Count} cobblestones at {price:0.##} EMC, the surest {surest}, the least sure {cobbles.Min(c => EmcConfidence.Of(report, c))})");
+            }
+            else Line("  (the forge isn't made of cobblestone alone in this world: the equal-recipes check is skipped)");
             if (made == null) Line("  (no recipe in this world is made from an estimate)");
             else
             {
