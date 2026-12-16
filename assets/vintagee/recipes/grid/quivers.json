@@ -1,0 +1,43 @@
+[
+  {
+    "ingredientPattern": "_D_,DQD,_D_",
+    "ingredients": {
+      "D": {
+        "type": "item",
+        "code": "vintagee:matter-dark"
+      },
+      "Q": {
+        "type": "item",
+        "code": "game:quiver"
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "vintagee:matterquiver-dark"
+    },
+    "name": "vintagee:matterquiver-dark"
+  },
+  {
+    "ingredientPattern": "_R_,RQR,_R_",
+    "ingredients": {
+      "R": {
+        "type": "item",
+        "code": "vintagee:matter-red"
+      },
+      "Q": {
+        "type": "item",
+        "code": "vintagee:matterquiver-dark"
+      }
+    },
+    "width": 3,
+    "height": 3,
+    "output": {
+      "type": "item",
+      "code": "vintagee:matterquiver-red"
+    },
+    "name": "vintagee:matterquiver-red",
+    "copyAttributesFrom": "Q"
+  }
+]

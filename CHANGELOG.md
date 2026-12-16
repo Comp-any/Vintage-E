@@ -2,6 +2,25 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.17 — 2026-12-17
+
+Two bags that never run out: the Dark Matter Quiver for arrows and the Ever-full Pouch for anything.
+
+**About 1.29.16:** it was taken down for a few hours while a crash was looked into (the game closing on a shift-click from the creative inventory). The crash was not Vintage-E's. It comes from a world that was last played with another mod which adds bag slots, opened without that mod, and nothing in Vintage-E had to change for it.
+
+### Added
+- **Dark Matter Quiver.** The game's quiver in four dark matter. Worn in a bag slot it has four slots, shown in purple, that take arrows. Put arrows in one and the slot is kept at the most it has held: each arrow a bow takes is made again for its EMC value, from your own EMC and the Klein Stars you carry. The bow needs nothing: it takes arrows from bags as it always did, so bows from other mods that do the same work too.
+- **Ever-full Pouch.** A Dark Matter Quiver in four red matter, with what was inside kept. Its four slots are red and take anything, so any stack can be kept stocked: whatever is used or taken out of it is made again for its EMC value. The right mouse button takes half a stack and leaves the slot stocked.
+- **Stopping it:** take the whole stack out. An empty slot is kept at nothing.
+- **What it makes:** only things you have learned, and as many as your EMC covers. You are told once when a slot can't be kept stocked (not learned, no EMC value, not enough EMC). Nothing is gained: a thing is made for exactly what burning it gives.
+- **Dark and Red Matter Arrows from a quiver:** an arrow that comes back while its slot is full goes back into EMC, since the quiver has already made the one that replaced it. A shot still costs only what coming back costs.
+- **Settings:** `QuiversRestock` (on; off makes both plain 4-slot bags) and `QuiversNeedLearned` (on; off lets them make anything with an EMC value that may be transmuted, as an Energy Condenser does).
+
+### Good to know
+- They are ordinary bags in an ordinary bag slot: nothing about how your bag slots are saved changes.
+- What a slot is kept at is remembered while the server runs. After a restart a slot is kept at what it holds then.
+- Not seen in a game by the author's assistant: how the two look in the hand and on the back, the slot colours, and a bow drawing from the quiver. The server test wears both in the game's own bag inventory and runs every case of the restocking there.
+
 ## 1.29.16 — 2026-12-16
 
 A look for bugs through everything added since 1.29.12: Power Flowers on walls, thirst, the names in Vintage Doctor's lines, the matter arrows. The game's own code for placing blocks, the wrench, the bow and its flying arrow was read at 1.22.7 for it, and held up what those features rely on. Five things were found and fixed; none had been reported.

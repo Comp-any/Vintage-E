@@ -48,6 +48,8 @@ namespace VintageE
 
         /// <summary>Runs ring/stone/amulet effects (server only).</summary>
         public TrinketEffects Trinkets { get; private set; }
+        /// <summary>Server: the Dark Matter Quiver and the Ever-full Pouch, kept stocked from EMC (1.29.17).</summary>
+        public MatterQuivers Quivers { get; private set; }
         /// <summary>The Repair Talisman in ordinary containers (server only; see <see cref="VintageEConfig.RepairTalismanContainers"/>).</summary>
         public ContainerRepair ContainerRepair { get; private set; }
 
@@ -688,6 +690,8 @@ namespace VintageE
                 TabletMining.Start(this, sapi); // "Burn what I mine" (1.29.3)
                 EmcCrafting = new EmcCraft(this, sapi);
                 Trinkets = new TrinketEffects(this, sapi);
+                Quivers = new MatterQuivers(this, sapi);
+                sapi.Event.RegisterGameTickListener(Guard.Tick(Mod.Logger, "restocking the matter quivers", Quivers.Tick), MatterQuivers.TickMs);
                 ContainerRepair = new ContainerRepair(this, sapi);
             });
 
@@ -743,6 +747,7 @@ namespace VintageE
                 {
                     Guard.Run(Mod.Logger, "closing a leaving player's Emc Craft grid", () => EmcCrafting?.OnPlayerLeft(player));
                     PlayerEmc.ForgetPending(player?.PlayerUID);
+                    Quivers?.Forget(player?.PlayerUID);
                 };
                 // Each player's own EMC and knowledge go to their game alone, as they change (see PlayerEmc).
                 sapi.Event.RegisterGameTickListener(Guard.Tick(Mod.Logger, "sending players their EMC", FlushPlayerEmc), 50);

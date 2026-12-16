@@ -121,10 +121,20 @@ namespace VintageE
             VintageEModSystem mod = VintageEModSystem.Of(entity.Api);
             bool online = shooter != null && stack != null && shooter.ConnectionState == EnumClientState.Playing && shooter.Entity?.Alive == true;
             ItemStack back = stack?.Clone();
+            // Shot from a quiver that is kept stocked: the quiver has already made the arrow that replaced this one, so
+            // this one goes back into EMC for what it is worth (1.29.17). Otherwise every shot would cost a whole
+            // arrow, and the arrows would pile up in the inventory.
+            double worth = online && mod?.Emc != null ? mod.Emc.GetValue(back) * back.StackSize : 0;
+            bool restocked = worth > 0 && mod?.Quivers?.HoldsFull(shooter, back) == true;
             MatterArrows.Outcome outcome = MatterArrows.TryReturn(mod?.Config, online, arrow?.Collectible == true,
-                hasRoom: () => HasRoomFor(shooter, back),
+                hasRoom: () => restocked || HasRoomFor(shooter, back),
                 pay: cost => EmcWallet.TryPay(shooter, cost),
-                give: () => shooter.InventoryManager.TryGiveItemstack(back, true),
+                give: () =>
+                {
+                    if (!restocked) return shooter.InventoryManager.TryGiveItemstack(back, true);
+                    PlayerEmc.AddEmc(shooter, worth);
+                    return true;
+                },
                 refund: cost => PlayerEmc.AddEmc(shooter, cost));
             if (outcome == MatterArrows.Outcome.Returned)
             {

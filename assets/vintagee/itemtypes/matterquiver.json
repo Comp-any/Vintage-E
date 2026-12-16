@@ -1,0 +1,201 @@
+{
+  "code": "matterquiver",
+  "variantgroups": [
+    {
+      "code": "material",
+      "states": [
+        "dark",
+        "red"
+      ]
+    }
+  ],
+  "maxstacksize": 1,
+  "storageFlags": 2,
+  "texturesByType": {
+    "*-dark": {
+      "quiver": {
+        "base": "vintagee:item/tool/material/darkmatter"
+      }
+    },
+    "*-red": {
+      "linen": {
+        "base": "vintagee:item/tool/material/redmatter"
+      },
+      "top": {
+        "base": "vintagee:item/tool/material/darkmatter"
+      }
+    }
+  },
+  "behaviors": [
+    {
+      "name": "HeldBag"
+    }
+  ],
+  "creativeinventory": {
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "tools": [
+      "*"
+    ],
+    "vintagee": [
+      "*"
+    ]
+  },
+  "attributesByType": {
+    "*-dark": {
+      "emcQuiver": true,
+      "attachableToEntity": {
+        "categoryCode": "backpack",
+        "attachedShape": {
+          "base": "game:item/bag/quiver-attached"
+        }
+      },
+      "wearableAttachment": true,
+      "backpack": {
+        "quantitySlots": 4,
+        "storageFlags": 512,
+        "slotBgColor": "#7d5fb3"
+      },
+      "handbook": {
+        "groupBy": [
+          "matterquiver-*"
+        ]
+      }
+    },
+    "*-red": {
+      "emcQuiver": true,
+      "backpack": {
+        "quantitySlots": 4,
+        "slotBgColor": "#b34a3e"
+      },
+      "handbook": {
+        "groupBy": [
+          "matterquiver-*"
+        ]
+      }
+    }
+  },
+  "shapeByType": {
+    "*-dark": {
+      "base": "game:item/bag/quiver"
+    },
+    "*-red": {
+      "base": "game:item/bag/linensack"
+    }
+  },
+  "guiTransformByType": {
+    "*-dark": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": -47,
+        "y": 1,
+        "z": -17
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 2.54,
+      "rotate": true
+    },
+    "*-red": {
+      "rotate": true,
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": -25,
+        "y": 23,
+        "z": 180
+      },
+      "origin": {
+        "x": 0.5299,
+        "y": 0.23,
+        "z": 0.5
+      },
+      "scale": 2.7
+    }
+  },
+  "tpHandTransformByType": {
+    "*-dark": {
+      "translation": {
+        "x": -0.6,
+        "y": 0,
+        "z": -0.4
+      },
+      "rotation": {
+        "x": -77,
+        "y": -37,
+        "z": 22
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 1.07
+    },
+    "*-red": {
+      "translation": {
+        "x": -0.7,
+        "y": -0.5,
+        "z": -0.6
+      },
+      "rotation": {
+        "x": -4,
+        "y": 47,
+        "z": -17
+      },
+      "scale": 0.81
+    }
+  },
+  "groundTransformByType": {
+    "*-dark": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 180,
+        "y": 33,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 4.5
+    },
+    "*-red": {
+      "translation": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "rotation": {
+        "x": 180,
+        "y": 33,
+        "z": -180
+      },
+      "origin": {
+        "x": 0.5,
+        "y": 0,
+        "z": 0.5
+      },
+      "scale": 2.5
+    }
+  }
+}

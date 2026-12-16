@@ -192,6 +192,8 @@ namespace VintageE
                 catch (Exception e) { Check(false, "the thirst checks threw " + e); }
                 try { CheckMatterArrows(new Vec3d(x - 18.5, y + 3, z + 20.5)); }
                 catch (Exception e) { Check(false, "the matter arrow checks threw " + e); }
+                try { CheckQuivers(); }
+                catch (Exception e) { Check(false, "the quiver and pouch checks threw " + e); }
 
                 // 1.11.0: a hopper on top of a transmutation table feeds it (the owner isn't online, so it waits in the table).
                 BETransmutationTable table = Place<BETransmutationTable>(new BlockPos(x + 9, y, z), "vintagee:transmutationtable");
