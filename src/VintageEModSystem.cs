@@ -48,7 +48,7 @@ namespace VintageE
 
         /// <summary>Runs ring/stone/amulet effects (server only).</summary>
         public TrinketEffects Trinkets { get; private set; }
-        /// <summary>Server: the Dark Matter Quiver and the Ever-full Pouch, kept stocked from EMC (1.29.17).</summary>
+        /// <summary>Server: the Ever-full Quiver and the Ever-full Pouch, kept stocked from EMC (1.29.17).</summary>
         public MatterQuivers Quivers { get; private set; }
         /// <summary>The Repair Talisman in ordinary containers (server only; see <see cref="VintageEConfig.RepairTalismanContainers"/>).</summary>
         public ContainerRepair ContainerRepair { get; private set; }

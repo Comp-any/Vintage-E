@@ -4,13 +4,13 @@ All notable changes to Vintage-E. Each GitHub release uses its section from this
 
 ## 1.29.17 — 2026-12-17
 
-Two bags that never run out: the Dark Matter Quiver for arrows and the Ever-full Pouch for anything.
+Two bags that never run out: the Ever-full Quiver for arrows and the Ever-full Pouch for anything.
 
 **About 1.29.16:** it was taken down for a few hours while a crash was looked into (the game closing on a shift-click from the creative inventory). The crash was not Vintage-E's. It comes from a world that was last played with another mod which adds bag slots, opened without that mod, and nothing in Vintage-E had to change for it.
 
 ### Added
-- **Dark Matter Quiver.** The game's quiver in four dark matter. Worn in a bag slot it has four slots, shown in purple, that take arrows. Put arrows in one and the slot is kept at the most it has held: each arrow a bow takes is made again for its EMC value, from your own EMC and the Klein Stars you carry. The bow needs nothing: it takes arrows from bags as it always did, so bows from other mods that do the same work too.
-- **Ever-full Pouch.** A Dark Matter Quiver in four red matter, with what was inside kept. Its eight slots are red and take anything, so any stack can be kept stocked: whatever is used or taken out of it is made again for its EMC value. The right mouse button takes half a stack and leaves the slot stocked.
+- **Ever-full Quiver.** The game's quiver in four dark matter. Worn in a bag slot it has four slots, shown in purple, that take arrows. Put arrows in one and the slot is kept at the most it has held: each arrow a bow takes is made again for its EMC value, from your own EMC and the Klein Stars you carry. The bow needs nothing: it takes arrows from bags as it always did, so bows from other mods that do the same work too.
+- **Ever-full Pouch.** An Ever-full Quiver in four red matter, with what was inside kept. Its eight slots are red and take anything, so any stack can be kept stocked: whatever is used or taken out of it is made again for its EMC value. The right mouse button takes half a stack and leaves the slot stocked.
 - **Stopping it:** take the whole stack out. An empty slot is kept at nothing.
 - **What it makes:** only things you have learned, and as many as your EMC covers. You are told once when a slot can't be kept stocked (not learned, no EMC value, not enough EMC). Nothing is gained: a thing is made for exactly what burning it gives.
 - **Dark and Red Matter Arrows from a quiver:** an arrow that comes back while its slot is full goes back into EMC, since the quiver has already made the one that replaced it. A shot still costs only what coming back costs.

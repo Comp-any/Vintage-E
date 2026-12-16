@@ -7,7 +7,7 @@ using Vintagestory.API.Server;
 namespace VintageE
 {
     /// <summary>
-    /// The Dark Matter Quiver and the Ever-full Pouch (1.29.17): bags for a bag slot whose slots are kept stocked from
+    /// The Ever-full Quiver and the Ever-full Pouch (1.29.17): bags for a bag slot whose slots are kept stocked from
     /// the wearer's EMC.
     ///
     /// Both are ordinary game bags (the game's HeldBag behaviour; the quiver has four slots, the pouch eight), so nothing

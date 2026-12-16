@@ -9,7 +9,7 @@ using Vintagestory.API.Datastructures;
 namespace VintageE
 {
     /// <summary>
-    /// 1.29.17: the Dark Matter Quiver and the Ever-full Pouch. The server test has no player to wear one, so it
+    /// 1.29.17: the Ever-full Quiver and the Ever-full Pouch. The server test has no player to wear one, so it
     /// builds the game's own backpack inventory (the class a player's bag slots are), wears the bags in it and runs
     /// the restocking on it with a stand-in wallet: the slots the game makes for the bags, what they take, their
     /// colour, and every case of the rule.
@@ -18,7 +18,7 @@ namespace VintageE
     {
         void CheckQuivers()
         {
-            Line("The Dark Matter Quiver and the Ever-full Pouch (1.29.17)");
+            Line("The Ever-full Quiver and the Ever-full Pouch (1.29.17)");
             Item dark = sapi.World.GetItem(new AssetLocation("vintagee:matterquiver-dark")), red = sapi.World.GetItem(new AssetLocation("vintagee:matterquiver-red"));
             Item arrow = sapi.World.GetItem(new AssetLocation("game:arrow-flint")), stick = sapi.World.GetItem(new AssetLocation("game:stick"));
             if (dark == null || red == null || arrow == null || stick == null) { Check(false, "the quiver, the pouch, a flint arrow and a stick exist"); return; }
@@ -33,7 +33,7 @@ namespace VintageE
                 && Colour(dark) != null && Colour(red) != null && Colour(dark) != Colour(red),
                 $"both are the game's kind of bag for a bag slot, in Vintage-E's creative tab: {Slots(dark)} and {Slots(red)} slots, the quiver's for arrows only (flag {Flags(dark)}), slot colours {Colour(dark)} and {Colour(red)}");
             string nameDark = Lang.Get("vintagee:item-matterquiver-dark"), nameRed = Lang.Get("vintagee:item-matterquiver-red");
-            Check(nameDark == "Dark Matter Quiver" && nameRed == "Ever-full Pouch", $"they are called \"{nameDark}\" and \"{nameRed}\"");
+            Check(nameDark == "Ever-full Quiver" && nameRed == "Ever-full Pouch", $"they are called \"{nameDark}\" and \"{nameRed}\"");
 
             // Recipes and values: the game's quiver in four dark matter; that in four red matter, keeping what is inside.
             GridRecipe makeDark = sapi.World.GridRecipes.FirstOrDefault(r => r.Output?.Code?.ToString() == "vintagee:matterquiver-dark");
