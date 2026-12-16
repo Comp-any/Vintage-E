@@ -10,11 +10,11 @@ Two bags that never run out: the Dark Matter Quiver for arrows and the Ever-full
 
 ### Added
 - **Dark Matter Quiver.** The game's quiver in four dark matter. Worn in a bag slot it has four slots, shown in purple, that take arrows. Put arrows in one and the slot is kept at the most it has held: each arrow a bow takes is made again for its EMC value, from your own EMC and the Klein Stars you carry. The bow needs nothing: it takes arrows from bags as it always did, so bows from other mods that do the same work too.
-- **Ever-full Pouch.** A Dark Matter Quiver in four red matter, with what was inside kept. Its four slots are red and take anything, so any stack can be kept stocked: whatever is used or taken out of it is made again for its EMC value. The right mouse button takes half a stack and leaves the slot stocked.
+- **Ever-full Pouch.** A Dark Matter Quiver in four red matter, with what was inside kept. Its eight slots are red and take anything, so any stack can be kept stocked: whatever is used or taken out of it is made again for its EMC value. The right mouse button takes half a stack and leaves the slot stocked.
 - **Stopping it:** take the whole stack out. An empty slot is kept at nothing.
 - **What it makes:** only things you have learned, and as many as your EMC covers. You are told once when a slot can't be kept stocked (not learned, no EMC value, not enough EMC). Nothing is gained: a thing is made for exactly what burning it gives.
 - **Dark and Red Matter Arrows from a quiver:** an arrow that comes back while its slot is full goes back into EMC, since the quiver has already made the one that replaced it. A shot still costs only what coming back costs.
-- **Settings:** `QuiversRestock` (on; off makes both plain 4-slot bags) and `QuiversNeedLearned` (on; off lets them make anything with an EMC value that may be transmuted, as an Energy Condenser does).
+- **Settings:** `QuiversRestock` (on; off makes both plain bags) and `QuiversNeedLearned` (on; off lets them make anything with an EMC value that may be transmuted, as an Energy Condenser does).
 
 ### Fixed
 - **An Alchemical Bag upgraded after it had been worn kept its old number of slots.** The upgrade keeps what is inside by handing the old bag's data to the new one, and the game makes a worn bag's slots from that data, not from the bag's size: 32 slots in a Dark Matter Alchemical Bag (48) and in a Red Matter one (64). Only a bag that had never been worn got them all. Bags you wear now get their missing slots within a second, with their contents untouched. Found by the new server test, not reported.

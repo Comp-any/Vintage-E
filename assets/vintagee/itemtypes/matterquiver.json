@@ -72,7 +72,7 @@
     "*-red": {
       "emcQuiver": true,
       "backpack": {
-        "quantitySlots": 4,
+        "quantitySlots": 8,
         "slotBgColor": "#b34a3e"
       },
       "handbook": {

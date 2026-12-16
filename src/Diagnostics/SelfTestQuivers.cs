@@ -23,13 +23,13 @@ namespace VintageE
             Item arrow = sapi.World.GetItem(new AssetLocation("game:arrow-flint")), stick = sapi.World.GetItem(new AssetLocation("game:stick"));
             if (dark == null || red == null || arrow == null || stick == null) { Check(false, "the quiver, the pouch, a flint arrow and a stick exist"); return; }
 
-            // The items: the game's kind of bag, four slots, the quiver's for arrows only, each with its own slot colour.
+            // The items: the game's kind of bag, four slots and eight, the quiver's for arrows only, each with its own slot colour.
             int Slots(Item i) => i.Attributes?["backpack"]["quantitySlots"].AsInt(0) ?? 0;
             int Flags(Item i) => i.Attributes?["backpack"]["storageFlags"].AsInt(0) ?? 0;
             string Colour(Item i) => i.Attributes?["backpack"]["slotBgColor"].AsString(null);
             bool Bag(Item i) => i.GetCollectibleInterface<IHeldBag>() != null && MatterQuivers.IsQuiver(new ItemStack(i)) && i.MaxStackSize == 1
                 && (i.StorageFlags & EnumItemStorageFlags.Backpack) != 0 && i.CreativeInventoryTabs != null && i.CreativeInventoryTabs.Contains("vintagee");
-            Check(Bag(dark) && Bag(red) && Slots(dark) == 4 && Slots(red) == 4 && Flags(dark) == (int)EnumItemStorageFlags.Arrow && Flags(red) == 0
+            Check(Bag(dark) && Bag(red) && Slots(dark) == 4 && Slots(red) == 8 && Flags(dark) == (int)EnumItemStorageFlags.Arrow && Flags(red) == 0
                 && Colour(dark) != null && Colour(red) != null && Colour(dark) != Colour(red),
                 $"both are the game's kind of bag for a bag slot, in Vintage-E's creative tab: {Slots(dark)} and {Slots(red)} slots, the quiver's for arrows only (flag {Flags(dark)}), slot colours {Colour(dark)} and {Colour(red)}");
             string nameDark = Lang.Get("vintagee:item-matterquiver-dark"), nameRed = Lang.Get("vintagee:item-matterquiver-red");
@@ -133,9 +133,11 @@ namespace VintageE
             int forgotten = Run();
             bool cleared = state.Count == 0;
             Wear(pouch);
-            bool upgraded = off == 4 && forgotten == 0 && cleared && inv.Count == 8 && Count(4) == 20 && inv[4].Itemstack?.Collectible == arrow
-                && Takes(5, arrow) && Takes(5, stick) && SlotColour(5) == Colour(red);
-            Check(upgraded, $"taken off, its slots are gone and nothing is remembered; made into an Ever-full Pouch it still holds the {Count(4)} arrows, its slots are red ({SlotColour(5)}) and take a stick too");
+            int asMade = inv.Count - 4;                 // the quiver's own record of four slots came with its data
+            int grewPouch = BagSlots.GrowWorn(inv);     // what the server does within a second of it being worn
+            bool upgraded = off == 4 && forgotten == 0 && cleared && asMade == 4 && grewPouch == 1 && inv.Count == 12 && Count(4) == 20 && inv[4].Itemstack?.Collectible == arrow
+                && Takes(5, arrow) && Takes(5, stick) && Takes(11, stick) && SlotColour(5) == Colour(red) && SlotColour(11) == Colour(red);
+            Check(upgraded, $"taken off, its slots are gone and nothing is remembered; made into an Ever-full Pouch it still holds the {Count(4)} arrows and gets its eight slots ({asMade} at first, {inv.Count - 4} once the server has looked), red ({SlotColour(11)}), taking a stick too");
 
             Put(5, new ItemStack(stick, 12));
             Run();

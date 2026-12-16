@@ -10,7 +10,7 @@ namespace VintageE
     /// The Dark Matter Quiver and the Ever-full Pouch (1.29.17): bags for a bag slot whose slots are kept stocked from
     /// the wearer's EMC.
     ///
-    /// Both are ordinary game bags (the game's HeldBag behaviour, four slots in one of the four bag slots), so nothing
+    /// Both are ordinary game bags (the game's HeldBag behaviour; the quiver has four slots, the pouch eight), so nothing
     /// about how a player's bags are saved or sent changes. The quiver's slots take what the game's quiver takes
     /// (the arrow storage flag); the pouch's take anything. The slots have their own colour (the bag's slotBgColor).
     ///

@@ -310,8 +310,8 @@ namespace VintageE
         [System.ComponentModel.Description("With Hydrate or Diedrate installed, the Body Stone and Life Stone (0.5 EMC a point, like food), a pedestal holding one and the gem chestplate (both free) quench thirst as well as hunger. False turns that off. Without a thirst mod it does nothing.")]
         public bool StonesQuenchThirst = true;
 
-        /// <summary>The Dark Matter Quiver and the Ever-full Pouch keep their slots stocked from the wearer's EMC (1.29.17). False: they are plain 4-slot bags.</summary>
-        [System.ComponentModel.Description("The Dark Matter Quiver and the Ever-full Pouch, worn in a bag slot, keep each of their slots at the most it has held: whatever is used or taken is made again for its EMC value from the wearer's EMC. False: they are plain 4-slot bags.")]
+        /// <summary>The Dark Matter Quiver and the Ever-full Pouch keep their slots stocked from the wearer's EMC (1.29.17). False: they are plain bags.</summary>
+        [System.ComponentModel.Description("The Dark Matter Quiver and the Ever-full Pouch, worn in a bag slot, keep each of their slots at the most it has held: whatever is used or taken is made again for its EMC value from the wearer's EMC. False: they are plain bags.")]
         public bool QuiversRestock = true;
 
         /// <summary>The quiver and the pouch only make more of what the wearer has learned.</summary>
