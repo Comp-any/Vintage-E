@@ -58,8 +58,9 @@ needs no `sleep`.
   description (`description.html`), the page as served and its details (`meta.json`) to the branch `ci-moddb-page`.
   The user's screenshots are in the page's gallery, not in the description, so a new description doesn't touch them.
 - The files on the Mod DB are the user's to upload (their Mod DB Uploader app), and not every GitHub release goes
-  there: on 2026-12-17 its newest was still 1.29.12 while GitHub had 1.29.17, and its description was still the
-  one of 2026-12-06 (the 1.29.16 text was never pasted). `meta.json` on `ci-moddb-page` lists the
+  there: on 2026-12-17 its newest was 1.29.17 (uploaded the day before; 1.29.13 to 1.29.16 never went up) while
+  GitHub had 1.29.18, and its description was still the one of 2026-12-06 (the 1.29.16 and 1.29.17 texts were never
+  pasted). `meta.json` on `ci-moddb-page` lists the
   site's releases. A description that tells of newer things should go up together with that version's file: say so.
 - What was last handed over is `docs/moddb-description.html`, and `python3 tools/moddb_page_check.py` checks it. It
   goes in through the description editor's **Source code** button.
@@ -75,6 +76,17 @@ needs no `sleep`.
   heading and the bars worth jumping to. Ids start with `ve-`, and the old ones are kept so links from elsewhere work.
 - The AI disclaimer at the top stays, in the user's wording. The link for Vintage Doctor goes to its GitHub repository:
   its Mod DB page (80941) is still a draft.
+
+## The Ever-full Quiver and Pouch (1.29.17, looked through in 1.29.18)
+
+- `MatterQuivers` keeps a worn bag's slots stocked; `BagSlots` gives a worn bag of this mod the slots its item has now.
+- The game's bow takes its arrow with `TakeOut(1)`, which empties a slot that holds one (the stack becomes null), so
+  a slot is never kept at fewer than two (`emcQuiverAtLeast` on the item). A slot goes by the stack object
+  (`Kept.What`), not the kind: the game keeps the object while a stack shrinks or grows and replaces it on a swap.
+- A bag that holds anything can't be put in a crafting grid or any ordinary slot (`ItemSlotSurvival.CanHold`), so no
+  recipe can "keep what's inside": texts say "empty it first", and a recipe has no use for `copyAttributesFrom` there.
+- A server keeps an item's shape but neither its textures nor its placements (`Textures` empty, `GuiTransform` null):
+  a self-test can't compare those. `tools/validate_assets.py` checks that the textures exist.
 
 ## The doctor and Vintage Doctor (1.26.0)
 
