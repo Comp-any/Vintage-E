@@ -65,7 +65,7 @@ needs no `sleep`.
   goes in through the description editor's **Source code** button.
 - **A description over 65,535 bytes is refused** ("Excessive size"): the site keeps it in a TEXT column and measures it
   after its editor has written `×`, `–`, `‹ ›` as entities. The check estimates that size. The page for 1.29.17
-  (2026-12-17: the Ever-full Quiver and Pouch on top of 1.29.16's additions) left about 1,500 bytes, so something
+  (2026-12-17: the Ever-full Quiver and Pouch on top of 1.29.16's additions) left about 1,700 bytes, so something
   new has to take the place of something, or go in the README and be linked. The user
   asked that whatever is shortened says where the detail is ("More detail: ..." naming the handbook, `/emc help`,
   `/emc configure` or a part of the README).
