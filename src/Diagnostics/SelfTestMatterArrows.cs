@@ -61,11 +61,13 @@ namespace VintageE
                 double paid = 0, refunded = 0;
                 int given = 0;
                 bool room = true, rich = true, fits = true;
-                MatterArrows.Outcome Try(bool shooter = true) => MatterArrows.TryReturn(cfg, shooter, () => room, c => { if (!rich) return false; paid += c; return true; },
+                MatterArrows.Outcome Try(bool shooter = true, bool toPickUp = true) => MatterArrows.TryReturn(cfg, shooter, toPickUp, () => room, c => { if (!rich) return false; paid += c; return true; },
                     () => { if (!fits) return false; given++; return true; }, c => refunded += c);
 
                 bool back = Try() == MatterArrows.Outcome.Returned && paid == 8 && given == 1 && refunded == 0;
                 bool nobody = Try(shooter: false) == MatterArrows.Outcome.NoShooter && paid == 8 && given == 1;
+                // 1.29.16: an arrow marked not to be picked up (another mod's extra arrow) never comes back.
+                bool extra = Try(toPickUp: false) == MatterArrows.Outcome.NotToPickUp && paid == 8 && given == 1;
                 room = false;
                 bool full = Try() == MatterArrows.Outcome.NoRoom && paid == 8 && given == 1;
                 room = true;
@@ -83,6 +85,7 @@ namespace VintageE
                 bool free = Try() == MatterArrows.Outcome.Returned && paid == 16 && given == 2;
                 rich = true;
                 cfg.MatterArrowReturnCost = 8;
+                Check(extra, "an arrow that isn't one to pick up (an extra arrow another mod's bow made out of nothing) doesn't come back, and nothing is paid");
                 Check(back && nobody && full && poor && givenBack && off && free,
                     "a landed arrow goes back to its shooter for MatterArrowReturnCost EMC; with nobody to give it to, no room, too little EMC or the setting off it stays and nothing is paid; "
                     + "EMC taken for an arrow that couldn't be given is handed back; a cost of 0 is free"

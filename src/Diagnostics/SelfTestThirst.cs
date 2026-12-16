@@ -74,6 +74,17 @@ namespace VintageE
                 cfg.TrinketCostMultiplier = 1;
                 Check(poor && off && dearer, "with too little EMC, or the setting StonesQuenchThirst off, nothing is quenched or paid; TrinketCostMultiplier scales the price");
 
+                // 1.29.16: the amounts follow the size of a full bar. With a full bar of 150 (a tenth of the usual)
+                // a stone starts 10 below full and gives 20 at a time.
+                standIn.MaxThirst = 150;
+                standIn.CurrentThirst = 145;
+                paid = 0;
+                bool smallWaits = !Quench() && paid == 0;
+                standIn.CurrentThirst = 100;
+                bool smallGives = Quench() && Math.Abs(standIn.CurrentThirst - 120) < 0.01f && Math.Abs(paid - 20 * Thirst.Cost) < 1e-4;
+                standIn.MaxThirst = 1500;
+                Check(smallWaits && smallGives, $"with a smaller full bar the amounts shrink with it: of 150, a stone waits until 10 below full and gives 20 at a time (paid {paid:0.##})");
+
                 standIn.CurrentThirst = 1490;
                 float capped = Thirst.Give(hen, 100);
                 Check(Math.Abs(capped - 10) < 1e-3 && standIn.CurrentThirst == 1500, $"a pedestal or the gem chestplate never fills thirst past full (asked 100, gave {capped:0.##})");

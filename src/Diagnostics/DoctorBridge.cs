@@ -552,7 +552,7 @@ namespace VintageE
         /// Whether the link from <paramref name="start"/> to <paramref name="end"/> of a line is part of its sentence,
         /// so that the line would lose words without the link's label: words follow it on the line ("‹link›: 6 of 54
         /// valued", "‹link› or ‹link›"), or the words before it run straight into it ("see ‹link›"). A link after a
-        /// finished sentence, after a colon or an arrow, or among nothing but other links, isn't. Other links don't
+        /// finished sentence, after a colon, a comma or an arrow, or among nothing but other links, isn't. Other links don't
         /// count as words; the names of items and blocks ([[i:code]]) do.
         /// </summary>
         public static bool InSentence(string line, int start, int end) => WordsAfter(line, end) || RunsInto(line, start);
@@ -570,7 +570,9 @@ namespace VintageE
             string before = EmcReport.ActionToken.Replace(line.Substring(0, start), "").TrimEnd();
             if (before.Length == 0) return false;
             char last = before[before.Length - 1];
-            return char.IsLetterOrDigit(last) || last == ',' || last == '(' || last == '"' || last == '\'';
+            // Not after a comma: "‹link›, ‹link›, ‹link›" is a row of links, and its first has nothing before it, so
+            // the rest must not turn into words either (1.29.16: the row came out half buttons, half words).
+            return char.IsLetterOrDigit(last) || last == '(' || last == '"' || last == '\'';
         }
     }
 }

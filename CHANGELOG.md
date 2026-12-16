@@ -2,6 +2,19 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.16 — 2026-12-16
+
+A look for bugs through everything added since 1.29.12: Power Flowers on walls, thirst, the names in Vintage Doctor's lines, the matter arrows. The game's own code for placing blocks, the wrench, the bow and its flying arrow was read at 1.22.7 for it, and held up what those features rely on. Four things were found and fixed; none had been reported.
+
+### Fixed
+- **Matter arrows: only an arrow that can be picked up comes back.** The game's bow marks the arrow it shoots as one to pick up. A bow from another mod that shoots extra arrows it never took from your inventory marks them otherwise, and those would have come back as real arrows.
+- **Thirst: the stones' amounts follow the size of a full thirst bar.** They were written for Hydrate or Diedrate's usual 1,500: start 100 below full, 200 at a time. On a server that sets a much smaller bar a stone would never have started. They are now a fifteenth and two fifteenths of whatever the bar is.
+- **Thirst in a single-player game:** the server side and your own game are two threads of one program, and both asked what the thirst mod looks like through one shared note that could be read half-written. It is written in one go now.
+- **Vintage Doctor's window:** links listed with commas between them (a row of names) came out with the first as a button and the rest as words. A link after a comma is a button again, like the rest of its row.
+
+### For the test server
+- New checks for the comma rows and for a small thirst bar.
+
 ## 1.29.15 — 2026-12-16
 
 A player asked what goes with the matter bows.

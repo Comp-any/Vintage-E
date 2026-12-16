@@ -100,6 +100,12 @@ namespace VintageE
                 && row == "{{open|emc|mapping|Mapping}} · {{open|emc|mods|Mods}}"
                 && named == "Stick is made from [[item:game:log-placed-oak-ud]] {{open|emc|trace game:stick|Trace it}} {{open|emc|item game:stick|Stick}}"
                 && copy == "{{copy|some words to copy||Copy this warning}} then words";
+            // 1.29.16: a row of links with commas between them is a row of buttons, all of it.
+            string commas = DoctorBridge.Convert("{{item|game:stick|Stick}}, {{item|game:flint|Flint}}, {{mods||Mods}}");
+            string listed = DoctorBridge.Convert("Used in: {{item|game:stick|Stick}}, {{item|game:flint|Flint}}");
+            bool rows = commas == "{{open|emc|item game:stick|Stick}}, {{open|emc|item game:flint|Flint}}, {{open|emc|mods|Mods}}"
+                && listed == "Used in: {{open|emc|item game:stick|Stick}}, {{open|emc|item game:flint|Flint}}";
+            Check(rows, "handover: links listed with commas between them are all buttons, none of them left as words" + (rows ? "" : " (" + commas + " // " + listed + ")"));
             Check(sentences, "handover: a link inside a sentence leaves its words in the line, with its button after it; a link after a sentence, a colon or in a row of links is a button as before"
                 + (sentences ? "" : " (" + string.Join(" // ", modLine, either, runsIn, after, afterColon, row, named, copy) + ")"));
             DoctorBridge.Split("item game:ingot-copper", out string action, out string arg);

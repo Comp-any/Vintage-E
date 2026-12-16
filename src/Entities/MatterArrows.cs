@@ -36,6 +36,8 @@ namespace VintageE
             Off,
             /// <summary>Nobody to give it to: not shot by a player, or they have left.</summary>
             NoShooter,
+            /// <summary>Not an arrow to pick up: whatever shot it marked it so (an extra arrow that was never in an inventory).</summary>
+            NotToPickUp,
             /// <summary>The shooter can't pay for it.</summary>
             CantPay,
             /// <summary>No room in the shooter's inventory.</summary>
@@ -47,10 +49,14 @@ namespace VintageE
         /// EMC, gives the arrow. Room is checked before anything is paid, and when the arrow can't be given after all
         /// the EMC goes back. The wallet and the inventory are handed in, so the server test can run it with no player.
         /// </summary>
-        public static Outcome TryReturn(VintageEConfig config, bool hasShooter, System.Func<bool> hasRoom, System.Func<double, bool> pay, System.Func<bool> give, System.Action<double> refund)
+        public static Outcome TryReturn(VintageEConfig config, bool hasShooter, bool toPickUp, System.Func<bool> hasRoom, System.Func<double, bool> pay, System.Func<bool> give, System.Action<double> refund)
         {
             if (config == null || !config.MatterArrowsReturn) return Outcome.Off;
             if (!hasShooter) return Outcome.NoShooter;
+            // Only an arrow that could be picked up comes back. The game's bow marks its arrow so (PreInitialize); a bow
+            // of another mod that shoots extra arrows it never took from the inventory marks them not to be, and
+            // handing those back would make arrows out of nothing (1.29.16).
+            if (!toPickUp) return Outcome.NotToPickUp;
             if (!hasRoom()) return Outcome.NoRoom;
             double cost = Math.Max(0, config.MatterArrowReturnCost);
             if (cost > 0 && !pay(cost)) return Outcome.CantPay;
@@ -95,7 +101,8 @@ namespace VintageE
             if (tried || entity?.Api == null || entity.Api.Side != EnumAppSide.Server || !entity.Alive) return;
             age += deltaTime;
             // At rest: stuck in a block (the game marks its arrows "stuck"), lying on something, or simply not moving.
-            bool still = entity.Collided || entity.WatchedAttributes.GetBool("stuck") || entity.ServerPos.Motion.LengthSq() < 1e-6;
+            // (entity.Pos, as the game's own arrow reads it on the server.)
+            bool still = entity.Collided || entity.WatchedAttributes.GetBool("stuck") || entity.Pos.Motion.LengthSq() < 1e-6;
             rested = still ? rested + deltaTime : 0;
             if (!MatterArrows.Due(age, rested)) return;
             tried = true;
@@ -114,7 +121,7 @@ namespace VintageE
             VintageEModSystem mod = VintageEModSystem.Of(entity.Api);
             bool online = shooter != null && stack != null && shooter.ConnectionState == EnumClientState.Playing && shooter.Entity?.Alive == true;
             ItemStack back = stack?.Clone();
-            MatterArrows.Outcome outcome = MatterArrows.TryReturn(mod?.Config, online,
+            MatterArrows.Outcome outcome = MatterArrows.TryReturn(mod?.Config, online, arrow?.Collectible == true,
                 hasRoom: () => HasRoomFor(shooter, back),
                 pay: cost => EmcWallet.TryPay(shooter, cost),
                 give: () => shooter.InventoryManager.TryGiveItemstack(back, true),

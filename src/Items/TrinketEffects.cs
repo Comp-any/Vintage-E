@@ -1039,8 +1039,12 @@ namespace VintageE
         public static bool QuenchFor(Entity entity, VintageEConfig config, System.Func<double, bool> canPay, System.Func<double, bool> pay)
         {
             if (config == null || !config.StonesQuenchThirst) return false;
-            if (!Thirst.TryRead(entity, out float cur, out float max) || cur > max - 100) return false;
-            float add = Math.Min(200, max - cur);
+            // 100 below full and 200 at a time are for the thirst mod's usual full bar of 1,500, and scale with it:
+            // a server that sets a full bar of 100 would otherwise never see a stone quench anything (1.29.16).
+            if (!Thirst.TryRead(entity, out float cur, out float max)) return false;
+            float scale = max / Thirst.UsualMax;
+            if (cur > max - 100 * scale) return false;
+            float add = Math.Min(200 * scale, max - cur);
             if (!canPay(add * Thirst.Cost * config.TrinketCostMultiplier)) return false;
             float got = Thirst.Give(entity, add);
             if (got <= 0) return false;

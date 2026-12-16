@@ -24,6 +24,8 @@ namespace VintageE
         public const string BehaviorName = "thirst";
         /// <summary>EMC per point of thirst a carried stone quenches: the same as a point of saturation.</summary>
         public const double Cost = 0.5;
+        /// <summary>A full bar in Hydrate or Diedrate as it comes (its MaxThirst setting); the stones' amounts are for this and scale with the real one.</summary>
+        public const float UsualMax = 1500f;
 
         sealed class Access
         {
@@ -32,13 +34,24 @@ namespace VintageE
             public bool Works => Current != null && Max != null && (Modify != null || Current.CanWrite);
         }
 
-        static Type cachedType;
-        static Access cached;
+        /// <summary>
+        /// The last class looked at, with what was found on it, as one object: in a single-player game the server and
+        /// the player's own game are two threads of one program and both come here (a stone feeding, a tooltip), and
+        /// two fields written one after the other could be read half-way (1.29.16).
+        /// </summary>
+        sealed class Looked
+        {
+            public Type Type;
+            public Access Access;
+        }
+
+        static volatile Looked last;
 
         static Access For(Type type)
         {
             if (type == null) return null;
-            if (type == cachedType) return cached;
+            Looked seen = last;
+            if (seen != null && seen.Type == type) return seen.Access;
             const BindingFlags inst = BindingFlags.Instance | BindingFlags.Public;
             var a = new Access();
             try
@@ -54,8 +67,7 @@ namespace VintageE
                 }
             }
             catch (Exception) { a = new Access(); }
-            cachedType = type;
-            cached = a;
+            last = new Looked { Type = type, Access = a };
             return a;
         }
 
@@ -139,7 +151,7 @@ namespace VintageE
             catch (Exception) { }
             if (type == null) return mod ? State.Unknown : State.None;
             detail = type.FullName + " (" + type.Assembly.GetName().Name + ")";
-            if (!For(type).Works) return State.Unknown;
+            if (For(type)?.Works != true) return State.Unknown;
             return PlayersHave(api, name) ? State.Works : State.SwitchedOff;
         }
 
