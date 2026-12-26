@@ -41,6 +41,18 @@ needs no `sleep`.
 - Giving a list that already ships a new entry (the fuels of 1.29.4) needs a number kept in the file
   (`collectorFuelsVersion`), so a list an admin trimmed isn't added to again.
 
+## Turning a recipe off (1.29.20)
+
+- Only the crafting grid leaves out a recipe that is marked as off (`Enabled = false`). The anvil and the barrel (and
+  clay forming, knapping, cooking and alloying) use every recipe in the game's lists, marked or not. On
+  `CraftingMethods: Grid` the iron band was still offered on the anvil until 1.29.20.
+- So a smithing or barrel recipe is turned off by taking it out of the game's list: `CraftingRoutes.ApplyRecipes`
+  does it for Vintage-E's own recipes, on the server before anyone joins (players are sent the lists without them)
+  and again on the player's game. A test that tries it passes a list and calls `CraftingRoutes.PutBack`, which puts
+  each recipe back where it was: the checks after it use them.
+- The self-test asks the game itself: the anvil's recipes for an iron ingot (`IAnvilWorkable.GetMatchingRecipes`) and
+  the barrel's list.
+
 ## Checks that failed now and then
 
 - "lens explosion broke blocks": fixed in 1.29.12. The blast started in the air next to the block that was hit, and the
