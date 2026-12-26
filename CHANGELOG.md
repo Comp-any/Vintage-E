@@ -2,6 +2,11 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.19 — 2026-12-26
+
+### Changed
+- **For Vintage Story 1.22.8.** Nothing in the mod has changed since 1.29.18: this version is there so the Mod DB can list it for 1.22.8. It still works on 1.22.0 and later.
+
 ## 1.29.18 — 2026-12-17
 
 A look for bugs through 1.29.17: the Ever-full Quiver, the Ever-full Pouch, the restocking and the bag slots, held against the game's own code (the bow, the slots, the bags). Four things were found and fixed; none had been reported.
