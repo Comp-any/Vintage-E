@@ -2,6 +2,17 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.20 — 2026-12-27
+
+### Fixed
+- **`CraftingMethods: Grid` didn't really turn off the anvil and the barrel.** With the server's setting on Grid, the iron band could still be made on an anvil and low covalence dust in a barrel: the two recipes were only marked as off, and the anvil and the barrel don't go by that mark. On Grid they are now taken off the anvil's and the barrel's lists, so the anvil no longer offers the band and the barrel no longer makes the dust. Smelting, the quern and the Realistic setting already worked. With the default, Both, nothing changes.
+  - Why it mattered: on Grid the iron band is valued by its grid recipe, which costs far more than the one ingot the anvil takes, so the anvil gave EMC away.
+
+### Good to know
+- On a server set to Grid, a half-made iron band left on an anvil can't be finished any more.
+- EMC values are the same as in 1.29.19, on every setting.
+- Tested on a server by asking the game's own anvil which recipes an iron ingot has, and by going through the barrel's list. Not seen in a real game: on Grid, after a restart, an iron ingot on the anvil shouldn't offer the iron band, and charcoal powder with water shouldn't turn into covalence dust in a sealed barrel.
+
 ## 1.29.19 — 2026-12-26
 
 ### Changed

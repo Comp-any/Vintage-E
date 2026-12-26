@@ -1155,7 +1155,9 @@ namespace VintageE
                 var gridOn = CraftingRoutes.GridRoutes(sapi.World).Where(r => r.Enabled).ToList();
                 var smithOn = CraftingRoutes.SmithingRoutes(sapi).Where(r => r.Enabled).ToList();
                 var barrelOn = CraftingRoutes.BarrelRoutes(sapi).Where(r => r.Enabled).ToList();
+                int smithCount = sapi.GetSmithingRecipes().Count, barrelCount = sapi.GetBarrelRecipes().Count;
                 int offRealistic = CraftingRoutes.ApplyRecipes(sapi, CraftingRoutes.Realistic);
+                Check(sapi.GetSmithingRecipes().Count == smithCount && sapi.GetBarrelRecipes().Count == barrelCount, $"on Realistic nothing is missing from the smithing and barrel lists ({smithCount} and {barrelCount})");
                 bool gridAllOff = CraftingRoutes.GridRoutes(sapi.World).All(r => !r.Enabled), smithStillOn = smithOn.All(r => r.Enabled);
                 foreach (var r in gridOn) r.Enabled = true;
                 // What the game's own anvil and barrel go by: the anvil asks the ingot which recipes it has, the barrel
@@ -1164,11 +1166,21 @@ namespace VintageE
                 int AnvilOurs() => ((ironIngot as IAnvilWorkable)?.GetMatchingRecipes(new ItemStack(ironIngot)) ?? new List<SmithingRecipe>()).Count(r => r?.Output?.Code?.Domain == "vintagee");
                 int BarrelOurs() => (sapi.GetBarrelRecipes() ?? new List<BarrelRecipe>()).Count(r => r?.Output?.Code?.Domain == "vintagee");
                 int anvilBoth = AnvilOurs(), barrelBoth = BarrelOurs();
-                int offGrid = CraftingRoutes.ApplyRecipes(sapi, CraftingRoutes.Grid);
+                // The two lists as they are (Realistic has just been tried and put back: it must have left them whole).
+                var smithList = sapi.GetSmithingRecipes().ToList();
+                var barrelList = sapi.GetBarrelRecipes().ToList();
+                var taken = new List<CraftingRoutes.TakenOut>();
+                int offGrid = CraftingRoutes.ApplyRecipes(sapi, CraftingRoutes.Grid, taken);
                 bool realisticAllOff = smithOn.All(r => !r.Enabled) && barrelOn.All(r => !r.Enabled);
                 int anvilGrid = AnvilOurs(), barrelGrid = BarrelOurs();
-                foreach (var r in smithOn) r.Enabled = true;
-                foreach (var r in barrelOn) r.Enabled = true;
+                bool othersStay = sapi.GetSmithingRecipes().SequenceEqual(smithList.Where(r => r?.Output?.Code?.Domain != "vintagee"))
+                    && sapi.GetBarrelRecipes().SequenceEqual(barrelList.Where(r => r?.Output?.Code?.Domain != "vintagee"));
+                int againOff = CraftingRoutes.ApplyRecipes(sapi, CraftingRoutes.Grid);
+                // Back as they were, in their old places: the checks after this one use these recipes.
+                CraftingRoutes.PutBack(taken);
+                bool allBack = sapi.GetSmithingRecipes().SequenceEqual(smithList) && sapi.GetBarrelRecipes().SequenceEqual(barrelList) && smithOn.All(r => r.Enabled) && barrelOn.All(r => r.Enabled);
+                Check(othersStay && againOff == 0, $"on Grid every other mod's and the game's own smithing and barrel recipes stay ({smithList.Count - smithOn.Count} and {barrelList.Count - barrelOn.Count}), and a second go finds nothing more to take out ({againOff})");
+                Check(allBack, $"put back, the smithing and barrel lists are as they were, in the same order ({sapi.GetSmithingRecipes().Count} of {smithList.Count} and {sapi.GetBarrelRecipes().Count} of {barrelList.Count})");
                 Check(anvilBoth >= 1 && barrelBoth >= 1, $"with every route on, the anvil offers Vintage-E's iron band for an iron ingot and the barrel has its covalence dust recipe ({anvilBoth} and {barrelBoth})");
                 Check(anvilGrid == 0, $"on Grid the anvil no longer offers a Vintage-E recipe for an iron ingot ({anvilGrid} still offered)");
                 Check(barrelGrid == 0, $"on Grid the barrel has no Vintage-E recipe left to use ({barrelGrid} still there)");

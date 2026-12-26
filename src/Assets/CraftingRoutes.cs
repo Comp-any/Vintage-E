@@ -73,8 +73,23 @@ namespace VintageE
             return n;
         }
 
-        /// <summary>Switch the recipes for this mode. Returns how many were switched off.</summary>
-        public static int ApplyRecipes(ICoreAPI api, string mode)
+        /// <summary>A recipe taken out of one of the game's lists, with where it was, so a test can put it back.</summary>
+        public class TakenOut
+        {
+            public System.Collections.IList List;
+            public object Recipe;
+            public int Index;
+        }
+
+        /// <summary>
+        /// Switch the recipes for this mode. Returns how many were switched off. The crafting grid leaves out a recipe
+        /// that is marked as off, so Realistic only marks. The anvil and the barrel use every recipe in the game's
+        /// lists whether it is marked or not (1.29.20: on Grid the iron band was still offered on the anvil), so for
+        /// Grid Vintage-E's own smithing and barrel recipes are also taken out of those lists. On the server that
+        /// happens before anyone joins, so players are sent the lists without them. <paramref name="taken"/> gets
+        /// what was taken out, for <see cref="PutBack"/>.
+        /// </summary>
+        public static int ApplyRecipes(ICoreAPI api, string mode, List<TakenOut> taken = null)
         {
             mode = Normalize(mode);
             int n = 0;
@@ -84,10 +99,39 @@ namespace VintageE
             }
             else if (mode == Grid)
             {
-                foreach (SmithingRecipe r in SmithingRoutes(api)) if (r.Enabled) { r.Enabled = false; n++; }
-                foreach (BarrelRecipe r in BarrelRoutes(api)) if (r.Enabled) { r.Enabled = false; n++; }
+                n += TakeOut(api.GetSmithingRecipes(), r => Ours(r?.Output?.Code), taken);
+                n += TakeOut(api.GetBarrelRecipes(), r => Ours(r?.Output?.Code), taken);
             }
             return n;
+        }
+
+        /// <summary>Takes Vintage-E's recipes out of one of the game's lists, last first, and marks them as off. Never another mod's or the game's.</summary>
+        static int TakeOut<T>(List<T> list, System.Func<T, bool> ours, List<TakenOut> taken) where T : RecipeBase
+        {
+            if (list == null) return 0;
+            int n = 0;
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                T recipe = list[i];
+                if (recipe == null || !ours(recipe)) continue;
+                list.RemoveAt(i);
+                recipe.Enabled = false;
+                taken?.Add(new TakenOut { List = list, Recipe = recipe, Index = i });
+                n++;
+            }
+            return n;
+        }
+
+        /// <summary>Puts back what <see cref="ApplyRecipes"/> took out, each where it was and marked as on again (the self-test does).</summary>
+        public static void PutBack(List<TakenOut> taken)
+        {
+            if (taken == null) return;
+            foreach (TakenOut t in taken.OrderBy(t => t.Index))
+            {
+                if (t.Recipe is RecipeBase recipe) recipe.Enabled = true;
+                t.List.Insert(System.Math.Min(t.Index, t.List.Count), t.Recipe);
+            }
+            taken.Clear();
         }
 
         static CollectibleObject Find(IWorldAccessor world, string code)
