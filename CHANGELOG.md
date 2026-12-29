@@ -2,6 +2,14 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.21 — 2026-12-29
+
+### Fixed
+- **The compatibility window's round marks** (○ for a file that is switched off, ● for one in use) are written as `o` and `*` where the game's font on your computer doesn't have them. Until now they were empty boxes there, on some Linux and macOS computers; Vintage-E's other windows have swapped such symbols since 1.26.3.
+
+### Good to know
+- Nothing else has changed, and EMC values are the same as in 1.29.20. Not seen in a real game: tests run on a server, which draws no windows.
+
 ## 1.29.20 — 2026-12-27
 
 ### Fixed
