@@ -246,7 +246,7 @@ namespace VintageE
 
         void Compose()
         {
-            ListHeight = GuiKit.FitList(capi, FullListHeight, 252);
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 262);
             ClearComposers();
             List<Entry> entries = Entries();
             int ok = entries.Count(e => e.Kind == Kind.Check && e.State == State.Ok);
