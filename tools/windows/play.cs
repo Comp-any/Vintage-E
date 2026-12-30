@@ -224,6 +224,27 @@ static class PlayWindows
         p.Show(hud);
     }
 
+    // What comes in and what goes out a second: the display works it out from what it saw, so it is shown what it "saw" before.
+    static HudEmcDisplay EmcMoving(Preview p, decimal now, decimal fiveSecondsAgo, string position)
+    {
+        var mod = Mod(p, now);
+        mod.ClientConfig.EmcHudPosition = position;
+        if (position.EndsWith("Right")) mod.ClientConfig.EmcHudOffsetX = -10;
+        var hud = new HudEmcDisplay(p.Api, mod);
+        Ve.Get<EmcRate>(hud, "rate").Add(-5, fiveSecondsAgo);
+        hud.Update(true);
+        return hud;
+    }
+
+    [Window("screen-emc-rising")]
+    static void EmcRising(Preview p) => p.Show(EmcMoving(p, 1536.5m, 1474m, "TopLeft"));
+
+    [Window("screen-emc-falling-right")]
+    static void EmcFalling(Preview p) => p.Show(EmcMoving(p, 98765432109876.54m, 98765438282715.54m, "TopRight"));
+
+    [Window("screen-emc-rising-middle")]
+    static void EmcRisingMiddle(Preview p) => p.Show(EmcMoving(p, 20480m, 20000m, "TopCenter"));
+
     [Window("screen-watch")]
     static void WatchOnScreen(Preview p)
     {

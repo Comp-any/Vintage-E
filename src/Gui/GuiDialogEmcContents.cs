@@ -100,15 +100,15 @@ namespace VintageE
         {
             ClearComposers();
             double top = GuiStyle.TitleBarHeight + 6;
-            // The help is measured so the filters always sit below it, however long it wraps.
+            // The new look (1.30.0): how many there are behind a symbol; the paragraph that stood here is the help mark's hint.
             string help = Lang.Get("vintagee:contents-help", all.Count, version);
-            double helpHeight = GuiLayout.TextHeight(capi, CairoFont.WhiteDetailText(), help, ListWidth + 30);
-            ElementBounds helpBounds = ElementBounds.Fixed(0, top, ListWidth + 30, helpHeight);
-            double row = top + helpHeight + 8;
+            double total = ListWidth + 26;
+            ElementBounds headBounds = ElementBounds.Fixed(0, top, total, 34);
+            double row = top + 34 + GuiKit.Gap;
             ElementBounds searchBounds = ElementBounds.Fixed(0, row, 180, 30);
             ElementBounds domainBounds = ElementBounds.Fixed(190, row, 140, 30);
             ElementBounds kindBounds = ElementBounds.Fixed(340, row, 130, 30);
-            ElementBounds modeBounds = ElementBounds.Fixed(480, row, 150, 30);
+            ElementBounds modeBounds = ElementBounds.Fixed(480, row, total - 480, 30);
 
             ElementBounds listBounds = ElementBounds.Fixed(0, row + 42, ListWidth, ListHeight);
             clipBounds = listBounds.ForkBoundingParent();
@@ -119,27 +119,31 @@ namespace VintageE
             ElementBounds prevBounds = ElementBounds.Fixed(0, bottom, 36, 30);
             ElementBounds countBounds = ElementBounds.Fixed(44, bottom + 6, 250, 24);
             ElementBounds nextBounds = ElementBounds.Fixed(300, bottom, 36, 30);
-            ElementBounds closeBounds = ElementBounds.Fixed(ListWidth - 90, bottom, 90, 30);
+            ElementBounds closeBounds = ElementBounds.Fixed(ListWidth + 26 - 90, bottom, 90, 30);
 
-            double selRow = bottom + 40;
+            // What is done with the picked ones, on a panel.
+            double panelTop = bottom + 30 + GuiKit.GroupGap;
+            double selRow = panelTop + GuiKit.Pad - 2;
             double clearWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-clearselection"), 120), selectWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-selectshown"), 104);
-            double selWidth = ListWidth - clearWidth - selectWidth - 18;
+            double left = GuiKit.Pad, inner = total - 2 * GuiKit.Pad;
+            double selWidth = inner - clearWidth - selectWidth - 2 * GuiKit.Gap - 4;
             double selHeight = Math.Max(30, Math.Max(GuiLayout.TextHeight(capi, CairoFont.WhiteDetailText(), Lang.Get("vintagee:contents-select"), selWidth),
                 GuiLayout.TextHeight(capi, CairoFont.WhiteDetailText(), Lang.Get("vintagee:missing-selected", new string('W', 40)), selWidth)));
-            ElementBounds selectedBounds = ElementBounds.Fixed(0, selRow + 4, selWidth, selHeight);
-            ElementBounds selectAllBounds = ElementBounds.Fixed(ListWidth - clearWidth - 8 - selectWidth, selRow, selectWidth, 30);
-            ElementBounds clearBounds = ElementBounds.Fixed(ListWidth - clearWidth, selRow, clearWidth, 30);
+            ElementBounds selectedBounds = ElementBounds.Fixed(left, selRow + 4, selWidth, selHeight);
+            ElementBounds selectAllBounds = ElementBounds.Fixed(left + inner - clearWidth - GuiKit.Gap - selectWidth, selRow, selectWidth, 30);
+            ElementBounds clearBounds = ElementBounds.Fixed(left + inner - clearWidth, selRow, clearWidth, 30);
 
-            double modeRow = selRow + selHeight + 8;
-            double w = (ListWidth - 30) / 4;
-            ElementBounds itemBounds = ElementBounds.Fixed(0, modeRow, w, 30);
-            ElementBounds fullBounds = ElementBounds.Fixed(w + 10, modeRow, w, 30);
-            ElementBounds priceBounds = ElementBounds.Fixed(2 * (w + 10), modeRow, w, 30);
-            ElementBounds defaultBounds = ElementBounds.Fixed(3 * (w + 10), modeRow, w, 30);
+            double modeRow = selRow + selHeight + GuiKit.Gap;
+            double w = (inner - 3 * GuiKit.Gap) / 4;
+            ElementBounds itemBounds = ElementBounds.Fixed(left, modeRow, w, 30);
+            ElementBounds fullBounds = ElementBounds.Fixed(left + w + GuiKit.Gap, modeRow, w, 30);
+            ElementBounds priceBounds = ElementBounds.Fixed(left + 2 * (w + GuiKit.Gap), modeRow, w, 30);
+            ElementBounds defaultBounds = ElementBounds.Fixed(left + 3 * (w + GuiKit.Gap), modeRow, w, 30);
+            ElementBounds panelBounds = ElementBounds.Fixed(0, panelTop, total, modeRow + 30 + GuiKit.Pad - panelTop);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(helpBounds, searchBounds, domainBounds, kindBounds, modeBounds, clipBounds, prevBounds, countBounds, nextBounds, closeBounds,
+            bgBounds.WithChildren(headBounds, panelBounds, searchBounds, domainBounds, kindBounds, modeBounds, clipBounds, prevBounds, countBounds, nextBounds, closeBounds,
                 selectedBounds, selectAllBounds, clearBounds, itemBounds, fullBounds, priceBounds, defaultBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
@@ -169,7 +173,11 @@ namespace VintageE
                 .AddShadedDialogBG(bgBounds)
                 .AddDialogTitleBar(Lang.Get("vintagee:contents-title"), () => TryClose())
                 .BeginChildElements(bgBounds)
-                    .AddStaticText(help, CairoFont.WhiteDetailText(), helpBounds)
+                    .AddPanel(headBounds)
+                    .AddSymbol(Sym.Known, ElementBounds.Fixed(GuiKit.Pad, top + 6, 22, 22), GuiKit.Head)
+                    .AddStaticText(all.Count.ToString("#,0"), GuiKit.Text(), ElementBounds.Fixed(GuiKit.Pad + 28, top + 7, 120, 22))
+                    .AddHelp(ElementBounds.Fixed(total - GuiKit.Pad - 20, top + 7, 20, 20), help, 460)
+                    .AddPanel(panelBounds)
                     .AddTextInput(searchBounds, OnSearch, CairoFont.WhiteSmallText(), "search")
                     .AddDropDown(domainValues, domainNames, Math.Max(0, Array.IndexOf(domainValues, domainFilter)), (c, s) => { domainFilter = c ?? "*"; Reset(); }, domainBounds, "domain")
                     .AddDropDown(kindValues, kindNames, Math.Max(0, Array.IndexOf(kindValues, kindFilter)), (c, s) => { kindFilter = c ?? "*"; Reset(); }, kindBounds, "kind")
@@ -233,7 +241,10 @@ namespace VintageE
                     if (stack != null) comps.Add(new ItemstackTextComponent(capi, stack, 32, 6, EnumFloat.Inline) { VerticalAlign = EnumVerticalAlign.Middle });
                     Entry entry = e;
                     bool picked = selected.Contains(e.Key);
-                    comps.Add(new LinkTextComponent(capi, (picked ? "[x] " : "") + e.Name + "  ", picked ? pickedFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
+                    // A picked one has a tick in a frame before its name; one whose mode was set by hand has a pin before the mode.
+                    if (picked) comps.Add(new SymbolComponent(capi, Sym.Ok, GuiKit.Good, nameFont, true) { VerticalAlign = EnumVerticalAlign.Middle });
+                    comps.Add(new LinkTextComponent(capi, e.Name + "  ", picked ? pickedFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
+                    if (e.FromConfig) comps.Add(new SymbolComponent(capi, Sym.Pin, GuiKit.Care, changedFont) { VerticalAlign = EnumVerticalAlign.Middle });
                     string kind = Lang.Get("vintagee:contents-kind-" + (e.Kind == StackDataKind.Contents ? "contents" : e.Kind == StackDataKind.Material ? "material" : "chiseled"));
                     string detail = ModeLabel(e.Mode) + (e.FromConfig ? " " + Lang.Get("vintagee:contents-setbyyou", ModeLabel(e.DefaultMode)) : " " + Lang.Get("vintagee:contents-isdefault"));
                     comps.Add(new RichTextComponent(capi, detail, e.FromConfig ? changedFont : detailFont) { VerticalAlign = EnumVerticalAlign.Middle });

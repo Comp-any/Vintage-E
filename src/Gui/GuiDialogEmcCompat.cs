@@ -39,10 +39,14 @@ namespace VintageE
 
         int Count => packet.Keys?.Length ?? 0;
 
+        /// <summary>
+        /// The new look (1.30.0): how many files are in use, waiting or off behind three symbols, and each file a card with its
+        /// state as a framed symbol, a line under its name and its one button. The explanation that stood above the list is the
+        /// help mark's hint; a file's description is its card's hint.
+        /// </summary>
         void Compose()
         {
             ClearComposers();
-            CairoFont detail = CairoFont.WhiteDetailText();
             int active = 0, notLoaded = 0, disabled = 0;
             for (int i = 0; i < Count; i++)
             {
@@ -50,120 +54,78 @@ namespace VintageE
                 else if (!string.IsNullOrEmpty(packet.MissingMods?.ElementAtOrDefault(i))) notLoaded++;
                 else active++;
             }
+            double total = ListWidth + 24;
             double top = GuiStyle.TitleBarHeight + 6;
-            string help = Lang.Get("vintagee:compat-help", Count, active, notLoaded, disabled);
-            double helpHeight = GuiLayout.TextHeight(capi, detail, help, ListWidth + 30);
-            ElementBounds helpBounds = ElementBounds.Fixed(0, top, ListWidth + 30, helpHeight);
-            double row = top + helpHeight + 8;
-
-            ElementBounds listBounds = ElementBounds.Fixed(0, row, ListWidth, ListHeight);
-            clipBounds = listBounds.ForkBoundingParent();
-            ElementBounds insetBounds = listBounds.FlatCopy().FixedGrow(6).WithFixedOffset(-3, -3);
-            ElementBounds scrollbarBounds = insetBounds.CopyOffsetedSibling(insetBounds.fixedWidth + 4).WithFixedWidth(20);
-
-            double bottom = row + ListHeight + 14;
+            ElementBounds headBounds = ElementBounds.Fixed(0, top, total, 34);
+            double row = top + 34 + GuiKit.Gap;
+            double bottom = row + ListHeight + GuiKit.GroupGap;
             string message = packet.Message ?? "";
-            CairoFont messageFont = packet.Error ? CairoFont.WhiteDetailText().WithColor(new double[] { 1, 0.45, 0.45, 1 }) : detail;
-            double messageHeight = Math.Max(24, GuiLayout.TextHeight(capi, messageFont, message, ListWidth - 100));
-            ElementBounds messageBounds = ElementBounds.Fixed(0, bottom + 4, ListWidth - 100, messageHeight);
-            ElementBounds closeBounds = ElementBounds.Fixed(ListWidth - 90, bottom, 90, 30);
+            CairoFont messageFont = GuiKit.Small(packet.Error ? GuiKit.Bad : GuiKit.Dim);
+            double messageHeight = Math.Max(24, GuiKit.Height(capi, messageFont, message, total - 110));
+            ElementBounds messageBounds = ElementBounds.Fixed(0, bottom + 4, total - 110, messageHeight);
+            ElementBounds closeBounds = ElementBounds.Fixed(total - 90, bottom, 90, 30);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(helpBounds, clipBounds, messageBounds, closeBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
-            SingleComposer = capi.Gui
+            GuiComposer c = capi.Gui
                 .CreateCompo("vintagee-compat", dialogBounds)
                 .AddShadedDialogBG(bgBounds)
                 .AddDialogTitleBar(Lang.Get("vintagee:compat-title"), () => TryClose())
                 .BeginChildElements(bgBounds)
-                    .AddStaticText(help, detail, helpBounds)
-                    .BeginClip(clipBounds)
-                        .AddInset(insetBounds, 3)
-                        .AddRichtext(Array.Empty<RichTextComponentBase>(), listBounds, "list")
-                    .EndClip()
-                    .AddVerticalScrollbar(OnScroll, scrollbarBounds, "scrollbar")
-                    .AddDynamicText(message, messageFont, messageBounds, "message")
-                    .AddSmallButton(Lang.Get("vintagee:missing-close"), () => TryClose(), closeBounds)
-                .EndChildElements()
-                .Compose();
-            Fill();
+                    .AddPanel(headBounds);
+            double x = GuiKit.Pad;
+            if (active > 0) x += c.AddCount(Sym.Ok, GuiKit.Good, active.ToString(), Lang.Get("vintagee:compat-count-active", active), x, top + 6);
+            if (notLoaded > 0) x += c.AddCount(Sym.Clock, GuiKit.Dim, notLoaded.ToString(), Lang.Get("vintagee:compat-count-waiting", notLoaded), x, top + 6);
+            if (disabled > 0) x += c.AddCount(Sym.Off, GuiKit.Care, disabled.ToString(), Lang.Get("vintagee:compat-count-disabled", disabled), x, top + 6);
+            c.AddHelp(ElementBounds.Fixed(total - GuiKit.Pad - 20, top + 7, 20, 20), Lang.Get("vintagee:compat-help", Count, active, notLoaded, disabled));
+
+            var cards = new GuiCards(c, 0, row, ListWidth, ListHeight, "scrollbar");
+            string enable = Lang.Get("vintagee:compat-enable"), disable = Lang.Get("vintagee:compat-disable");
+            double buttonWidth = Math.Max(GuiLayout.ButtonWidth(enable, 70), GuiLayout.ButtonWidth(disable, 70));
+            const double CardHeight = 48, StateWidth = 190;
+            double nameWidth = ListWidth - 46 - StateWidth - buttonWidth - 24;
+            for (int i = 0; i < Count; i++)
+            {
+                string key = packet.Keys[i];
+                string name = packet.Names?.ElementAtOrDefault(i) ?? key;
+                string mods = packet.Mods?.ElementAtOrDefault(i) ?? "";
+                string missing = packet.MissingMods?.ElementAtOrDefault(i) ?? "";
+                string desc = packet.Descriptions?.ElementAtOrDefault(i) ?? "";
+                bool off = Get(packet.Disabled, i);
+                int used = Get(packet.UsedCounts, i), rules = Get(packet.RuleCounts, i);
+                // The state: a symbol in a frame, a word or two beside the button, and the old sentence in the hint.
+                Sym symbol; double[] colour; string state, word;
+                if (off) { symbol = Sym.Off; colour = GuiKit.Care; state = word = Lang.Get("vintagee:compat-state-disabled"); }
+                else if (missing.Length > 0) { symbol = Sym.Clock; colour = GuiKit.Dim; state = Lang.Get("vintagee:compat-state-notloaded", missing); word = Lang.Get("vintagee:compat-word-waiting"); }
+                else { symbol = Sym.Ok; colour = GuiKit.Good; state = Lang.Get("vintagee:compat-state-active", used); word = Lang.Get("vintagee:compat-word-items", used); }
+                string line = Lang.Get("vintagee:compat-line", mods, rules);
+                cards.Panel(CardHeight);
+                c.AddLiveSymbol(symbol, cards.At(GuiKit.Pad, 11, 26, 26), colour, null, true);
+                c.AddDynamicText(name, GuiKit.Text(off ? GuiKit.Dim : GuiKit.Ink).WithWeight(Cairo.FontWeight.Bold), cards.At(46, 5, nameWidth, 22));
+                c.AddDynamicText(line, GuiKit.Small(GuiKit.Faint), cards.At(46, 27, nameWidth, 18));
+                c.AddDynamicText(word, GuiKit.Small(colour).WithOrientation(EnumTextOrientation.Right), cards.At(46 + nameWidth, 15, StateWidth, 20));
+                c.AddHint(name + "\n" + state + "\n" + line + (desc.Length > 0 ? "\n\n" + desc : ""), cards.At(0, 0, ListWidth - buttonWidth - 16, CardHeight), 420);
+                bool nowOff = off;
+                c.AddSmallButton(off ? enable : disable, () => { Switch(key, !nowOff); return true; }, cards.At(ListWidth - buttonWidth - 8, 10, buttonWidth, 28), EnumButtonStyle.Small);
+                cards.Next(CardHeight);
+            }
+            if (Count == 0) c.AddDynamicText(Lang.Get("vintagee:compat-none"), GuiKit.Text(), cards.At(4, 4, ListWidth - 8, 40));
+            cards.End();
+            c.AddDynamicText(message, messageFont, messageBounds, "message")
+             .AddSmallButton(Lang.Get("vintagee:missing-close"), () => TryClose(), closeBounds);
+            SingleComposer = c.EndChildElements().Compose();
+            cards.Composed(SingleComposer);
         }
 
         static bool Get(bool[] arr, int i) => arr != null && i < arr.Length && arr[i];
         static int Get(int[] arr, int i) => arr != null && i < arr.Length ? arr[i] : 0;
 
-        void Fill()
-        {
-            try
-            {
-                var comps = new List<RichTextComponentBase>();
-                CairoFont nameFont = CairoFont.WhiteSmallText().WithWeight(Cairo.FontWeight.Bold);
-                CairoFont offFont = CairoFont.WhiteSmallText().WithWeight(Cairo.FontWeight.Bold).WithColor(new double[] { 0.6, 0.6, 0.6, 1 });
-                CairoFont activeFont = CairoFont.WhiteDetailText().WithColor(new double[] { 0.55, 1, 0.55, 1 });
-                CairoFont idleFont = CairoFont.WhiteDetailText().WithColor(new double[] { 0.7, 0.7, 0.7, 1 });
-                CairoFont disabledFont = CairoFont.WhiteDetailText().WithColor(new double[] { 1, 0.85, 0.45, 1 });
-                CairoFont linkFont = CairoFont.WhiteSmallText().WithColor(new double[] { 0.6, 0.8, 1, 1 });
-                CairoFont descFont = CairoFont.WhiteDetailText().WithColor(new double[] { 0.75, 0.75, 0.75, 1 });
-                for (int i = 0; i < Count; i++)
-                {
-                    string key = packet.Keys[i];
-                    string name = packet.Names?.ElementAtOrDefault(i) ?? key;
-                    string mods = packet.Mods?.ElementAtOrDefault(i) ?? "";
-                    string missing = packet.MissingMods?.ElementAtOrDefault(i) ?? "";
-                    bool disabled = Get(packet.Disabled, i);
-                    int used = Get(packet.UsedCounts, i), rules = Get(packet.RuleCounts, i);
-                    string state;
-                    CairoFont stateFont;
-                    if (disabled) { state = Lang.Get("vintagee:compat-state-disabled"); stateFont = disabledFont; }
-                    else if (missing.Length > 0) { state = Lang.Get("vintagee:compat-state-notloaded", missing); stateFont = idleFont; }
-                    else { state = Lang.Get("vintagee:compat-state-active", used); stateFont = activeFont; }
-
-                    comps.Add(new RichTextComponent(capi, (disabled ? Glyphs.Mark('○') + " " : missing.Length > 0 ? "· " : Glyphs.Mark('●') + " ") + name + "  ", disabled ? offFont : nameFont));
-                    comps.Add(new RichTextComponent(capi, state + "  ", stateFont));
-                    string action = Lang.Get(disabled ? "vintagee:compat-enable" : "vintagee:compat-disable");
-                    bool nowDisabled = disabled;
-                    GuiLayout.AddLink(capi, comps, action, linkFont, () => Switch(key, !nowDisabled));
-                    comps.Add(new RichTextComponent(capi, "\n" + Lang.Get("vintagee:compat-line", mods, rules) + "\n", descFont));
-                    string desc = packet.Descriptions?.ElementAtOrDefault(i) ?? "";
-                    if (desc.Length > 0) comps.Add(new RichTextComponent(capi, desc + "\n", descFont));
-                    comps.Add(new RichTextComponent(capi, "\n", descFont));
-                }
-                if (Count == 0) comps.Add(new RichTextComponent(capi, Lang.Get("vintagee:compat-none"), CairoFont.WhiteSmallText()));
-
-                GuiElementRichtext list = SingleComposer.GetRichtext("list");
-                if (list == null) return;
-                list.SetNewText(comps.ToArray());
-                list.Bounds.CalcWorldBounds();
-                GuiElementScrollbar bar = SingleComposer.GetScrollbar("scrollbar");
-                if (bar != null)
-                {
-                    bar.Bounds.CalcWorldBounds();
-                    bar.SetHeights((float)ListHeight, (float)Math.Max(ListHeight, list.Bounds.fixedHeight));
-                    bar.CurrentYPosition = 0;
-                }
-                list.Bounds.fixedY = 0;
-                list.Bounds.CalcWorldBounds();
-            }
-            catch (Exception ex)
-            {
-                capi.Logger.Error("Vintage-E: could not fill the compatibility list: {0}", ex);
-            }
-        }
-
         void Switch(string key, bool disabled)
         {
             SingleComposer?.GetDynamicText("message")?.SetNewText(Lang.Get("vintagee:compat-working"));
             onSet?.Invoke(key, disabled);
-        }
-
-        void OnScroll(float value)
-        {
-            GuiElementRichtext list = SingleComposer?.GetRichtext("list");
-            if (list == null) return;
-            list.Bounds.fixedY = -value;
-            list.Bounds.CalcWorldBounds();
         }
     }
 }

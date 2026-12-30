@@ -175,99 +175,73 @@ namespace VintageE
                     ? Lang.Get("vintagee:missing-summary-none", packet.CreativeTotal, packet.Version)
                     : Lang.Get("vintagee:missing-summary", mainCount, packet.CreativeTotal, packet.ValueCount, packet.Version)
             };
+            // The new look (1.30.0). 1. The head: how much is in this list as a bar or a count (the sentence is its hint), and
+            // the switch for the second list at its right.
             double y = top;
-            double summaryHeight = GuiLayout.TextHeight(capi, detail, summary, Width);
-            ElementBounds summaryBounds = ElementBounds.Fixed(0, y, Width, summaryHeight);
-            y += summaryHeight + 6;
+            ElementBounds headBounds = ElementBounds.Fixed(0, y, Width, 38);
+            ElementBounds showSwitchBounds = ElementBounds.Fixed(Width - 216, y + 4, 30, 30);
+            ElementBounds showLabelBounds = ElementBounds.Fixed(Width - 180, y + 10, 172, 22);
+            double headRoom = Width - 2 * GuiKit.Pad - (canShowOther ? 222 : 0);
+            y += 38 + GuiKit.Gap;
 
-            // 2. The second list's switch, on its own row.
-            ElementBounds showSwitchBounds = null, showLabelBounds = null;
-            if (canShowOther)
-            {
-                showSwitchBounds = ElementBounds.Fixed(0, y, 30, 30);
-                showLabelBounds = ElementBounds.Fixed(38, y + 5, Width - 38, 24);
-                y += 36;
-            }
-
-            // 3. Filters.
+            // 2. Filters.
             ElementBounds searchBounds = ElementBounds.Fixed(0, y, 230, 30);
-            ElementBounds domainBounds = ElementBounds.Fixed(240, y, 180, 30);
-            ElementBounds typeBounds = ElementBounds.Fixed(430, y, Width - 430, 30);
-            y += 42;
+            ElementBounds domainBounds = ElementBounds.Fixed(236, y, 184, 30);
+            ElementBounds typeBounds = ElementBounds.Fixed(426, y, Width - 426, 30);
+            y += 30 + GuiKit.Gap + 2;
 
-            // 4. The list.
+            // 3. The list.
             ElementBounds listBounds = ElementBounds.Fixed(0, y, ListWidth, ListHeight);
             clipBounds = listBounds.ForkBoundingParent();
             ElementBounds insetBounds = listBounds.FlatCopy().FixedGrow(6).WithFixedOffset(-3, -3);
             ElementBounds scrollbarBounds = insetBounds.CopyOffsetedSibling(insetBounds.fixedWidth + 4).WithFixedWidth(20);
-            y += ListHeight + 14;
+            y += ListHeight + GuiKit.Gap + 6;
 
-            // 5. Paging, copy and close.
+            // 4. Paging, copy and close.
             ElementBounds prevBounds = ElementBounds.Fixed(0, y, 36, 30);
             ElementBounds countBounds = ElementBounds.Fixed(42, y + 6, Width - 42 - 36 - 236 - 8, 24);
             ElementBounds nextBounds = ElementBounds.Fixed(Width - 236 - 44, y, 36, 30);
             ElementBounds copyBounds = ElementBounds.Fixed(Width - 230, y, 130, 30);
             ElementBounds closeBounds = ElementBounds.Fixed(Width - 90, y, 90, 30);
-            y += 40;
+            y += 30 + GuiKit.GroupGap;
 
-            // Rows with a text on the left and buttons on the right: the text gets the room left of the buttons and the
-            // row is as tall as that text needs.
-            double textWidth = Width - ButtonWidth - 12;
-            double RowHeight(params string[] texts) => Math.Max(30, texts.Max(t => GuiLayout.TextHeight(capi, detail, t, textWidth)));
-
-            // 6. Selection status / select shown / clear.
+            // 5. What is done with the picked ones, on a panel: what is picked, the value to give, the list buttons. And
+            // under them the buttons for a whole mod; the sentences that stood beside those are their hints.
+            double inner = Width - 2 * GuiKit.Pad, left = GuiKit.Pad;
+            double panelTop = y;
+            y += GuiKit.Pad - 2;
             double clearWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-clearselection"), 120), selectWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-selectshown"), 104);
-            double selWidth = Math.Min(textWidth, Width - clearWidth - selectWidth - 18);
+            double selWidth = inner - clearWidth - selectWidth - 2 * GuiKit.Gap - 4;
             double selHeight = Math.Max(30, new[] { Lang.Get("vintagee:missing-select"), Lang.Get("vintagee:missing-selected", new string('W', 40)) }.Max(t => GuiLayout.TextHeight(capi, detail, t, selWidth)));
-            ElementBounds selectedBounds = ElementBounds.Fixed(0, y + 4, selWidth, selHeight);
-            ElementBounds selectAllBounds = ElementBounds.Fixed(Width - clearWidth - 8 - selectWidth, y, selectWidth, 30);
-            ElementBounds clearBounds = ElementBounds.Fixed(Width - clearWidth, y, clearWidth, 30);
-            y += selHeight + 8;
+            ElementBounds selectedBounds = ElementBounds.Fixed(left, y + 4, selWidth, selHeight);
+            ElementBounds selectAllBounds = ElementBounds.Fixed(left + inner - clearWidth - GuiKit.Gap - selectWidth, y, selectWidth, 30);
+            ElementBounds clearBounds = ElementBounds.Fixed(left + inner - clearWidth, y, clearWidth, 30);
+            y += selHeight + GuiKit.Gap;
 
-            // 7. Value / set value / (missing window) gray-list it / the window's own list button.
-            ElementBounds valueBounds = ElementBounds.Fixed(0, y, 110, 30);
-            ElementBounds setBounds = ElementBounds.Fixed(116, y, 92, 30);
-            ElementBounds grayBounds = ElementBounds.Fixed(214, y, Width - ButtonWidth - 214 - 8, 30);
-            ElementBounds listButtonBounds = ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30);
             bool grayButton = Kind == EmcListKind.Missing && onGray != null;
-            y += 38;
+            double third = (inner - 2 * GuiKit.Gap) / 3;
+            ElementBounds valueBounds = ElementBounds.Fixed(left, y, 100, 30);
+            ElementBounds setBounds = ElementBounds.Fixed(left + 100 + GuiKit.Gap, y, third - 100 - GuiKit.Gap, 30);
+            // The two buttons at the right are as wide as the longer of their labels needs (they differ by the kind of list).
+            double wide = Math.Max(third, Math.Max(
+                GuiLayout.ButtonWidth(L("vintagee:missing-blacklist", "vintagee:missing-unblacklist", "vintagee:notransmute-remove", "vintagee:gray-remove"), third),
+                GuiLayout.ButtonWidth(L("vintagee:missing-blacklistmod", "vintagee:missing-unblacklistmod", "vintagee:notransmute-removemod", "vintagee:gray-removemod"), third)));
+            double middle = Math.Min(third, inner - wide - third - 2 * GuiKit.Gap);
+            ElementBounds grayBounds = ElementBounds.Fixed(left + inner - wide - GuiKit.Gap - middle, y, middle, 30);
+            ElementBounds listButtonBounds = ElementBounds.Fixed(left + inner - wide, y, wide, 30);
+            y += 30 + GuiKit.Gap;
 
-            // 8. The second list's button, while it's shown.
             bool otherRow = canShowOther && ShowOther;
-            string otherHint = L("vintagee:missing-unblacklisthint", "vintagee:blacklist-blacklisthint", "vintagee:notransmute-addhint", "vintagee:gray-addhint");
-            ElementBounds otherHintBounds = null, otherButtonBounds = null;
-            if (otherRow)
-            {
-                double h = RowHeight(otherHint);
-                otherHintBounds = ElementBounds.Fixed(0, y + 4, textWidth, h);
-                otherButtonBounds = ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30);
-                y += h + 8;
-            }
-
-            // 9. Whole mod.
-            double modHeight = RowHeight(Lang.Get("vintagee:missing-modhint-pick"), Lang.Get("vintagee:missing-modhint", new string('w', 24)));
-            ElementBounds modHintBounds = ElementBounds.Fixed(0, y + 4, textWidth, modHeight);
-            ElementBounds modButtonBounds = ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30);
-            y += modHeight + 8;
-
-            // 10. (Missing window) only the picked mod's missing ones, by their own codes: what has a value keeps it.
             bool modMissingRow = Kind == EmcListKind.Missing;
-            ElementBounds modMissingHintBounds = null, modMissingButtonBounds = null;
-            if (modMissingRow)
-            {
-                double h = RowHeight(Lang.Get("vintagee:missing-modmissinghint", 999, new string('w', 24)));
-                modMissingHintBounds = ElementBounds.Fixed(0, y + 4, textWidth, h);
-                modMissingButtonBounds = ElementBounds.Fixed(Width - ButtonWidth, y, ButtonWidth, 30);
-            }
+            string otherHint = L("vintagee:missing-unblacklisthint", "vintagee:blacklist-blacklisthint", "vintagee:notransmute-addhint", "vintagee:gray-addhint");
+            ElementBounds otherButtonBounds = ElementBounds.Fixed(left, y, modMissingRow ? third : Math.Min(inner - wide - GuiKit.Gap, GuiLayout.ButtonWidth(L("vintagee:missing-unblacklist", "vintagee:missing-blacklist", "vintagee:notransmute-add", "vintagee:gray-add"), third)), 30);
+            ElementBounds modMissingButtonBounds = ElementBounds.Fixed(left + inner - wide - GuiKit.Gap - middle, y, middle, 30);
+            ElementBounds modButtonBounds = ElementBounds.Fixed(left + inner - wide, y, wide, 30);
+            y += 30 + GuiKit.Pad;
+            ElementBounds panelBounds = ElementBounds.Fixed(0, panelTop, Width, y - panelTop);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(summaryBounds, searchBounds, domainBounds, typeBounds, clipBounds, prevBounds, countBounds, nextBounds, copyBounds, closeBounds,
-                selectedBounds, selectAllBounds, clearBounds, valueBounds, setBounds, listButtonBounds, modButtonBounds, modHintBounds);
-            if (canShowOther) bgBounds.WithChildren(showSwitchBounds, showLabelBounds);
-            if (otherRow) bgBounds.WithChildren(otherHintBounds, otherButtonBounds);
-            if (grayButton) bgBounds.WithChildren(grayBounds);
-            if (modMissingRow) bgBounds.WithChildren(modMissingHintBounds, modMissingButtonBounds);
 
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
@@ -300,8 +274,21 @@ namespace VintageE
                 .AddShadedDialogBG(bgBounds)
                 .AddDialogTitleBar(L("vintagee:missing-title", "vintagee:blacklist-title", "vintagee:notransmute-title", "vintagee:gray-title"), () => TryClose())
                 .BeginChildElements(bgBounds)
-                    .AddStaticText(summary, detail, summaryBounds)
-                    .AddTextInput(searchBounds, OnSearch, CairoFont.WhiteSmallText(), "search")
+                    .AddPanel(headBounds);
+            if (Kind == EmcListKind.Missing && packet.CreativeTotal > 0)
+            {
+                // How much of the creative inventory has a value: a bar, with how many don't on it.
+                double part = 1 - Math.Min(1.0, (double)mainCount / packet.CreativeTotal);
+                composer.AddBar(ElementBounds.Fixed(GuiKit.Pad, top + 8, headRoom, 22), part, GuiKit.ByPart(part),
+                    mainCount == 0 ? "" : Lang.Get("vintagee:missing-bar", mainCount.ToString("#,0")), summary);
+            }
+            else if (mainCount > 0)
+            {
+                Sym symbol = Kind == EmcListKind.Blacklist ? Sym.No : Kind == EmcListKind.GrayList ? Sym.Gray : Kind == EmcListKind.NoTransmute ? Sym.Lock : Sym.Warn;
+                composer.AddCount(symbol, Kind == EmcListKind.Blacklist ? GuiKit.Bad : GuiKit.Care, mainCount.ToString("#,0"), summary, GuiKit.Pad, top + 8);
+            }
+            else composer.AddHelp(ElementBounds.Fixed(GuiKit.Pad, top + 9, 20, 20), summary);
+            composer.AddTextInput(searchBounds, OnSearch, CairoFont.WhiteSmallText(), "search")
                     .AddDropDown(domainValues, domainNames, Math.Max(0, Array.IndexOf(domainValues, domainFilter)), OnDomain, domainBounds, "domain")
                     .AddDropDown(typeValues, typeNames, Math.Max(0, Array.IndexOf(typeValues, typeFilter)), OnType, typeBounds, "type")
                     .BeginClip(clipBounds)
@@ -314,29 +301,30 @@ namespace VintageE
                     .AddSmallButton(">", OnNext, nextBounds)
                     .AddSmallButton(Lang.Get("vintagee:missing-copy"), OnCopy, copyBounds)
                     .AddSmallButton(Lang.Get("vintagee:missing-close"), () => TryClose(), closeBounds)
+                    .AddPanel(panelBounds)
                     .AddDynamicText("", detail, selectedBounds, "selected")
                     .AddSmallButton(Lang.Get("vintagee:missing-selectshown"), OnSelectShown, selectAllBounds)
                     .AddSmallButton(Lang.Get("vintagee:missing-clearselection"), OnClearSelection, clearBounds)
                     .AddTextInput(valueBounds, null, CairoFont.WhiteSmallText(), "value")
                     .AddSmallButton(Lang.Get("vintagee:missing-set"), OnSet, setBounds)
                     .AddSmallButton(listButton, OnListButton, listButtonBounds)
-                    .AddDynamicText("", detail, modHintBounds, "modhint")
-                    .AddSmallButton(modButton, OnModButton, modButtonBounds);
+                    .AddSmallButton(modButton, OnModButton, modButtonBounds)
+                    .AddAutoSizeHoverText("", detail, 360, modButtonBounds.FlatCopy(), "modhint");
             if (grayButton) composer.AddSmallButton(Lang.Get("vintagee:gray-add"), OnGrayButton, grayBounds);
             if (modMissingRow)
             {
-                composer.AddDynamicText("", detail, modMissingHintBounds, "modmissinghint")
-                        .AddSmallButton(Lang.Get("vintagee:missing-blacklistmodmissing"), OnModMissingButton, modMissingButtonBounds);
+                composer.AddSmallButton(Lang.Get("vintagee:missing-blacklistmodmissing"), OnModMissingButton, modMissingButtonBounds)
+                        .AddAutoSizeHoverText("", detail, 360, modMissingButtonBounds.FlatCopy(), "modmissinghint");
             }
             if (canShowOther)
             {
                 composer.AddSwitch(OnToggleOther, showSwitchBounds, "showother", 26)
-                        .AddStaticText(showLabel, detail, showLabelBounds);
+                        .AddStaticText(showLabel, GuiKit.Small(GuiKit.Ink), showLabelBounds);
             }
             if (otherRow)
             {
-                composer.AddStaticText(otherHint, detail, otherHintBounds)
-                        .AddSmallButton(otherButton, OnOtherButton, otherButtonBounds);
+                composer.AddSmallButton(otherButton, OnOtherButton, otherButtonBounds)
+                        .AddHint(otherHint, otherButtonBounds.FlatCopy(), 360);
             }
             SingleComposer = composer.EndChildElements().Compose();
             SingleComposer.GetSwitch("showother")?.SetValue(Kind == EmcListKind.Blacklist ? hideMissing : Kind == EmcListKind.GrayList ? hideMissingGray : ShowOther);
@@ -387,7 +375,9 @@ namespace VintageE
                     if (stack != null) comps.Add(new ItemstackTextComponent(capi, stack, 32, 6, EnumFloat.Inline, OpenHandbook) { VerticalAlign = EnumVerticalAlign.Middle });
                     Entry entry = e;
                     bool picked = selected.Contains(e.Key);
-                    comps.Add(new LinkTextComponent(capi, (picked ? "[x] " : "") + e.Name + "  ", picked ? pickedFont : e.Other ? otherFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
+                    // A picked one has a tick in a frame before its name (drawn: the font may have no tick).
+                    if (picked) comps.Add(new SymbolComponent(capi, Sym.Ok, GuiKit.Good, nameFont, true) { VerticalAlign = EnumVerticalAlign.Middle });
+                    comps.Add(new LinkTextComponent(capi, e.Name + "  ", picked ? pickedFont : e.Other ? otherFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
                     if (e.Other) comps.Add(new RichTextComponent(capi, otherTag, otherFont) { VerticalAlign = EnumVerticalAlign.Middle });
                     comps.Add(new RichTextComponent(capi, (e.IsBlock ? "block:" : "item:") + e.Code + "\n", codeFont) { VerticalAlign = EnumVerticalAlign.Middle });
                     if (!string.IsNullOrEmpty(e.Why)) comps.Add(new RichTextComponent(capi, "      " + e.Why + "\n", whyFont));
@@ -446,10 +436,10 @@ namespace VintageE
                 if (hidden > 0) text += " " + Lang.Get("vintagee:missing-selectedhidden", hidden);
             }
             SingleComposer.GetDynamicText("selected")?.SetNewText(text);
-            SingleComposer.GetDynamicText("modhint")?.SetNewText(domainFilter == "*"
+            SingleComposer.GetHoverText("modhint")?.SetNewText(domainFilter == "*"
                 ? Lang.Get("vintagee:missing-modhint-pick")
                 : Lang.Get("vintagee:missing-modhint", domainFilter));
-            SingleComposer.GetDynamicText("modmissinghint")?.SetNewText(domainFilter == "*"
+            SingleComposer.GetHoverText("modmissinghint")?.SetNewText(domainFilter == "*"
                 ? Lang.Get("vintagee:missing-modmissinghint-pick")
                 : Lang.Get("vintagee:missing-modmissinghint", all.Count(e => !e.Other && e.Domain == domainFilter), domainFilter));
         }

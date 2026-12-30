@@ -214,6 +214,20 @@ namespace VintageE
             return c.AddHint(hint, bounds);
         }
 
+        /// <summary>
+        /// A count: its symbol and the number, with the words as the hint. Gives how much room it took, so the next one can
+        /// follow it. (Leave out a count of nothing: "0 disabled" tells nobody anything.)
+        /// </summary>
+        public static double AddCount(this GuiComposer c, Sym symbol, double[] colour, string number, string hint, double x, double y, double[] ink = null)
+        {
+            CairoFont font = Text(ink);
+            double width = Math.Ceiling(Width(font, number)) + 4;
+            c.AddSymbol(symbol, ElementBounds.Fixed(x, y, 22, 22), colour);
+            c.AddStaticText(number, font, ElementBounds.Fixed(x + 28, y + 1, width, 22));
+            c.AddHint(hint, ElementBounds.Fixed(x, y - 2, 28 + width, 26));
+            return 28 + width + GroupGap;
+        }
+
         /// <summary>A question mark in a ring: the explanation that used to stand in the window is its hint.</summary>
         public static GuiComposer AddHelp(this GuiComposer c, ElementBounds bounds, string text, int width = 420) =>
             c.AddStaticCustomDraw(bounds, (ctx, surface, b) => DrawSymbol(ctx, Sym.Help, b.drawX, b.drawY, Math.Min(b.InnerWidth, b.InnerHeight), Dim)).AddHint(text, bounds, width);
@@ -298,6 +312,89 @@ namespace VintageE
         {
             panel.fixedHeight = Y - GuiKit.Gap + GuiKit.Pad - Top;
             return Top + panel.fixedHeight + GuiKit.GroupGap;
+        }
+    }
+
+    /// <summary>
+    /// A list of cards that scrolls. Everything on a card has to be a thing that is drawn each frame (AddDynamicText,
+    /// AddLivePanel, AddLiveSymbol, buttons, hints): what is drawn "static" is baked into the window's background and stays
+    /// where it is when the list moves. Make it, add the cards with <see cref="At"/> and <see cref="Next"/>, call
+    /// <see cref="End"/>, and after Compose() call <see cref="Composed"/>.
+    /// </summary>
+    public sealed class GuiCards
+    {
+        readonly GuiComposer c;
+        readonly ElementBounds box;
+        readonly double x, y, height;
+        readonly string scrollKey;
+        public readonly double Width;
+        /// <summary>The top of the card that is being added, inside the list.</summary>
+        public double Y;
+
+        public GuiCards(GuiComposer c, double x, double y, double width, double height, string scrollKey)
+        {
+            this.c = c; this.x = x; this.y = y; this.height = height; this.scrollKey = scrollKey; Width = width;
+            ElementBounds clip = ElementBounds.Fixed(x, y, width, height);
+            box = ElementBounds.Fixed(0, 0, width, 10);
+            c.BeginClip(clip).BeginChildElements(box);
+        }
+
+        /// <summary>A place on the card being added.</summary>
+        public ElementBounds At(double left, double top, double width, double height) => ElementBounds.Fixed(left, Y + top, width, height);
+
+        /// <summary>The card's own panel, as wide as the list.</summary>
+        public GuiCards Panel(double cardHeight, double[] edge = null)
+        {
+            c.AddLivePanel(At(0, 0, Width, cardHeight), edge);
+            return this;
+        }
+
+        public void Next(double cardHeight) => Y += cardHeight + GuiKit.Gap;
+
+        public void End()
+        {
+            box.fixedHeight = Math.Max(height, Y);
+            c.EndChildElements().EndClip()
+             .AddVerticalScrollbar(value => { box.fixedY = -value; box.CalcWorldBounds(); }, ElementBounds.Fixed(x + Width + 4, y, 20, height), scrollKey);
+        }
+
+        /// <summary>After Compose(): tells the scrollbar how long the list is.</summary>
+        public void Composed(GuiComposer composed) => composed.GetScrollbar(scrollKey)?.SetHeights((float)height, (float)box.fixedHeight);
+    }
+
+    /// <summary>
+    /// A drawn symbol in running text (a list of links, say). It takes the room of a letter of the font it stands in, so a
+    /// list can mark a row without a character the player's font may not have.
+    /// </summary>
+    public class SymbolComponent : RichTextComponentBase
+    {
+        readonly Sym symbol;
+        readonly double[] colour;
+        readonly bool framed;
+        readonly double size;
+        /// <summary>Moves the symbol down (unscaled pixels), to stand level with the words beside it.</summary>
+        public double OffY;
+
+        public SymbolComponent(ICoreClientAPI capi, Sym symbol, double[] colour, CairoFont font, bool framed = false, double grow = 1.1) : base(capi)
+        {
+            this.symbol = symbol; this.colour = colour; this.framed = framed;
+            size = GuiElement.scaled(font.UnscaledFontsize * grow);
+            PaddingRight = 5;
+            BoundsPerLine = new[] { new LineRectangled(0, 0, size + GuiElement.scaled(PaddingRight), size) };
+        }
+
+        public override void ComposeElements(Context ctx, ImageSurface surface) =>
+            GuiKit.DrawSymbol(ctx, symbol, BoundsPerLine[0].X, BoundsPerLine[0].Y + GuiElement.scaled(OffY), size, colour, framed);
+
+        public override EnumCalcBoundsResult CalcBounds(TextFlowPath[] flowPath, double currentLineHeight, double offsetX, double lineY, out double nextOffsetX)
+        {
+            TextFlowPath section = GetCurrentFlowPathSection(flowPath, lineY);
+            offsetX += GuiElement.scaled(PaddingLeft);
+            bool wrap = offsetX + BoundsPerLine[0].Width > section.X2;
+            BoundsPerLine[0].X = wrap ? 0 : offsetX;
+            BoundsPerLine[0].Y = lineY + (wrap ? currentLineHeight : 0);
+            nextOffsetX = (wrap ? 0 : offsetX) + BoundsPerLine[0].Width;
+            return wrap ? EnumCalcBoundsResult.Nextline : EnumCalcBoundsResult.Continue;
         }
     }
 }

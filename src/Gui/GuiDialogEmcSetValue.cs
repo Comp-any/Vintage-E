@@ -44,80 +44,72 @@ namespace VintageE
 
         bool FromFiles(string what) => state.FromFiles != null && state.FromFiles.Contains(what);
 
+        /// <summary>
+        /// The new look (1.30.0): what the thing is worth now behind a symbol, the value to type, and the three lists as
+        /// switches with a word or two. The sentences that stood by them are their hints; the paragraph under them is the help
+        /// mark's; a list that a value file decides has a lock that says so.
+        /// </summary>
         void Compose()
         {
-            CairoFont detail = CairoFont.WhiteDetailText();
-            CairoFont label = CairoFont.WhiteSmallText();
-            CairoFont grey = CairoFont.WhiteDetailText().WithColor(new double[] { 0.75, 0.75, 0.75, 1 });
+            string T(string key) => Lang.Get("vintagee:" + key);
             string name;
             try { name = stack.GetName(); } catch { name = stack.Collectible?.Code?.ToShortString() ?? "?"; }
             string code = (stack.Class == EnumItemClass.Block ? "block:" : "item:") + stack.Collectible.Code;
-            string now = state.Free ? Lang.Get("vintagee:setvalue-nowfree")
-                : state.Blacklisted ? Lang.Get("vintagee:setvalue-nowblacklisted")
-                : state.Value > 0 ? Lang.Get(state.Pinned ? "vintagee:setvalue-nowpinned" : "vintagee:setvalue-now", EmcFormat.Format(state.Value))
-                : Lang.Get("vintagee:setvalue-none");
-            string info = name + "\n" + code + "\n" + now;
-            double textX = 60;
-            double infoHeight = Math.Max(52, GuiLayout.TextHeight(capi, detail, info, Width - textX));
-
-            ElementBounds slotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, 30, 1, 1);
-            ElementBounds infoBounds = ElementBounds.Fixed(textX, 30, Width - textX, infoHeight);
-            double y = 30 + infoHeight + 10;
-            ElementBounds labelBounds = ElementBounds.Fixed(0, y + 6, 70, 20);
-            ElementBounds valueBounds = ElementBounds.Fixed(75, y, Width - 75, 30);
-            y += 40;
-
-            // The three lists, each a switch with its label (and a note when the value files decide it).
-            (string key, string text, string note)[] rows =
-            {
-                ("blacklist", Lang.Get("vintagee:setvalue-blacklist"), null),
-                ("gray", Lang.Get("vintagee:setvalue-gray"), FromFiles("gray") ? Lang.Get("vintagee:setvalue-fromfiles") : null),
-                ("free", Lang.Get("vintagee:setvalue-free"), FromFiles("free") ? Lang.Get("vintagee:setvalue-fromfiles") : null),
-            };
-            var rowBounds = new (ElementBounds sw, ElementBounds lab)[rows.Length];
-            for (int i = 0; i < rows.Length; i++)
-            {
-                string text = rows[i].text + (rows[i].note == null ? "" : "\n" + rows[i].note);
-                double h = Math.Max(30, GuiLayout.TextHeight(capi, label, text, Width - 40));
-                rowBounds[i] = (ElementBounds.Fixed(0, y, 30, 30), ElementBounds.Fixed(40, y + 5, Width - 40, h));
-                y += h + 6;
-            }
-
-            string hint = Lang.Get("vintagee:setvalue-hint");
-            ElementBounds hintBounds = ElementBounds.Fixed(0, y, Width, GuiLayout.TextHeight(capi, grey, hint, Width));
-            y += hintBounds.fixedHeight + 6;
-            double buttonWidth = (Width - 20) / 3;
-            ElementBounds setBounds = ElementBounds.Fixed(0, y, buttonWidth, 30);
-            ElementBounds unpinBounds = ElementBounds.Fixed(buttonWidth + 10, y, buttonWidth, 30);
-            ElementBounds cancelBounds = ElementBounds.Fixed(2 * (buttonWidth + 10), y, buttonWidth, 30);
-            ElementBounds explainBounds = ElementBounds.Fixed(0, y + 40, Width, 30);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(slotBounds, infoBounds, labelBounds, valueBounds, hintBounds, setBounds, unpinBounds, cancelBounds);
-            if (onExplain != null) bgBounds.WithChildren(explainBounds);
-            foreach (var (sw, lab) in rowBounds) bgBounds.WithChildren(sw, lab);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
-
             GuiComposer c = capi.Gui
                 .CreateCompo("vintagee-setvalue", dialogBounds)
                 .AddShadedDialogBG(bgBounds)
-                .AddDialogTitleBar(Lang.Get("vintagee:setvalue-title"), () => TryClose())
-                .BeginChildElements(bgBounds)
-                    .AddItemSlotGrid(iconInventory, _ => { }, 1, slotBounds, "icon")
-                    .AddStaticText(info, detail, infoBounds)
-                    .AddStaticText(Lang.Get("vintagee:setvalue-label"), detail, labelBounds)
-                    .AddTextInput(valueBounds, null, CairoFont.WhiteSmallText(), "value");
-            for (int i = 0; i < rows.Length; i++)
+                .AddDialogTitleBar(T("setvalue-title"), () => TryClose())
+                .BeginChildElements(bgBounds);
+
+            // The thing: its picture, its name, its code.
+            double top = GuiStyle.TitleBarHeight + 6;
+            const double TextX = 60;
+            double nameHeight = Math.Max(20, GuiKit.Height(capi, GuiKit.Text(), name, Width - TextX));
+            double codeHeight = Math.Max(16, GuiKit.Height(capi, GuiKit.Small(GuiKit.Faint), code, Width - TextX));
+            c.AddItemSlotGrid(iconInventory, _ => { }, 1, ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, top, 1, 1), "icon")
+             .AddStaticText(name, GuiKit.Text(), ElementBounds.Fixed(TextX, top + 2, Width - TextX, nameHeight))
+             .AddStaticText(code, GuiKit.Small(GuiKit.Faint), ElementBounds.Fixed(TextX, top + 4 + nameHeight, Width - TextX, codeHeight));
+            double y = top + Math.Max(52, nameHeight + codeHeight + 8) + GuiKit.Gap;
+
+            // What it is worth now, and the value to give it.
+            var value = new GuiGroup(capi, c, 0, y, Width) { LabelWidth = 70 };
+            ElementBounds nowRow = value.Row(24);
+            Sym symbol; double[] colour; string words, sentence;
+            if (state.Free) { symbol = Sym.Free; colour = GuiKit.Care; words = T("setvalue-isfree-word"); sentence = T("setvalue-nowfree"); }
+            else if (state.Blacklisted) { symbol = Sym.No; colour = GuiKit.Bad; words = T("setvalue-isblacklisted-word"); sentence = T("setvalue-nowblacklisted"); }
+            else if (state.Value > 0) { symbol = Sym.Emc; colour = GuiKit.Head; words = EmcFormat.Format(state.Value); sentence = Lang.Get(state.Pinned ? "vintagee:setvalue-nowpinned" : "vintagee:setvalue-now", words); }
+            else { symbol = Sym.Emc; colour = GuiKit.Faint; words = T("setvalue-none"); sentence = words; }
+            double wordsWidth = Math.Min(nowRow.fixedWidth - 60, GuiKit.Width(GuiKit.Text(), words) + 6);
+            c.AddSymbol(symbol, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, 22, 22), colour)
+             .AddStaticText(words, GuiKit.Text(), ElementBounds.Fixed(nowRow.fixedX + 30, nowRow.fixedY + 1, wordsWidth, 22))
+             .AddHint(sentence, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, 30 + wordsWidth, 24));
+            if (state.Pinned && !state.Free && !state.Blacklisted && state.Value > 0)
+                c.AddSymbol(Sym.Pin, ElementBounds.Fixed(nowRow.fixedX + 34 + wordsWidth, nowRow.fixedY + 2, 18, 18), GuiKit.Care, sentence);
+            ElementBounds input = value.Labelled(T("setvalue-label"));
+            c.AddTextInput(input.WithFixedWidth(input.fixedWidth - 28), null, GuiKit.Text(), "value")
+             .AddHelp(ElementBounds.Fixed(value.X + value.Width - GuiKit.Pad - 20, input.fixedY + 5, 20, 20), T("setvalue-hint"));
+            y = value.End();
+
+            // The three lists. Where a value file decides one, a lock at the row's end says so.
+            var lists = new GuiGroup(capi, c, 0, y, Width);
+            (string key, bool fromFiles)[] rows = { ("blacklist", false), ("gray", FromFiles("gray")), ("free", FromFiles("free")) };
+            foreach (var (key, fromFiles) in rows)
             {
-                c.AddSwitch(_ => { }, rowBounds[i].sw, rows[i].key)
-                 .AddStaticText(rows[i].text + (rows[i].note == null ? "" : "\n" + rows[i].note), label, rowBounds[i].lab);
+                double rowY = lists.Y;
+                lists.Switch(T("setvalue-" + key + "-short"), T("setvalue-" + key) + (fromFiles ? "\n" + T("setvalue-fromfiles") : ""), _ => { }, key);
+                if (fromFiles) c.AddSymbol(Sym.Lock, ElementBounds.Fixed(lists.X + lists.Width - GuiKit.Pad - 20, rowY + 5, 20, 20), GuiKit.Care, T("setvalue-fromfiles"));
             }
-            c.AddStaticText(hint, grey, hintBounds)
-             .AddSmallButton(Lang.Get("vintagee:setvalue-save"), OnSave, setBounds)
-             .AddSmallButton(Lang.Get("vintagee:setvalue-unpin"), OnUnpin, unpinBounds)
-             .AddSmallButton(Lang.Get("vintagee:setvalue-cancel"), () => TryClose(), cancelBounds);
-            if (onExplain != null) c.AddSmallButton(Lang.Get("vintagee:setvalue-explain"), () => { onExplain(); TryClose(); return true; }, explainBounds);
+            y = lists.End();
+
+            double buttonWidth = (Width - 2 * GuiKit.Gap) / 3;
+            c.AddSmallButton(T("setvalue-save"), OnSave, ElementBounds.Fixed(0, y, buttonWidth, 30))
+             .AddSmallButton(T("setvalue-unpin"), OnUnpin, ElementBounds.Fixed(buttonWidth + GuiKit.Gap, y, buttonWidth, 30))
+             .AddSmallButton(T("setvalue-cancel"), () => TryClose(), ElementBounds.Fixed(2 * (buttonWidth + GuiKit.Gap), y, buttonWidth, 30));
+            if (onExplain != null) c.AddSmallButton(T("setvalue-explain"), () => { onExplain(); TryClose(); return true; }, ElementBounds.Fixed(0, y + 30 + GuiKit.Gap, Width, 30));
             SingleComposer = c.EndChildElements().Compose();
 
             initialText = !state.Blacklisted && !state.Free && state.Value > 0 ? state.Value.ToString("0.####", CultureInfo.InvariantCulture) : "";
