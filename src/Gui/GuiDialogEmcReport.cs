@@ -17,7 +17,9 @@ namespace VintageE
     public class GuiDialogEmcReport : GuiDialog
     {
         const double ListWidth = 640;
-        const double ListHeight = 400;
+        const double FullListHeight = 400;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
         /// <summary>Roughly how many lines and item icons fit on one page before it's split.</summary>
         const int PageWeight = 140;
 
@@ -73,6 +75,7 @@ namespace VintageE
 
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 233);
             ClearComposers();
             double top = GuiStyle.TitleBarHeight + 6;
             ElementBounds backBounds = ElementBounds.Fixed(0, top, 70, 30);
@@ -87,9 +90,11 @@ namespace VintageE
 
             double bottom = top + 42 + ListHeight + 14;
             ElementBounds prevBounds = ElementBounds.Fixed(0, bottom, 36, 30);
-            ElementBounds countBounds = ElementBounds.Fixed(44, bottom + 6, 150, 24);
-            ElementBounds nextBounds = ElementBounds.Fixed(200, bottom, 36, 30);
+            // The pager ends where the four buttons at the right begin (the ">" lay 6 over "Set value").
             double bw = 96;
+            double pagerEnd = ListWidth - 4 * bw - 24 - 8;
+            ElementBounds countBounds = ElementBounds.Fixed(40, bottom + 6, pagerEnd - 36 - 44, 24);
+            ElementBounds nextBounds = ElementBounds.Fixed(pagerEnd - 36, bottom, 36, 30);
             ElementBounds closeBounds = ElementBounds.Fixed(ListWidth - bw, bottom, bw, 30);
             ElementBounds copyBounds = ElementBounds.Fixed(ListWidth - 2 * bw - 8, bottom, bw, 30);
             ElementBounds handbookBounds = ElementBounds.Fixed(ListWidth - 3 * bw - 16, bottom, bw, 30);

@@ -35,7 +35,9 @@ namespace VintageE
     public class GuiDialogEmcMissing : GuiDialog
     {
         const double ListWidth = 580;
-        const double ListHeight = 320;
+        const double FullListHeight = 320;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
         const double Width = ListWidth + 26; // list + scrollbar
         const double ButtonWidth = 230;
         const int PerPage = 40; // keeps the rendered text small; page with the arrows for more
@@ -157,6 +159,7 @@ namespace VintageE
 
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 360);
             ClearComposers();
             CairoFont detail = CairoFont.WhiteDetailText();
             double top = GuiStyle.TitleBarHeight + 6;

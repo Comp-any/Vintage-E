@@ -80,7 +80,9 @@ namespace VintageE
     public class GuiDialogEmcDoctor : GuiDialog
     {
         const double Width = 740;
-        const double ListHeight = 392;
+        const double FullListHeight = 392;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
         /// <summary>The line under the buttons that says when it was checked, what the doctor is doing or what went wrong: room for two lines.</summary>
         const double StatusHeight = 38;
         const double Pad = 12;
@@ -244,6 +246,7 @@ namespace VintageE
 
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 252);
             ClearComposers();
             List<Entry> entries = Entries();
             int ok = entries.Count(e => e.Kind == Kind.Check && e.State == State.Ok);

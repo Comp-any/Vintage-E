@@ -20,7 +20,9 @@ namespace VintageE
     public class GuiDialogEmcContents : GuiDialog
     {
         const double ListWidth = 600;
-        const double ListHeight = 320;
+        const double FullListHeight = 320;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
         const int PerPage = 40;
 
         sealed class Entry
@@ -98,6 +100,7 @@ namespace VintageE
 
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 326);
             ClearComposers();
             double top = GuiStyle.TitleBarHeight + 6;
             // The new look (1.30.0): how many there are behind a symbol; the paragraph that stood here is the help mark's hint.

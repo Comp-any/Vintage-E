@@ -17,7 +17,9 @@ namespace VintageE
     public class GuiDialogAlchemicalBook : GuiDialog
     {
         const double Width = 520;
-        const double ListHeight = 300;
+        const double FullListHeight = 300;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
 
         static GuiDialogAlchemicalBook open;
         readonly VintageEModSystem mod;
@@ -59,14 +61,13 @@ namespace VintageE
 
         int Count => state?.Names?.Length ?? 0;
 
-        ElementBounds cards;
-
         /// <summary>
         /// The new look (1.30.0): what you have behind its symbol, and each place as a card with how far it is, what it costs
         /// (red when you don't have it) and its two buttons. The sentences that stood here are the hints.
         /// </summary>
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 297);
             ClearComposers();
             CairoFont detail = CairoFont.WhiteDetailText();
             ItemStack book = AlchemicalBooks.HeldBook(capi.World.Player)?.Itemstack;
@@ -97,8 +98,6 @@ namespace VintageE
 
             double listWidth = Width - 24;
             ElementBounds listBounds = ElementBounds.Fixed(0, row, listWidth, ListHeight);
-            ElementBounds clipBounds = listBounds.ForkBoundingParent();
-            ElementBounds scrollbarBounds = ElementBounds.Fixed(listWidth + 4, row, 20, ListHeight);
             row += ListHeight + GuiKit.GroupGap;
 
             ElementBounds backBounds = ElementBounds.Fixed(0, row, 240, 30);
@@ -111,8 +110,6 @@ namespace VintageE
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(headBounds, nameBounds, saveBounds, clipBounds, scrollbarBounds, backBounds, closeBounds, messageBounds);
-            if (storm) bgBounds.WithChildren(stormBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             string backText = Lang.Get("vintagee:abook-noback");
@@ -142,10 +139,8 @@ namespace VintageE
             c.AddTextInput(nameBounds, t => typed = t ?? "", CairoFont.WhiteSmallText(), "name")
              .AddSmallButton(Lang.Get("vintagee:abook-save"), OnSave, saveBounds, EnumButtonStyle.Normal, "save");
 
-            // The places, nearest first, each a card. They are in a box that moves when the list is scrolled.
-            cards = ElementBounds.Fixed(0, 0, listWidth, 10);
-            c.BeginClip(clipBounds).BeginChildElements(cards);
-            double y = 0;
+            // The places, nearest first, each a card.
+            var cards = new GuiCards(c, 0, listBounds.fixedY, listWidth, ListHeight, "scrollbar");
             string go = Lang.Get("vintagee:abook-go"), delete = Lang.Get("vintagee:abook-delete");
             double deleteWidth = GuiLayout.ButtonWidth(delete, 60), goWidth = GuiLayout.ButtonWidth(go, 46);
             double costLeft = listWidth - deleteWidth - goWidth - 26 - 118;
@@ -163,27 +158,24 @@ namespace VintageE
                 CairoFont nameFont = GuiKit.Text(otherDim ? GuiKit.Dim : GuiKit.Ink);
                 double nameHeight = Math.Max(20, GuiKit.Height(capi, nameFont, name, nameWidth));
                 double cardHeight = nameHeight + 30;
-                double mid = y + (cardHeight - 28) / 2;
-                ElementBounds In(ElementBounds bounds) { cards.WithChild(bounds); return bounds; }
-                c.AddLivePanel(In(ElementBounds.Fixed(0, y, listWidth, cardHeight)));
-                c.AddDynamicText(name, nameFont, In(ElementBounds.Fixed(GuiKit.Pad, y + 5, nameWidth, nameHeight)));
-                c.AddDynamicText(otherDim ? Lang.Get("vintagee:abook-otherdim") : Lang.Get("vintagee:abook-blocks", blocks), GuiKit.Small(GuiKit.Faint), In(ElementBounds.Fixed(GuiKit.Pad, y + 6 + nameHeight, nameWidth, 18)));
+                double mid = (cardHeight - 28) / 2;
+                cards.Panel(cardHeight);
+                c.AddDynamicText(name, nameFont, cards.At(GuiKit.Pad, 5, nameWidth, nameHeight));
+                c.AddDynamicText(otherDim ? Lang.Get("vintagee:abook-otherdim") : Lang.Get("vintagee:abook-blocks", blocks), GuiKit.Small(GuiKit.Faint), cards.At(GuiKit.Pad, 6 + nameHeight, nameWidth, 18));
                 if (!otherDim)
                 {
-                    c.AddLiveSymbol(Sym.Emc, In(ElementBounds.Fixed(costLeft, mid + 5, 18, 18)), tooDear ? GuiKit.Bad : GuiKit.Head);
-                    c.AddDynamicText(EmcFormat.ShortTotal(cost), GuiKit.Text(tooDear ? GuiKit.Bad : GuiKit.Ink), In(ElementBounds.Fixed(costLeft + 24, mid + 4, 94, 22)));
+                    c.AddLiveSymbol(Sym.Emc, cards.At(costLeft, mid + 5, 18, 18), tooDear ? GuiKit.Bad : GuiKit.Head);
+                    c.AddDynamicText(EmcFormat.ShortTotal(cost), GuiKit.Text(tooDear ? GuiKit.Bad : GuiKit.Ink), cards.At(costLeft + 24, mid + 4, 94, 22));
                 }
-                c.AddHint(sentence, In(ElementBounds.Fixed(0, y, costLeft + 118, cardHeight)));
+                cards.Hint(sentence, cards.At(0, 0, costLeft + 118, cardHeight));
                 string target = name;
-                if (!otherDim) c.AddSmallButton(go, () => { Ask(AlchemicalBookAction.Go, target); return true; }, In(ElementBounds.Fixed(listWidth - deleteWidth - goWidth - 16, mid, goWidth, 28)), EnumButtonStyle.Small);
-                c.AddSmallButton(delete, () => { Ask(AlchemicalBookAction.Delete, target); return true; }, In(ElementBounds.Fixed(listWidth - deleteWidth - 8, mid, deleteWidth, 28)), EnumButtonStyle.Small);
-                y += cardHeight + GuiKit.Gap;
+                if (!otherDim) c.AddSmallButton(go, () => { Ask(AlchemicalBookAction.Go, target); return true; }, cards.At(listWidth - deleteWidth - goWidth - 16, mid, goWidth, 28), EnumButtonStyle.Small);
+                c.AddSmallButton(delete, () => { Ask(AlchemicalBookAction.Delete, target); return true; }, cards.At(listWidth - deleteWidth - 8, mid, deleteWidth, 28), EnumButtonStyle.Small);
+                cards.Next(cardHeight);
             }
-            if (Count == 0) c.AddDynamicText(Lang.Get("vintagee:abook-none"), GuiKit.Small(), ElementBounds.Fixed(4, 4, listWidth - 8, 40).WithParent(cards));
-            cards.fixedHeight = Math.Max(ListHeight, y);
-            c.EndChildElements().EndClip()
-             .AddVerticalScrollbar(OnScroll, scrollbarBounds, "scrollbar")
-             .AddSmallButton(backText, OnBack, backBounds, EnumButtonStyle.Normal, "back")
+            if (Count == 0) c.AddDynamicText(Lang.Get("vintagee:abook-none"), GuiKit.Small(), cards.At(4, 4, listWidth - 8, 40));
+            cards.End();
+            c.AddSmallButton(backText, OnBack, backBounds, EnumButtonStyle.Normal, "back")
              .AddSmallButton(Lang.Get("vintagee:missing-close"), () => TryClose(), closeBounds)
              .AddDynamicText(message, messageFont, messageBounds, "message");
             SingleComposer = c.EndChildElements().Compose();
@@ -191,7 +183,7 @@ namespace VintageE
             GuiElementTextInput input = SingleComposer.GetTextInput("name");
             input?.SetPlaceHolderText(Lang.Get("vintagee:abook-name"));
             if (typed.Length > 0) input?.SetValue(typed, false);
-            SingleComposer.GetScrollbar("scrollbar")?.SetHeights((float)ListHeight, (float)cards.fixedHeight);
+            cards.Composed(SingleComposer);
         }
 
         string Info()
@@ -227,13 +219,6 @@ namespace VintageE
         {
             if (state?.HasBack == true) Ask(AlchemicalBookAction.Back, null);
             return true;
-        }
-
-        void OnScroll(float value)
-        {
-            if (cards == null) return;
-            cards.fixedY = -value;
-            cards.CalcWorldBounds();
         }
 
         public override void OnGuiClosed()

@@ -12,7 +12,7 @@ namespace VintageE
     /// </summary>
     public class GuiDialogClientSettings : GuiDialog
     {
-        const double Width = 420;
+        const double Width = 398;
         /// <summary>The EMC settings (1.28.0) sit in a second column, so the window doesn't grow taller than small screens.</summary>
         const double Column2 = Width + 14;
         static readonly (string name, string hex)[] Colors =
@@ -67,15 +67,10 @@ namespace VintageE
                 .BeginChildElements(bgBounds);
             double top = GuiStyle.TitleBarHeight + 6;
 
-            // The look (applied when joining a world).
-            var look = new GuiGroup(capi, c, 0, top, Width, T("clientcfg-look"), lookNote);
-            c.AddDropDown(VintageEClientConfig.Looks, lookNames, lookIndex, (code, sel) => { if (!composing && sel) { Cfg.Look = code; Changed(); } }, look.Row(30), "look");
-            look.Switch(T("clientcfg-hotreload-short"), T("clientcfg-hotreload"), on => { if (!composing) { Cfg.HotLooksReload = on; Changed(); } }, "hotreload");
-            look.Switch(T("clientcfg-lookhooks-short"), T("clientcfg-lookhooks"), on => { if (!composing) { Cfg.LookHooks = on; Changed(); } }, "lookhooks");
-            double y = look.End();
-
+            // Two columns of about the same height, so the window is low enough for a small screen: at the left the watch and
+            // what I've learned, at the right the look and the EMC display.
             // The watch's icon and glow.
-            var watch = new GuiGroup(capi, c, 0, y, Width, T("clientcfg-watch"));
+            var watch = new GuiGroup(capi, c, 0, top, Width, T("clientcfg-watch"));
             watch.Switch(T("clientcfg-icon"), null, on => { Cfg.WatchIcon = on; Changed(); }, "icon");
             c.AddSlider(v => { if (!composing) { Cfg.WatchIconSize = v; Changed(); } return true; }, watch.Labelled(T("clientcfg-size")).WithFixedOffset(0, 4).WithFixedHeight(22), "size");
             c.AddDropDown(VintageEClientConfig.Positions, posNames, posIndex, (code, sel) => { Cfg.WatchIconPosition = code; Changed(); }, watch.Labelled(T("clientcfg-position")), "position");
@@ -88,10 +83,23 @@ namespace VintageE
             ElementBounds colour = watch.Labelled(T("clientcfg-color"));
             c.AddDropDown(colorValues, colorNames, colorIndex, OnColorPick, ElementBounds.Fixed(colour.fixedX, colour.fixedY, 150, 30), "colorpick")
              .AddTextInput(ElementBounds.Fixed(colour.fixedX + 158, colour.fixedY, colour.fixedWidth - 158, 30), OnColorTyped, label, "color");
-            double leftEnd = watch.End();
+            double y = watch.End();
 
-            // Second column: the EMC display and the learned line (1.28.0).
-            var emc = new GuiGroup(capi, c, Column2, top, Width, T("clientcfg-emc"));
+            // The learned line, with "in colour" under it and set in a little, as a part of it (1.29.8).
+            var learned = new GuiGroup(capi, c, 0, y, Width, T("clientcfg-learned"));
+            learned.Switch(T("clientcfg-learnedtip-short"), T("clientcfg-learnedtip"), on => { if (!composing) { Cfg.LearnedTooltip = on; Changed(); } }, "learnedtip");
+            learned.Switch(T("clientcfg-learnedtip-color-short"), T("clientcfg-learnedtip-color"), on => { if (!composing) { Cfg.LearnedTooltipColors = on; Changed(); } }, "learnedtipcolor", 20);
+            double leftEnd = learned.End();
+
+            // The look (applied when joining a world).
+            var look = new GuiGroup(capi, c, Column2, top, Width, T("clientcfg-look"), lookNote);
+            c.AddDropDown(VintageEClientConfig.Looks, lookNames, lookIndex, (code, sel) => { if (!composing && sel) { Cfg.Look = code; Changed(); } }, look.Row(30), "look");
+            look.Switch(T("clientcfg-hotreload-short"), T("clientcfg-hotreload"), on => { if (!composing) { Cfg.HotLooksReload = on; Changed(); } }, "hotreload");
+            look.Switch(T("clientcfg-lookhooks-short"), T("clientcfg-lookhooks"), on => { if (!composing) { Cfg.LookHooks = on; Changed(); } }, "lookhooks");
+            double y2 = look.End();
+
+            // The EMC display (1.28.0).
+            var emc = new GuiGroup(capi, c, Column2, y2, Width, T("clientcfg-emc"));
             emc.Switch(T("clientcfg-emchud"), T("clientcfg-emchud") + "\n" + T("clientcfg-emchud-note"), on => { if (!composing) { Cfg.EmcHud = on; Changed(); } }, "emchud", 0, true);
             c.AddDropDown(VintageEClientConfig.Positions, posNames, hudPosIndex, (code, sel) => { if (!composing) { Cfg.EmcHudPosition = code; Changed(); } }, emc.Labelled(T("clientcfg-position")), "emchudposition");
             ElementBounds hudOff = emc.Labelled(T("clientcfg-offset"));
@@ -99,15 +107,9 @@ namespace VintageE
              .AddNumberInput(ElementBounds.Fixed(hudOff.fixedX + 18, hudOff.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetX = n; Changed(); } }, label, "emchudoffx")
              .AddStaticText("y", label, ElementBounds.Fixed(hudOff.fixedX + 134, hudOff.fixedY + 5, 16, 22))
              .AddNumberInput(ElementBounds.Fixed(hudOff.fixedX + 152, hudOff.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetY = n; Changed(); } }, label, "emchudoffy");
-            emc.End();
-            // The learned line, with "in colour" under it and set in a little, as a part of it (1.29.8).
-            var learned = new GuiGroup(capi, c, Column2, emc.Y + GuiKit.Pad - GuiKit.Gap + GuiKit.GroupGap, Width, T("clientcfg-learned"));
-            learned.Switch(T("clientcfg-learnedtip-short"), T("clientcfg-learnedtip"), on => { if (!composing) { Cfg.LearnedTooltip = on; Changed(); } }, "learnedtip");
-            learned.Switch(T("clientcfg-learnedtip-color-short"), T("clientcfg-learnedtip-color"), on => { if (!composing) { Cfg.LearnedTooltipColors = on; Changed(); } }, "learnedtipcolor", 20);
-            learned.End();
-
+            double rightEnd = emc.End();
             // Where this is kept, as a file with a hint, and Done.
-            double bottom = leftEnd - GuiKit.GroupGap - 30;
+            double bottom = Math.Max(leftEnd - GuiKit.GroupGap - 30, rightEnd);
             c.AddSymbol(Sym.File, ElementBounds.Fixed(Column2 + 4, bottom + 4, 22, 22), GuiKit.Dim, T("clientcfg-note"))
              .AddStaticText(".vintagee", GuiKit.Small(GuiKit.Faint), ElementBounds.Fixed(Column2 + 32, bottom + 7, 120, 20))
              .AddSmallButton(T("clientcfg-done"), () => TryClose(), ElementBounds.Fixed(Column2 + Width - 120, bottom, 120, 30));

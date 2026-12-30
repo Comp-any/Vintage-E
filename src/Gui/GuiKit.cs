@@ -39,6 +39,16 @@ namespace VintageE
         public static double Height(ICoreClientAPI capi, CairoFont font, string text, double width) =>
             string.IsNullOrEmpty(text) ? 0 : capi.Gui.Text.GetMultilineTextHeight(font, text, GuiElement.scaled(width)) / Scale;
 
+        /// <summary>
+        /// How high a list can be so that its window still fits the screen: its full height on a big screen, less on a small one
+        /// or with a big GUI scale. <paramref name="rest"/> is what the window has besides the list.
+        /// </summary>
+        public static double FitList(ICoreClientAPI capi, double full, double rest, double least = 110)
+        {
+            double screen = capi.Render.FrameHeight / Scale;
+            return screen <= 0 ? full : Math.Max(least, Math.Min(full, screen - rest));
+        }
+
         // ---------------------------------------------------------------- shapes
 
         static void Round(Context ctx, double x, double y, double w, double h, double r)
@@ -103,19 +113,22 @@ namespace VintageE
             ctx.Save();
             ctx.Translate(x, y);
             ctx.Scale(size / 24, size / 24);
+            // "In a frame" is a solid tile in the colour with the symbol dark on it. Never an outlined square: that looks just
+            // like the empty box a font shows for a sign it doesn't have.
+            double[] dark = { 0.11, 0.10, 0.08, 0.92 };
             if (framed)
             {
                 Round(ctx, 0.5, 0.5, 23, 23, 5);
-                ctx.SetSourceRGBA(c[0], c[1], c[2], 0.16);
-                ctx.FillPreserve();
-                ctx.SetSourceRGBA(c[0], c[1], c[2], 0.75);
-                ctx.LineWidth = 1.2;
-                ctx.Stroke();
+                ctx.SetSourceRGBA(c[0], c[1], c[2], 0.82);
+                ctx.Fill();
                 ctx.Translate(4, 4);
                 ctx.Scale(16.0 / 24, 16.0 / 24);
+                c = dark;
             }
-            ctx.SetSourceRGBA(c[0], c[1], c[2], c[3]);
-            ctx.LineWidth = 2.2;
+            void Ink() => ctx.SetSourceRGBA(c[0], c[1], c[2], c[3]);
+            void Dark() => ctx.SetSourceRGBA(dark[0], dark[1], dark[2], framed ? 0 : dark[3]);
+            Ink();
+            ctx.LineWidth = framed ? 2.8 : 2.2;
             ctx.LineCap = LineCap.Round;
             ctx.LineJoin = LineJoin.Round;
             ctx.NewPath();
@@ -157,9 +170,10 @@ namespace VintageE
                     Line(12, 6, 12, 21); ctx.Stroke();
                     break;
                 case Sym.Go: Line(4, 12, 19, 12); Line(13, 6, 19.5, 12, 13, 18); ctx.Stroke(); break;
-                case Sym.Bin:
-                    Line(4.5, 7, 19.5, 7); Line(9.5, 7, 9.5, 4.5, 14.5, 4.5, 14.5, 7); Line(6.5, 7, 7.5, 20, 16.5, 20, 17.5, 7); ctx.Stroke();
-                    Line(10.2, 10.5, 10.5, 16.5); Line(13.8, 10.5, 13.5, 16.5); ctx.Stroke();
+                case Sym.Bin: // solid, with dark lines on it
+                    Line(4.5, 7, 19.5, 7); Line(9.5, 7, 9.5, 4.5, 14.5, 4.5, 14.5, 7); ctx.Stroke();
+                    Line(6.5, 8.5, 7.5, 20.5, 16.5, 20.5, 17.5, 8.5); ctx.ClosePath(); ctx.Fill();
+                    Dark(); Line(10.2, 11.5, 10.5, 17.5); Line(13.8, 11.5, 13.5, 17.5); ctx.Stroke(); Ink();
                     break;
                 case Sym.Pin:
                     Line(8, 4, 16, 4); Line(9.5, 4, 9, 11, 6, 14, 18, 14, 15, 11, 14.5, 4); ctx.Stroke();
@@ -172,10 +186,17 @@ namespace VintageE
                 case Sym.Clock: Circle(12, 12, 9); Line(12, 7, 12, 12, 15.5, 14.5); ctx.Stroke(); break;
                 case Sym.Storm: Line(14, 3, 6.5, 13.5, 11.5, 13.5, 9.5, 21, 17.5, 10, 12.5, 10); ctx.ClosePath(); ctx.Fill(); break;
                 case Sym.Plus: Line(12, 5, 12, 19); Line(5, 12, 19, 12); ctx.Stroke(); break;
-                case Sym.File: Line(6, 3.5, 14, 3.5, 18.5, 8, 18.5, 20.5, 6, 20.5); ctx.ClosePath(); ctx.Stroke(); Line(9, 12, 15.5, 12); Line(9, 16, 15.5, 16); ctx.Stroke(); break;
+                case Sym.File: // a solid page with a cut corner and dark lines of writing
+                    Line(5.5, 3, 14, 3, 19, 8, 19, 21, 5.5, 21); ctx.ClosePath(); ctx.Fill();
+                    Dark(); Line(8.5, 10, 15.5, 10); Line(8.5, 13.5, 15.5, 13.5); Line(8.5, 17, 13, 17); ctx.Stroke(); Ink();
+                    break;
                 case Sym.Free: Circle(12, 12, 9); ctx.Stroke(); Line(8, 12, 16, 12); ctx.Stroke(); break; // costs nothing
                 case Sym.Gray: Circle(12, 12, 8.5); ctx.Stroke(); ctx.NewSubPath(); ctx.Arc(12, 12, 8.5, Math.PI / 2, Math.PI * 1.5); ctx.Fill(); break; // half: between the lists
-                case Sym.Lock: Round(ctx, 5.5, 11, 13, 9.5, 2); ctx.Stroke(); ctx.NewSubPath(); ctx.Arc(12, 11, 4.2, Math.PI, 0); ctx.Stroke(); break;
+                case Sym.Lock: // a solid body with its shackle, and a dark keyhole
+                    ctx.NewSubPath(); ctx.Arc(12, 10.5, 4.4, Math.PI, 0); ctx.Stroke();
+                    Round(ctx, 5, 10.5, 14, 10.5, 2.2); ctx.Fill();
+                    Dark(); Circle(12, 15, 1.5); ctx.Fill(); Line(12, 15, 12, 18); ctx.Stroke(); Ink();
+                    break;
                 case Sym.Up: Line(5, 15, 12, 8, 19, 15); ctx.Stroke(); break;
                 case Sym.Down: Line(5, 9, 12, 16, 19, 9); ctx.Stroke(); break;
             }
@@ -267,9 +288,12 @@ namespace VintageE
             c.AddPanel(panel, edge);
             Y = top + GuiKit.Pad - 2;
             if (title == null) return;
-            c.AddStaticText(title, GuiKit.Title(), ElementBounds.Fixed(Left, Y, Inner - (help != null ? 28 : 0), 24));
+            // (A heading can need two lines in a wide font: what follows starts under it, however high it is.)
+            double titleWidth = Inner - (help != null ? 28 : 0);
+            double titleHeight = Math.Max(24, GuiKit.Height(capi, GuiKit.Title(), title, titleWidth));
+            c.AddStaticText(title, GuiKit.Title(), ElementBounds.Fixed(Left, Y, titleWidth, titleHeight));
             if (help != null) c.AddHelp(ElementBounds.Fixed(x + width - GuiKit.Pad - 20, Y + 2, 20, 20), help);
-            Y += 30;
+            Y += titleHeight + 6;
         }
 
         public double Left => X + GuiKit.Pad;
@@ -351,8 +375,18 @@ namespace VintageE
 
         public void Next(double cardHeight) => Y += cardHeight + GuiKit.Gap;
 
+        readonly System.Collections.Generic.List<(string text, ElementBounds over, int width)> hints = new System.Collections.Generic.List<(string, ElementBounds, int)>();
+
+        /// <summary>A hint for a place on the card being added. Hints are put in last: what is added after a hint is drawn over it.</summary>
+        public GuiCards Hint(string text, ElementBounds over, int width = 380)
+        {
+            if (!string.IsNullOrEmpty(text)) hints.Add((text, over, width));
+            return this;
+        }
+
         public void End()
         {
+            foreach (var (text, over, width) in hints) c.AddHint(text, over, width);
             box.fixedHeight = Math.Max(height, Y);
             c.EndChildElements().EndClip()
              .AddVerticalScrollbar(value => { box.fixedY = -value; box.CalcWorldBounds(); }, ElementBounds.Fixed(x + Width + 4, y, 20, height), scrollKey);

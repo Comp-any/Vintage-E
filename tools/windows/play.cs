@@ -106,6 +106,20 @@ static class PlayWindows
         Ve.Do(d, "OnHelpToggle");   // what the Help button does (it draws again a moment later: the preview runs that before the picture)
     }
 
+    // The same with the help folded away, as it is until Help is pressed: what the magnet says is short then.
+    [Window("tablet-arcane-magnet-help-folded")]
+    static void TabletFolded(Preview p)
+    {
+        var mod = Mod(p, 1536.5m, "i:game:ingot-copper", "i:game:flint", "i:game:stick");
+        var tablet = new ItemStack(Thing<ItemArcaneTablet>(p, "vintagee:arcanetablet"));
+        tablet.Attributes.SetItemstack(TabletMagnet.MagnetKey, Ve.Stack(p, "i:vintagee:trinket-blackholeband"));
+        (tablet.Attributes as TreeAttribute)[TabletMagnet.FilterKey] = new StringArrayAttribute(new[] { "i:game:flint", "i:game:stick", "b:game:rock-granite" });
+        tablet.Attributes.SetBool(TabletMagnet.ExcludeKey, true);
+        tablet.Attributes.SetBool(TabletMining.Key, true);
+        InventoryGeneric inv = Carry(p, tablet);
+        p.Show(new GuiDialogTransmutation(p.Api, mod, null, inv[0]));
+    }
+
     // ---- the Gem of Eternal Density's filter ----
 
     [Window("gem-filter-empty")]

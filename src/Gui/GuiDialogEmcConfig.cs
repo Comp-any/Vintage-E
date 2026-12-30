@@ -20,9 +20,12 @@ namespace VintageE
     public class GuiDialogEmcConfig : GuiDialog
     {
         const double ListWidth = 300;
-        const double ListHeight = 440;
-        const double PaneWidth = 470;
-        const double AreaHeight = 200;
+        const double FullListHeight = 440;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
+        const double PaneWidth = 456;
+        const double FullAreaHeight = 200;
+        double AreaHeight = FullAreaHeight;
         /// <summary>
         /// Lines of a list/table shown at once. The text area draws all its text into one texture, and a few hundred lines
         /// (a long FixedValues table, say) made that taller than the graphics card allows, which showed as a black box.
@@ -108,6 +111,9 @@ namespace VintageE
 
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 167);
+            // The editor of a list is shorter along with it, or the pane would be the taller of the two.
+            AreaHeight = Math.Max(80, Math.Min(FullAreaHeight, ListHeight - 232));
             ClearComposers();
             CairoFont detail = CairoFont.WhiteDetailText();
             double top = GuiStyle.TitleBarHeight + 4;
@@ -136,26 +142,27 @@ namespace VintageE
                 shownText = PageView();
             }
 
-            // The pane, top to bottom, each part below the one above it.
-            double x = ListWidth + 40;
-            double y = top;
-            ElementBounds nameBounds = ElementBounds.Fixed(x, y, PaneWidth, 30);
-            y += 34;
+            // The pane, top to bottom, each part below the one above it. The new look (1.30.0): it stands on a panel; how to
+            // fill the setting in is the help mark's hint; "at its default" is said by nothing (the hint of the name says
+            // it), and a changed setting shows its default behind a pin.
+            double x = ListWidth + 44;
+            double y = top + GuiKit.Pad - 2;
+            ElementBounds nameBounds = ElementBounds.Fixed(x, y, PaneWidth - 28, 30);
+            ElementBounds helpBounds = ElementBounds.Fixed(x + PaneWidth - 20, y + 4, 20, 20);
+            y += 32;
             string about = selected == null ? "" : About(selected);
             double aboutHeight = GuiLayout.TextHeight(capi, detail, about, PaneWidth);
             ElementBounds aboutBounds = ElementBounds.Fixed(x, y, PaneWidth, aboutHeight);
-            y += aboutHeight + 6;
-            string defaultLine = selected != null && defaults.TryGetValue(selected, out string def)
-                ? (IsDefault(selected) ? Lang.Get("vintagee:cfg-isdefault", Short(kind, def).Trim('(', ')')) : Lang.Get("vintagee:cfg-default", Short(kind, def)))
-                : "";
-            CairoFont grey = CairoFont.WhiteDetailText().WithColor(new double[] { 0.75, 0.75, 0.75, 1 });
-            double defaultHeight = GuiLayout.TextHeight(capi, grey, defaultLine, PaneWidth);
-            ElementBounds defaultBounds = ElementBounds.Fixed(x, y, PaneWidth, defaultHeight);
-            y += defaultHeight + 4;
+            y += aboutHeight + GuiKit.Gap;
+            bool known = selected != null && defaults.TryGetValue(selected, out string def0);
+            bool changed = known && !IsDefault(selected);
+            string defaultLine = !known ? "" : changed ? Lang.Get("vintagee:cfg-default", Short(kind, defaults[selected])) : Lang.Get("vintagee:cfg-isdefault", Short(kind, defaults[selected]).Trim('(', ')'));
+            CairoFont grey = GuiKit.Small(GuiKit.Care);
+            double defaultHeight = changed ? Math.Max(20, GuiLayout.TextHeight(capi, grey, defaultLine, PaneWidth - 26)) : 0;
+            ElementBounds defaultBounds = ElementBounds.Fixed(x + 26, y + 2, PaneWidth - 26, defaultHeight);
+            ElementBounds defaultSymbol = ElementBounds.Fixed(x, y, 20, 20);
+            if (changed) y += defaultHeight + GuiKit.Gap;
             string hint = Lang.Get("vintagee:cfg-hint-" + kind);
-            double hintHeight = GuiLayout.TextHeight(capi, grey, hint, PaneWidth);
-            ElementBounds hintBounds = ElementBounds.Fixed(x, y, PaneWidth, hintHeight);
-            y += hintHeight + 4;
             double pagerTop = y;
             if (isList) y += 36;
             double editorTop = y;
@@ -165,9 +172,10 @@ namespace VintageE
 
             double statusHeight = Math.Max(20, GuiLayout.TextHeight(capi, detail, status, PaneWidth));
             ElementBounds statusBounds = ElementBounds.Fixed(x, y, PaneWidth, statusHeight);
-            y += statusHeight + 8;
+            y += statusHeight + GuiKit.Pad;
             // Buttons at the bottom: level with the end of the list, or lower if the pane needs the room.
-            double buttonsY = Math.Max(top + 40 + ListHeight + 10, y);
+            double buttonsY = Math.Max(top + 40 + ListHeight + 10, y + GuiKit.Gap);
+            ElementBounds paneBounds = ElementBounds.Fixed(x - GuiKit.Pad, top, PaneWidth + 2 * GuiKit.Pad, buttonsY - GuiKit.Gap - 4 - top);
             ElementBounds closeBounds = ElementBounds.Fixed(0, buttonsY, 90, 30);
             ElementBounds resetAllBounds = ElementBounds.Fixed(100, buttonsY, 130, 30);
             ElementBounds saveBounds = ElementBounds.Fixed(x + PaneWidth - 100, buttonsY, 100, 30);
@@ -176,7 +184,7 @@ namespace VintageE
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(searchBounds, listClip, listBar, nameBounds, aboutBounds, defaultBounds, hintBounds, statusBounds, saveBounds, revertBounds, resetBounds, closeBounds, resetAllBounds);
+            bgBounds.WithChildren(searchBounds, listClip, listBar, paneBounds, nameBounds, aboutBounds, statusBounds, saveBounds, revertBounds, resetBounds, closeBounds, resetAllBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             composing = true;
@@ -191,10 +199,12 @@ namespace VintageE
                         .AddRichtext(Array.Empty<RichTextComponentBase>(), listBounds, "list")
                     .EndClip()
                     .AddVerticalScrollbar(v2 => Scroll("list", v2), listBar, "listbar")
-                    .AddStaticText(selected ?? "", CairoFont.WhiteSmallishText().WithWeight(Cairo.FontWeight.Bold), nameBounds)
-                    .AddStaticText(about, detail, aboutBounds)
-                    .AddStaticText(defaultLine, grey, defaultBounds)
-                    .AddStaticText(hint, grey, hintBounds);
+                    .AddPanel(paneBounds)
+                    .AddStaticText(selected ?? "", GuiKit.Title().WithWeight(Cairo.FontWeight.Bold), nameBounds)
+                    .AddStaticText(about, GuiKit.Small(GuiKit.Ink), aboutBounds);
+            if (selected != null) c.AddHelp(helpBounds, hint);
+            if (changed) c.AddSymbol(Sym.Pin, defaultSymbol, GuiKit.Care).AddStaticText(defaultLine, grey, defaultBounds);
+            else if (known) c.AddHint(defaultLine, nameBounds.FlatCopy());
 
             if (kind == "bool")
             {
@@ -293,8 +303,17 @@ namespace VintageE
             {
                 if (needle.Length > 0 && !name.ToLowerInvariant().Contains(needle) && !About(name).ToLowerInvariant().Contains(needle)) continue;
                 string n = name;
+                // A changed setting has a pin before its name. A switch shows a tick or a barred ring, not "true" or "false".
+                if (!IsDefault(name)) comps.Add(new SymbolComponent(capi, Sym.Pin, GuiKit.Care, normal, false, 0.9));
                 comps.Add(new LinkTextComponent(capi, name, name == selected ? picked : normal, _ => Pick(n)));
-                comps.Add(new RichTextComponent(capi, "  " + Short(KindOf(name), values.TryGetValue(name, out string v) ? v : ""), detail));
+                string kindOf = KindOf(name);
+                string value = values.TryGetValue(name, out string v) ? v : "";
+                if (kindOf == "bool" && (value == "true" || value == "false"))
+                {
+                    comps.Add(new RichTextComponent(capi, "  ", detail));
+                    comps.Add(new SymbolComponent(capi, value == "true" ? Sym.Ok : Sym.Off, value == "true" ? GuiKit.Good : GuiKit.Faint, normal, false, 0.95));
+                }
+                else comps.Add(new RichTextComponent(capi, "  " + Short(kindOf, value), detail));
                 // Settings that aren't at their default get a reset link at the right of their row.
                 if (!IsDefault(name)) comps.Add(new LinkTextComponent(capi, Lang.Get("vintagee:cfg-resetlink"), resetFont, _ => AskReset(n)) { Float = EnumFloat.Right });
                 comps.Add(new RichTextComponent(capi, "\n", detail));

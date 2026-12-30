@@ -15,11 +15,12 @@ namespace VintageE
     public class GuiDialogEmcCompat : GuiDialog
     {
         const double ListWidth = 620;
-        const double ListHeight = 340;
+        const double FullListHeight = 340;
+        /// <summary>Shorter on a small screen or with a big GUI scale, so the window still fits (1.30.0).</summary>
+        double ListHeight = FullListHeight;
 
         readonly Action<string, bool> onSet;   // (key, disabled)
         EmcCompatListPacket packet;
-        ElementBounds clipBounds;
 
         public override string ToggleKeyCombinationCode => null;
 
@@ -46,6 +47,7 @@ namespace VintageE
         /// </summary>
         void Compose()
         {
+            ListHeight = GuiKit.FitList(capi, FullListHeight, 186);
             ClearComposers();
             int active = 0, notLoaded = 0, disabled = 0;
             for (int i = 0; i < Count; i++)
@@ -106,7 +108,7 @@ namespace VintageE
                 c.AddDynamicText(name, GuiKit.Text(off ? GuiKit.Dim : GuiKit.Ink).WithWeight(Cairo.FontWeight.Bold), cards.At(46, 5, nameWidth, 22));
                 c.AddDynamicText(line, GuiKit.Small(GuiKit.Faint), cards.At(46, 27, nameWidth, 18));
                 c.AddDynamicText(word, GuiKit.Small(colour).WithOrientation(EnumTextOrientation.Right), cards.At(46 + nameWidth, 15, StateWidth, 20));
-                c.AddHint(name + "\n" + state + "\n" + line + (desc.Length > 0 ? "\n\n" + desc : ""), cards.At(0, 0, ListWidth - buttonWidth - 16, CardHeight), 420);
+                cards.Hint(name + "\n" + state + "\n" + line + (desc.Length > 0 ? "\n\n" + desc : ""), cards.At(0, 0, ListWidth - buttonWidth - 16, CardHeight), 420);
                 bool nowOff = off;
                 c.AddSmallButton(off ? enable : disable, () => { Switch(key, !nowOff); return true; }, cards.At(ListWidth - buttonWidth - 8, 10, buttonWidth, 28), EnumButtonStyle.Small);
                 cards.Next(CardHeight);
