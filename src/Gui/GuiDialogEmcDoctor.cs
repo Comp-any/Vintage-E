@@ -80,7 +80,9 @@ namespace VintageE
     public class GuiDialogEmcDoctor : GuiDialog
     {
         const double Width = 740;
-        const double ListHeight = 430;
+        const double ListHeight = 392;
+        /// <summary>The line under the buttons that says when it was checked, what the doctor is doing or what went wrong: room for two lines.</summary>
+        const double StatusHeight = 38;
         const double Pad = 12;
         const double CardX = 0, CardW = Width - 24;
         const double TitleX = 58, BadgeW = 110;
@@ -285,8 +287,9 @@ namespace VintageE
             double bottom = listTop + ListHeight + 12;
             ElementBounds homeBounds = ElementBounds.Fixed(0, bottom, ButtonW, 30);
             ElementBounds backBounds = ElementBounds.Fixed(ButtonW + 8, bottom, ButtonW, 30);
-            // Two lines ("Checked at …" and "N checks") fit; it was 24 high and the second line was cut off.
-            ElementBounds lastBounds = ElementBounds.Fixed(2 * ButtonW + 18, bottom - 2, Width - 3 * ButtonW - 28, 40);
+            // Under the buttons, the whole width, two lines (1.29.22): between the buttons there was room for some thirty letters
+            // a line, and "The server didn't answer the doctor ..." lost everything after its first sentence.
+            ElementBounds lastBounds = ElementBounds.Fixed(0, bottom + 34, Width, StatusHeight);
             ElementBounds copyBounds = ElementBounds.Fixed(Width - ButtonW, bottom, ButtonW, 30);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
@@ -313,7 +316,7 @@ namespace VintageE
                 double[] colour = chip.colour;
                 double[] fill = off ? null : new[] { colour[0], colour[1], colour[2], 0.32 };
                 Canvas(c, cb, (ctx, b) => DrawChip(ctx, b, colour, fill));
-                c.AddStaticText(chip.text, chipFont.Clone().WithColor(off ? new[] { colour[0], colour[1], colour[2], 0.75 } : colour), ElementBounds.Fixed(chip.x + 11, top + 4, chip.w, 24).WithParent(bgBounds));
+                c.AddStaticText(chip.text, chipFont.Clone().WithColor(off ? new[] { colour[0], colour[1], colour[2], 0.75 } : colour), ElementBounds.Fixed(chip.x + 11, top + Centred(chipFont, 26), chip.w, 24).WithParent(bgBounds));
                 // Click a chip to hide or show the checks of that kind.
                 ElementBounds hb = ElementBounds.Fixed(chip.x, top, chip.w, 26);
                 bgBounds.WithChild(hb);
@@ -327,7 +330,7 @@ namespace VintageE
             // column of buttons, all the width of the widest, so they line up.
             uniformWidth.Clear();
             var group = new List<Entry>();
-            CairoFont buttonLabel = CairoFont.ButtonText();
+            CairoFont buttonLabel = ActionFont();
             void EndGroup()
             {
                 if (group.Count > 1)
@@ -503,7 +506,7 @@ namespace VintageE
             double bw = TextWidth(badgeFont, badge) + 18;
             ElementBounds bb = In(parent, ElementBounds.Fixed(CardX + CardW - bw - 12, y + (headH - 22) / 2, bw, 22));
             Canvas(c, bb, (ctx, b) => DrawChip(ctx, b, colour));
-            c.AddRichtext(new RichTextComponentBase[] { new RichTextComponent(capi, badge, badgeFont) }, In(parent, ElementBounds.Fixed(CardX + CardW - bw - 12 + 9, y + (headH - 22) / 2 + 3, bw, 20)));
+            c.AddRichtext(new RichTextComponentBase[] { new RichTextComponent(capi, badge, badgeFont) }, In(parent, ElementBounds.Fixed(CardX + CardW - bw - 12 + 9, y + (headH - 22) / 2 + Centred(badgeFont, 22), bw, 20)));
 
             if (open)
             {
@@ -587,10 +590,23 @@ namespace VintageE
         /// <summary>Buttons in one group all get the same width, so a list of questions lines up.</summary>
         readonly Dictionary<Entry, double> uniformWidth = new Dictionary<Entry, double>();
 
+        /// <summary>
+        /// The font a card's or a line's buttons are written in, for measuring them. (They were measured in the big heading
+        /// font until 1.29.22: labels were cut short with room to spare, and rows of buttons broke too early.)
+        /// </summary>
+        static CairoFont ActionFont() => CairoFont.SmallButtonText(EnumButtonStyle.Small);
+
+        /// <summary>How far down a line of text starts so that it sits in the middle of a box this high, in whatever font the player has.</summary>
+        static double Centred(CairoFont font, double boxHeight)
+        {
+            double scale = RuntimeEnv.GUIScale <= 0 ? 1 : RuntimeEnv.GUIScale;
+            return Math.Max(0, (boxHeight - font.GetFontExtents().Height / scale) / 2);
+        }
+
         double AddActions(GuiComposer c, ElementBounds parent, List<(string action, string arg, string label)> actions, double x, double y, double width, bool dense, double? uniform = null)
         {
             if (actions.Count == 0) return y;
-            CairoFont f = CairoFont.ButtonText();
+            CairoFont f = ActionFont();
             double bx = x;
             double rowY = y;
             foreach (var (action, arg, label) in actions)
@@ -609,7 +625,7 @@ namespace VintageE
         double ActionsHeight(List<(string action, string arg, string label)> actions, double width, double? uniform)
         {
             if (actions.Count == 0) return 0;
-            CairoFont f = CairoFont.ButtonText();
+            CairoFont f = ActionFont();
             double bx = 0, rows = 1;
             foreach (var (action, arg, label) in actions)
             {

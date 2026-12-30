@@ -38,6 +38,10 @@ namespace VintageE
         {
             CairoFont label = CairoFont.WhiteSmallText();
             CairoFont detail = CairoFont.WhiteDetailText();
+            // A switch's words may need two or three lines (they did in fonts wider than the one this was laid out in, and
+            // ran into the row below): each row is as high as its words.
+            double Tall(string key, double width) => Math.Max(22, GuiLayout.TextHeight(capi, label, Lang.Get(key), width));
+            double Row(double textHeight) => Math.Max(30, textHeight + 6) + 8;
             double y = 30;
             // The look (applied when joining a world).
             ElementBounds lookHeading = ElementBounds.Fixed(0, y, Width, 24);
@@ -47,17 +51,20 @@ namespace VintageE
             string lookNote = Lang.Get("vintagee:clientcfg-look-note", ProjectELook.NormalizeLook(capi.World?.Config?.GetString(VintageEModSystem.WorldLookKey, null) ?? ProjectELook.LookDefault), mod.ActiveLook);
             ElementBounds lookNoteBounds = ElementBounds.Fixed(0, y, Width, GuiLayout.TextHeight(capi, detail, lookNote, Width));
             y += lookNoteBounds.fixedHeight + 14;
+            double hotTall = Tall("vintagee:clientcfg-hotreload", Width - 40);
             ElementBounds hotSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds hotLabel = ElementBounds.Fixed(40, y + 5, Width - 40, 22);
-            y += 38;
+            ElementBounds hotLabel = ElementBounds.Fixed(40, y + 5, Width - 40, hotTall);
+            y += Row(hotTall);
+            double hooksTall = Tall("vintagee:clientcfg-lookhooks", Width - 40);
             ElementBounds hooksSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds hooksLabel = ElementBounds.Fixed(40, y + 5, Width - 40, 22);
-            y += 44;
+            ElementBounds hooksLabel = ElementBounds.Fixed(40, y + 5, Width - 40, hooksTall);
+            y += Row(hooksTall) + 6;
             ElementBounds heading = ElementBounds.Fixed(0, y, Width, 24);
             y += 30;
+            double iconTall = Tall("vintagee:clientcfg-icon", Width - 40);
             ElementBounds iconSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds iconLabel = ElementBounds.Fixed(40, y + 5, Width - 40, 22);
-            y += 38;
+            ElementBounds iconLabel = ElementBounds.Fixed(40, y + 5, Width - 40, iconTall);
+            y += Row(iconTall);
             ElementBounds sizeLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
             ElementBounds sizeSlider = ElementBounds.Fixed(130, y + 4, Width - 130, 22);
             y += 36;
@@ -70,9 +77,10 @@ namespace VintageE
             ElementBounds offYLabel = ElementBounds.Fixed(265, y + 5, 20, 22);
             ElementBounds offY = ElementBounds.Fixed(285, y, 100, 30);
             y += 42;
+            double glowTall = Tall("vintagee:clientcfg-glow", Width - 40);
             ElementBounds glowSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds glowLabel = ElementBounds.Fixed(40, y + 5, Width - 40, 22);
-            y += 38;
+            ElementBounds glowLabel = ElementBounds.Fixed(40, y + 5, Width - 40, glowTall);
+            y += Row(glowTall);
             ElementBounds colorLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
             ElementBounds colorDrop = ElementBounds.Fixed(130, y, 150, 30);
             ElementBounds colorText = ElementBounds.Fixed(290, y, Width - 290, 30);
@@ -86,9 +94,10 @@ namespace VintageE
             double y2 = 30;
             ElementBounds emcHeading = ElementBounds.Fixed(Column2, y2, Width, 24);
             y2 += 30;
+            double hudTall = Tall("vintagee:clientcfg-emchud", Width - 40);
             ElementBounds hudSwitch = ElementBounds.Fixed(Column2, y2, 30, 30);
-            ElementBounds hudLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, 22);
-            y2 += 38;
+            ElementBounds hudLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, hudTall);
+            y2 += Row(hudTall);
             ElementBounds hudPosLabel = ElementBounds.Fixed(Column2, y2 + 5, 120, 22);
             ElementBounds hudPosDrop = ElementBounds.Fixed(Column2 + 130, y2, Width - 130, 30);
             y2 += 38;
@@ -101,12 +110,14 @@ namespace VintageE
             string hudNote = Lang.Get("vintagee:clientcfg-emchud-note");
             ElementBounds hudNoteBounds = ElementBounds.Fixed(Column2, y2, Width, GuiLayout.TextHeight(capi, detail, hudNote, Width));
             y2 += hudNoteBounds.fixedHeight + 14;
+            double tipTall = Tall("vintagee:clientcfg-learnedtip", Width - 40);
             ElementBounds tipSwitch = ElementBounds.Fixed(Column2, y2, 30, 30);
-            ElementBounds tipLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, 22);
+            ElementBounds tipLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, tipTall);
             // Under it and set in a little, as a part of it: that line in colour (1.29.8).
-            y2 += 36;
+            y2 += Row(tipTall) - 2;
+            double tipColorTall = Tall("vintagee:clientcfg-learnedtip-color", Width - 60);
             ElementBounds tipColorSwitch = ElementBounds.Fixed(Column2 + 20, y2, 30, 30);
-            ElementBounds tipColorLabel = ElementBounds.Fixed(Column2 + 60, y2 + 5, Width - 60, 22);
+            ElementBounds tipColorLabel = ElementBounds.Fixed(Column2 + 60, y2 + 5, Width - 60, tipColorTall);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;

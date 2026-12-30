@@ -146,7 +146,7 @@ namespace VintageE
             ElementBounds aboutBounds = ElementBounds.Fixed(x, y, PaneWidth, aboutHeight);
             y += aboutHeight + 6;
             string defaultLine = selected != null && defaults.TryGetValue(selected, out string def)
-                ? Lang.Get(IsDefault(selected) ? "vintagee:cfg-isdefault" : "vintagee:cfg-default", Short(kind, def))
+                ? (IsDefault(selected) ? Lang.Get("vintagee:cfg-isdefault", Short(kind, def).Trim('(', ')')) : Lang.Get("vintagee:cfg-default", Short(kind, def)))
                 : "";
             CairoFont grey = CairoFont.WhiteDetailText().WithColor(new double[] { 0.75, 0.75, 0.75, 1 });
             double defaultHeight = GuiLayout.TextHeight(capi, grey, defaultLine, PaneWidth);

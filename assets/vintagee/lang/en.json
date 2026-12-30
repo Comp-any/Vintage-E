@@ -903,7 +903,7 @@
   "doctor-failed": "Problems",
   "doctor-run": "Run checks again",
   "doctor-scanning": "Scanning...",
-  "doctor-lastrun": "Checked at {0} · {1} checks",
+  "doctor-lastrun": "Checked at {0} · {1} check(s)",
   "doctor-badge-ok": "OK",
   "doctor-badge-warn": "Warning",
   "doctor-badge-fail": "Problem",

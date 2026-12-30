@@ -124,7 +124,7 @@ namespace VintageE
                     comps.Add(new RichTextComponent(capi, state + "  ", stateFont));
                     string action = Lang.Get(disabled ? "vintagee:compat-enable" : "vintagee:compat-disable");
                     bool nowDisabled = disabled;
-                    comps.Add(new LinkTextComponent(capi, "[" + action + "]", linkFont, _ => Switch(key, !nowDisabled)));
+                    GuiLayout.AddLink(capi, comps, action, linkFont, () => Switch(key, !nowDisabled));
                     comps.Add(new RichTextComponent(capi, "\n" + Lang.Get("vintagee:compat-line", mods, rules) + "\n", descFont));
                     string desc = packet.Descriptions?.ElementAtOrDefault(i) ?? "";
                     if (desc.Length > 0) comps.Add(new RichTextComponent(capi, desc + "\n", descFont));

@@ -122,12 +122,13 @@ namespace VintageE
             ElementBounds closeBounds = ElementBounds.Fixed(ListWidth - 90, bottom, 90, 30);
 
             double selRow = bottom + 40;
-            double selWidth = ListWidth - 240;
+            double clearWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-clearselection"), 120), selectWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-selectshown"), 104);
+            double selWidth = ListWidth - clearWidth - selectWidth - 18;
             double selHeight = Math.Max(30, Math.Max(GuiLayout.TextHeight(capi, CairoFont.WhiteDetailText(), Lang.Get("vintagee:contents-select"), selWidth),
                 GuiLayout.TextHeight(capi, CairoFont.WhiteDetailText(), Lang.Get("vintagee:missing-selected", new string('W', 40)), selWidth)));
             ElementBounds selectedBounds = ElementBounds.Fixed(0, selRow + 4, selWidth, selHeight);
-            ElementBounds selectAllBounds = ElementBounds.Fixed(ListWidth - 230, selRow, 104, 30);
-            ElementBounds clearBounds = ElementBounds.Fixed(ListWidth - 120, selRow, 120, 30);
+            ElementBounds selectAllBounds = ElementBounds.Fixed(ListWidth - clearWidth - 8 - selectWidth, selRow, selectWidth, 30);
+            ElementBounds clearBounds = ElementBounds.Fixed(ListWidth - clearWidth, selRow, clearWidth, 30);
 
             double modeRow = selRow + selHeight + 8;
             double w = (ListWidth - 30) / 4;
@@ -232,7 +233,7 @@ namespace VintageE
                     if (stack != null) comps.Add(new ItemstackTextComponent(capi, stack, 32, 6, EnumFloat.Inline) { VerticalAlign = EnumVerticalAlign.Middle });
                     Entry entry = e;
                     bool picked = selected.Contains(e.Key);
-                    comps.Add(new LinkTextComponent(capi, (picked ? "✔ " : "") + e.Name + "  ", picked ? pickedFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
+                    comps.Add(new LinkTextComponent(capi, (picked ? "[x] " : "") + e.Name + "  ", picked ? pickedFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
                     string kind = Lang.Get("vintagee:contents-kind-" + (e.Kind == StackDataKind.Contents ? "contents" : e.Kind == StackDataKind.Material ? "material" : "chiseled"));
                     string detail = ModeLabel(e.Mode) + (e.FromConfig ? " " + Lang.Get("vintagee:contents-setbyyou", ModeLabel(e.DefaultMode)) : " " + Lang.Get("vintagee:contents-isdefault"));
                     comps.Add(new RichTextComponent(capi, detail, e.FromConfig ? changedFont : detailFont) { VerticalAlign = EnumVerticalAlign.Middle });

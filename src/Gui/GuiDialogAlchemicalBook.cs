@@ -67,9 +67,11 @@ namespace VintageE
             string title = book?.GetName() ?? Lang.Get("vintagee:item-alchemicalbook-basic");
             double top = GuiStyle.TitleBarHeight + 6;
 
-            ElementBounds infoBounds = ElementBounds.Fixed(0, top, Width, 22);
-            ElementBounds boundBounds = ElementBounds.Fixed(0, top + 24, Width, 22);
-            double row = top + 54;
+            // (With a big number and a storm's line after it, this needs two lines: it was one line high and lost the rest.)
+            double infoHeight = Math.Max(22, GuiLayout.TextHeight(capi, CairoFont.WhiteSmallText(), Info(), Width));
+            ElementBounds infoBounds = ElementBounds.Fixed(0, top, Width, infoHeight);
+            ElementBounds boundBounds = ElementBounds.Fixed(0, top + infoHeight + 2, Width, 22);
+            double row = top + infoHeight + 32;
             ElementBounds nameBounds = ElementBounds.Fixed(0, row, Width - 140, 30);
             ElementBounds saveBounds = ElementBounds.Fixed(Width - 130, row, 130, 30);
             row += 42;
@@ -151,9 +153,8 @@ namespace VintageE
                             EmcFormat.Total(AlchemicalBooks.Cost(state.PerBlock, me.X, me.Y, me.Z, At(state.X, i), At(state.Y, i), At(state.Z, i))));
                     comps.Add(new RichTextComponent(capi, line + "  ", otherDim ? dimFont : nameFont));
                     string target = name;
-                    if (!otherDim) comps.Add(new LinkTextComponent(capi, "[" + Lang.Get("vintagee:abook-go") + "]", linkFont, _ => Ask(AlchemicalBookAction.Go, target)));
-                    comps.Add(new RichTextComponent(capi, " ", nameFont));
-                    comps.Add(new LinkTextComponent(capi, "[" + Lang.Get("vintagee:abook-delete") + "]", linkFont, _ => Ask(AlchemicalBookAction.Delete, target)));
+                    if (!otherDim) GuiLayout.AddLink(capi, comps, Lang.Get("vintagee:abook-go"), linkFont, () => Ask(AlchemicalBookAction.Go, target), nameFont, "  ·  ");
+                    GuiLayout.AddLink(capi, comps, Lang.Get("vintagee:abook-delete"), linkFont, () => Ask(AlchemicalBookAction.Delete, target));
                     comps.Add(new RichTextComponent(capi, "\n", nameFont));
                 }
                 if (Count == 0) comps.Add(new RichTextComponent(capi, Lang.Get("vintagee:abook-none"), dimFont));

@@ -216,10 +216,12 @@ namespace VintageE
             double RowHeight(params string[] texts) => Math.Max(30, texts.Max(t => GuiLayout.TextHeight(capi, detail, t, textWidth)));
 
             // 6. Selection status / select shown / clear.
-            double selHeight = RowHeight(Lang.Get("vintagee:missing-select"), Lang.Get("vintagee:missing-selected", new string('W', 40)));
-            ElementBounds selectedBounds = ElementBounds.Fixed(0, y + 4, textWidth, selHeight);
-            ElementBounds selectAllBounds = ElementBounds.Fixed(Width - ButtonWidth, y, 104, 30);
-            ElementBounds clearBounds = ElementBounds.Fixed(Width - 120, y, 120, 30);
+            double clearWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-clearselection"), 120), selectWidth = GuiLayout.ButtonWidth(Lang.Get("vintagee:missing-selectshown"), 104);
+            double selWidth = Math.Min(textWidth, Width - clearWidth - selectWidth - 18);
+            double selHeight = Math.Max(30, new[] { Lang.Get("vintagee:missing-select"), Lang.Get("vintagee:missing-selected", new string('W', 40)) }.Max(t => GuiLayout.TextHeight(capi, detail, t, selWidth)));
+            ElementBounds selectedBounds = ElementBounds.Fixed(0, y + 4, selWidth, selHeight);
+            ElementBounds selectAllBounds = ElementBounds.Fixed(Width - clearWidth - 8 - selectWidth, y, selectWidth, 30);
+            ElementBounds clearBounds = ElementBounds.Fixed(Width - clearWidth, y, clearWidth, 30);
             y += selHeight + 8;
 
             // 7. Value / set value / (missing window) gray-list it / the window's own list button.
@@ -385,7 +387,7 @@ namespace VintageE
                     if (stack != null) comps.Add(new ItemstackTextComponent(capi, stack, 32, 6, EnumFloat.Inline, OpenHandbook) { VerticalAlign = EnumVerticalAlign.Middle });
                     Entry entry = e;
                     bool picked = selected.Contains(e.Key);
-                    comps.Add(new LinkTextComponent(capi, (picked ? "✔ " : "") + e.Name + "  ", picked ? pickedFont : e.Other ? otherFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
+                    comps.Add(new LinkTextComponent(capi, (picked ? "[x] " : "") + e.Name + "  ", picked ? pickedFont : e.Other ? otherFont : nameFont, _ => Toggle(entry)) { VerticalAlign = EnumVerticalAlign.Middle });
                     if (e.Other) comps.Add(new RichTextComponent(capi, otherTag, otherFont) { VerticalAlign = EnumVerticalAlign.Middle });
                     comps.Add(new RichTextComponent(capi, (e.IsBlock ? "block:" : "item:") + e.Code + "\n", codeFont) { VerticalAlign = EnumVerticalAlign.Middle });
                     if (!string.IsNullOrEmpty(e.Why)) comps.Add(new RichTextComponent(capi, "      " + e.Why + "\n", whyFont));
