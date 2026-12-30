@@ -14,7 +14,7 @@ namespace VintageE
     {
         const double Width = 420;
         /// <summary>The EMC settings (1.28.0) sit in a second column, so the window doesn't grow taller than small screens.</summary>
-        const double Column2 = Width + 30;
+        const double Column2 = Width + 14;
         static readonly (string name, string hex)[] Colors =
         {
             ("sky", "#66CCFF"), ("gold", "#FFCC33"), ("green", "#66FF88"), ("purple", "#CC88FF"),
@@ -34,159 +34,84 @@ namespace VintageE
 
         VintageEClientConfig Cfg => mod.ClientConfig;
 
+        /// <summary>
+        /// The new look (1.30.0): three groups, each on its panel, with a few words by every switch. The sentences that stood
+        /// here are the hints of those words and of the help marks.
+        /// </summary>
         void Compose()
         {
-            CairoFont label = CairoFont.WhiteSmallText();
-            CairoFont detail = CairoFont.WhiteDetailText();
-            // A switch's words may need two or three lines (they did in fonts wider than the one this was laid out in, and
-            // ran into the row below): each row is as high as its words.
-            double Tall(string key, double width) => Math.Max(22, GuiLayout.TextHeight(capi, label, Lang.Get(key), width));
-            double Row(double textHeight) => Math.Max(30, textHeight + 6) + 8;
-            double y = 30;
-            // The look (applied when joining a world).
-            ElementBounds lookHeading = ElementBounds.Fixed(0, y, Width, 24);
-            y += 30;
-            ElementBounds lookDrop = ElementBounds.Fixed(0, y, Width, 30);
-            y += 36;
-            string lookNote = Lang.Get("vintagee:clientcfg-look-note", ProjectELook.NormalizeLook(capi.World?.Config?.GetString(VintageEModSystem.WorldLookKey, null) ?? ProjectELook.LookDefault), mod.ActiveLook);
-            ElementBounds lookNoteBounds = ElementBounds.Fixed(0, y, Width, GuiLayout.TextHeight(capi, detail, lookNote, Width));
-            y += lookNoteBounds.fixedHeight + 14;
-            double hotTall = Tall("vintagee:clientcfg-hotreload", Width - 40);
-            ElementBounds hotSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds hotLabel = ElementBounds.Fixed(40, y + 5, Width - 40, hotTall);
-            y += Row(hotTall);
-            double hooksTall = Tall("vintagee:clientcfg-lookhooks", Width - 40);
-            ElementBounds hooksSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds hooksLabel = ElementBounds.Fixed(40, y + 5, Width - 40, hooksTall);
-            y += Row(hooksTall) + 6;
-            ElementBounds heading = ElementBounds.Fixed(0, y, Width, 24);
-            y += 30;
-            double iconTall = Tall("vintagee:clientcfg-icon", Width - 40);
-            ElementBounds iconSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds iconLabel = ElementBounds.Fixed(40, y + 5, Width - 40, iconTall);
-            y += Row(iconTall);
-            ElementBounds sizeLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
-            ElementBounds sizeSlider = ElementBounds.Fixed(130, y + 4, Width - 130, 22);
-            y += 36;
-            ElementBounds posLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
-            ElementBounds posDrop = ElementBounds.Fixed(130, y, Width - 130, 30);
-            y += 38;
-            ElementBounds offLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
-            ElementBounds offXLabel = ElementBounds.Fixed(130, y + 5, 20, 22);
-            ElementBounds offX = ElementBounds.Fixed(150, y, 100, 30);
-            ElementBounds offYLabel = ElementBounds.Fixed(265, y + 5, 20, 22);
-            ElementBounds offY = ElementBounds.Fixed(285, y, 100, 30);
-            y += 42;
-            double glowTall = Tall("vintagee:clientcfg-glow", Width - 40);
-            ElementBounds glowSwitch = ElementBounds.Fixed(0, y, 30, 30);
-            ElementBounds glowLabel = ElementBounds.Fixed(40, y + 5, Width - 40, glowTall);
-            y += Row(glowTall);
-            ElementBounds colorLabel = ElementBounds.Fixed(0, y + 5, 120, 22);
-            ElementBounds colorDrop = ElementBounds.Fixed(130, y, 150, 30);
-            ElementBounds colorText = ElementBounds.Fixed(290, y, Width - 290, 30);
-            y += 40;
-            string note = Lang.Get("vintagee:clientcfg-note");
-            ElementBounds noteBounds = ElementBounds.Fixed(0, y, Width, GuiLayout.TextHeight(capi, detail, note, Width));
-            y += noteBounds.fixedHeight + 8;
-            ElementBounds doneBounds = ElementBounds.Fixed(Column2 + Width - 120, y, 120, 30);
+            CairoFont label = GuiKit.Text();
+            string T(string key) => Lang.Get("vintagee:" + key);
 
-            // Second column: the EMC display and the learned line (1.28.0).
-            double y2 = 30;
-            ElementBounds emcHeading = ElementBounds.Fixed(Column2, y2, Width, 24);
-            y2 += 30;
-            double hudTall = Tall("vintagee:clientcfg-emchud", Width - 40);
-            ElementBounds hudSwitch = ElementBounds.Fixed(Column2, y2, 30, 30);
-            ElementBounds hudLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, hudTall);
-            y2 += Row(hudTall);
-            ElementBounds hudPosLabel = ElementBounds.Fixed(Column2, y2 + 5, 120, 22);
-            ElementBounds hudPosDrop = ElementBounds.Fixed(Column2 + 130, y2, Width - 130, 30);
-            y2 += 38;
-            ElementBounds hudOffLabel = ElementBounds.Fixed(Column2, y2 + 5, 120, 22);
-            ElementBounds hudOffXLabel = ElementBounds.Fixed(Column2 + 130, y2 + 5, 20, 22);
-            ElementBounds hudOffX = ElementBounds.Fixed(Column2 + 150, y2, 100, 30);
-            ElementBounds hudOffYLabel = ElementBounds.Fixed(Column2 + 265, y2 + 5, 20, 22);
-            ElementBounds hudOffY = ElementBounds.Fixed(Column2 + 285, y2, 100, 30);
-            y2 += 40;
-            string hudNote = Lang.Get("vintagee:clientcfg-emchud-note");
-            ElementBounds hudNoteBounds = ElementBounds.Fixed(Column2, y2, Width, GuiLayout.TextHeight(capi, detail, hudNote, Width));
-            y2 += hudNoteBounds.fixedHeight + 14;
-            double tipTall = Tall("vintagee:clientcfg-learnedtip", Width - 40);
-            ElementBounds tipSwitch = ElementBounds.Fixed(Column2, y2, 30, 30);
-            ElementBounds tipLabel = ElementBounds.Fixed(Column2 + 40, y2 + 5, Width - 40, tipTall);
-            // Under it and set in a little, as a part of it: that line in colour (1.29.8).
-            y2 += Row(tipTall) - 2;
-            double tipColorTall = Tall("vintagee:clientcfg-learnedtip-color", Width - 60);
-            ElementBounds tipColorSwitch = ElementBounds.Fixed(Column2 + 20, y2, 30, 30);
-            ElementBounds tipColorLabel = ElementBounds.Fixed(Column2 + 60, y2 + 5, Width - 60, tipColorTall);
-
-            ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
-            bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(lookHeading, lookDrop, lookNoteBounds, hotSwitch, hotLabel, hooksSwitch, hooksLabel, heading, iconSwitch, iconLabel, sizeLabel, sizeSlider, posLabel, posDrop, offLabel, offXLabel, offX, offYLabel, offY,
-                glowSwitch, glowLabel, colorLabel, colorDrop, colorText, noteBounds, doneBounds,
-                emcHeading, hudSwitch, hudLabel, hudPosLabel, hudPosDrop, hudOffLabel, hudOffXLabel, hudOffX, hudOffYLabel, hudOffY, hudNoteBounds, tipSwitch, tipLabel, tipColorSwitch, tipColorLabel);
-            ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
-
-            string[] posNames = VintageEClientConfig.Positions.Select(p => Lang.Get("vintagee:clientcfg-pos-" + p.ToLowerInvariant())).ToArray();
+            string[] posNames = VintageEClientConfig.Positions.Select(p => T("clientcfg-pos-" + p.ToLowerInvariant())).ToArray();
             int posIndex = Math.Max(0, Array.IndexOf(VintageEClientConfig.Positions, Cfg.WatchIconPosition));
             int hudPosIndex = Math.Max(0, Array.IndexOf(VintageEClientConfig.Positions, Cfg.EmcHudPosition));
             string[] colorValues = Colors.Select(c => c.hex ?? "custom").ToArray();
-            string[] colorNames = Colors.Select(c => Lang.Get("vintagee:clientcfg-color-" + c.name)).ToArray();
+            string[] colorNames = Colors.Select(c => T("clientcfg-color-" + c.name)).ToArray();
             int colorIndex = Array.FindIndex(Colors, c => c.hex != null && c.hex.Equals(Cfg.WatchGlowColor, StringComparison.OrdinalIgnoreCase));
             if (colorIndex < 0) colorIndex = Colors.Length - 1;
-
-            string[] lookNames = VintageEClientConfig.Looks.Select(l => Lang.Get("vintagee:clientcfg-look-" + l.ToLowerInvariant())).ToArray();
+            string[] lookNames = VintageEClientConfig.Looks.Select(l => T("clientcfg-look-" + l.ToLowerInvariant())).ToArray();
             int lookIndex = Math.Max(0, Array.IndexOf(VintageEClientConfig.Looks, Cfg.Look));
+            string lookNote = Lang.Get("vintagee:clientcfg-look-note", ProjectELook.NormalizeLook(capi.World?.Config?.GetString(VintageEModSystem.WorldLookKey, null) ?? ProjectELook.LookDefault), mod.ActiveLook);
+
+            ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
+            bgBounds.BothSizing = ElementSizing.FitToChildren;
+            ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             composing = true;
             SingleComposer?.Dispose();
-            SingleComposer = capi.Gui
+            GuiComposer c = capi.Gui
                 .CreateCompo("vintagee-clientsettings", dialogBounds)
                 .AddShadedDialogBG(bgBounds)
-                .AddDialogTitleBar(Lang.Get("vintagee:clientcfg-title"), () => TryClose())
-                .BeginChildElements(bgBounds)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-look"), CairoFont.WhiteSmallishText(), lookHeading)
-                    .AddDropDown(VintageEClientConfig.Looks, lookNames, lookIndex, (code, sel) => { if (!composing && sel) { Cfg.Look = code; Changed(); } }, lookDrop, "look")
-                    .AddStaticText(lookNote, detail, lookNoteBounds)
-                    .AddSwitch(on => { if (!composing) { Cfg.HotLooksReload = on; Changed(); } }, hotSwitch, "hotreload")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-hotreload"), label, hotLabel)
-                    .AddSwitch(on => { if (!composing) { Cfg.LookHooks = on; Changed(); } }, hooksSwitch, "lookhooks")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-lookhooks"), label, hooksLabel)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-watch"), CairoFont.WhiteSmallishText(), heading)
-                    .AddSwitch(on => { Cfg.WatchIcon = on; Changed(); }, iconSwitch, "icon")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-icon"), label, iconLabel)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-size"), label, sizeLabel)
-                    .AddSlider(v => { if (!composing) { Cfg.WatchIconSize = v; Changed(); } return true; }, sizeSlider, "size")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-position"), label, posLabel)
-                    .AddDropDown(VintageEClientConfig.Positions, posNames, posIndex, (code, sel) => { Cfg.WatchIconPosition = code; Changed(); }, posDrop, "position")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-offset"), label, offLabel)
-                    .AddStaticText("x", label, offXLabel)
-                    .AddNumberInput(offX, t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.WatchIconOffsetX = n; Changed(); } }, label, "offx")
-                    .AddStaticText("y", label, offYLabel)
-                    .AddNumberInput(offY, t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.WatchIconOffsetY = n; Changed(); } }, label, "offy")
-                    .AddSwitch(on => { Cfg.WatchGlow = on; Changed(); }, glowSwitch, "glow")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-glow"), label, glowLabel)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-color"), label, colorLabel)
-                    .AddDropDown(colorValues, colorNames, colorIndex, OnColorPick, colorDrop, "colorpick")
-                    .AddTextInput(colorText, OnColorTyped, label, "color")
-                    .AddStaticText(note, detail, noteBounds)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-emc"), CairoFont.WhiteSmallishText(), emcHeading)
-                    .AddSwitch(on => { if (!composing) { Cfg.EmcHud = on; Changed(); } }, hudSwitch, "emchud")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-emchud"), label, hudLabel)
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-position"), label, hudPosLabel)
-                    .AddDropDown(VintageEClientConfig.Positions, posNames, hudPosIndex, (code, sel) => { if (!composing) { Cfg.EmcHudPosition = code; Changed(); } }, hudPosDrop, "emchudposition")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-offset"), label, hudOffLabel)
-                    .AddStaticText("x", label, hudOffXLabel)
-                    .AddNumberInput(hudOffX, t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetX = n; Changed(); } }, label, "emchudoffx")
-                    .AddStaticText("y", label, hudOffYLabel)
-                    .AddNumberInput(hudOffY, t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetY = n; Changed(); } }, label, "emchudoffy")
-                    .AddStaticText(hudNote, detail, hudNoteBounds)
-                    .AddSwitch(on => { if (!composing) { Cfg.LearnedTooltip = on; Changed(); } }, tipSwitch, "learnedtip")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-learnedtip"), label, tipLabel)
-                    .AddSwitch(on => { if (!composing) { Cfg.LearnedTooltipColors = on; Changed(); } }, tipColorSwitch, "learnedtipcolor")
-                    .AddStaticText(Lang.Get("vintagee:clientcfg-learnedtip-color"), label, tipColorLabel)
-                    .AddSmallButton(Lang.Get("vintagee:clientcfg-done"), () => TryClose(), doneBounds)
-                .EndChildElements()
-                .Compose();
+                .AddDialogTitleBar(T("clientcfg-title"), () => TryClose())
+                .BeginChildElements(bgBounds);
+            double top = GuiStyle.TitleBarHeight + 6;
+
+            // The look (applied when joining a world).
+            var look = new GuiGroup(capi, c, 0, top, Width, T("clientcfg-look"), lookNote);
+            c.AddDropDown(VintageEClientConfig.Looks, lookNames, lookIndex, (code, sel) => { if (!composing && sel) { Cfg.Look = code; Changed(); } }, look.Row(30), "look");
+            look.Switch(T("clientcfg-hotreload-short"), T("clientcfg-hotreload"), on => { if (!composing) { Cfg.HotLooksReload = on; Changed(); } }, "hotreload");
+            look.Switch(T("clientcfg-lookhooks-short"), T("clientcfg-lookhooks"), on => { if (!composing) { Cfg.LookHooks = on; Changed(); } }, "lookhooks");
+            double y = look.End();
+
+            // The watch's icon and glow.
+            var watch = new GuiGroup(capi, c, 0, y, Width, T("clientcfg-watch"));
+            watch.Switch(T("clientcfg-icon"), null, on => { Cfg.WatchIcon = on; Changed(); }, "icon");
+            c.AddSlider(v => { if (!composing) { Cfg.WatchIconSize = v; Changed(); } return true; }, watch.Labelled(T("clientcfg-size")).WithFixedOffset(0, 4).WithFixedHeight(22), "size");
+            c.AddDropDown(VintageEClientConfig.Positions, posNames, posIndex, (code, sel) => { Cfg.WatchIconPosition = code; Changed(); }, watch.Labelled(T("clientcfg-position")), "position");
+            ElementBounds off = watch.Labelled(T("clientcfg-offset"));
+            c.AddStaticText("x", label, ElementBounds.Fixed(off.fixedX, off.fixedY + 5, 16, 22))
+             .AddNumberInput(ElementBounds.Fixed(off.fixedX + 18, off.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.WatchIconOffsetX = n; Changed(); } }, label, "offx")
+             .AddStaticText("y", label, ElementBounds.Fixed(off.fixedX + 134, off.fixedY + 5, 16, 22))
+             .AddNumberInput(ElementBounds.Fixed(off.fixedX + 152, off.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.WatchIconOffsetY = n; Changed(); } }, label, "offy");
+            watch.Switch(T("clientcfg-glow"), null, on => { Cfg.WatchGlow = on; Changed(); }, "glow");
+            ElementBounds colour = watch.Labelled(T("clientcfg-color"));
+            c.AddDropDown(colorValues, colorNames, colorIndex, OnColorPick, ElementBounds.Fixed(colour.fixedX, colour.fixedY, 150, 30), "colorpick")
+             .AddTextInput(ElementBounds.Fixed(colour.fixedX + 158, colour.fixedY, colour.fixedWidth - 158, 30), OnColorTyped, label, "color");
+            double leftEnd = watch.End();
+
+            // Second column: the EMC display and the learned line (1.28.0).
+            var emc = new GuiGroup(capi, c, Column2, top, Width, T("clientcfg-emc"));
+            emc.Switch(T("clientcfg-emchud"), T("clientcfg-emchud") + "\n" + T("clientcfg-emchud-note"), on => { if (!composing) { Cfg.EmcHud = on; Changed(); } }, "emchud", 0, true);
+            c.AddDropDown(VintageEClientConfig.Positions, posNames, hudPosIndex, (code, sel) => { if (!composing) { Cfg.EmcHudPosition = code; Changed(); } }, emc.Labelled(T("clientcfg-position")), "emchudposition");
+            ElementBounds hudOff = emc.Labelled(T("clientcfg-offset"));
+            c.AddStaticText("x", label, ElementBounds.Fixed(hudOff.fixedX, hudOff.fixedY + 5, 16, 22))
+             .AddNumberInput(ElementBounds.Fixed(hudOff.fixedX + 18, hudOff.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetX = n; Changed(); } }, label, "emchudoffx")
+             .AddStaticText("y", label, ElementBounds.Fixed(hudOff.fixedX + 134, hudOff.fixedY + 5, 16, 22))
+             .AddNumberInput(ElementBounds.Fixed(hudOff.fixedX + 152, hudOff.fixedY, 100, 30), t => { if (!composing && int.TryParse(t, NumberStyles.Integer, CultureInfo.InvariantCulture, out int n)) { Cfg.EmcHudOffsetY = n; Changed(); } }, label, "emchudoffy");
+            emc.End();
+            // The learned line, with "in colour" under it and set in a little, as a part of it (1.29.8).
+            var learned = new GuiGroup(capi, c, Column2, emc.Y + GuiKit.Pad - GuiKit.Gap + GuiKit.GroupGap, Width, T("clientcfg-learned"));
+            learned.Switch(T("clientcfg-learnedtip-short"), T("clientcfg-learnedtip"), on => { if (!composing) { Cfg.LearnedTooltip = on; Changed(); } }, "learnedtip");
+            learned.Switch(T("clientcfg-learnedtip-color-short"), T("clientcfg-learnedtip-color"), on => { if (!composing) { Cfg.LearnedTooltipColors = on; Changed(); } }, "learnedtipcolor", 20);
+            learned.End();
+
+            // Where this is kept, as a file with a hint, and Done.
+            double bottom = leftEnd - GuiKit.GroupGap - 30;
+            c.AddSymbol(Sym.File, ElementBounds.Fixed(Column2 + 4, bottom + 4, 22, 22), GuiKit.Dim, T("clientcfg-note"))
+             .AddStaticText(".vintagee", GuiKit.Small(GuiKit.Faint), ElementBounds.Fixed(Column2 + 32, bottom + 7, 120, 20))
+             .AddSmallButton(T("clientcfg-done"), () => TryClose(), ElementBounds.Fixed(Column2 + Width - 120, bottom, 120, 30));
+            SingleComposer = c.EndChildElements().Compose();
 
             SingleComposer.GetSwitch("hotreload").SetValue(Cfg.HotLooksReload);
             SingleComposer.GetSwitch("lookhooks").SetValue(Cfg.LookHooks);

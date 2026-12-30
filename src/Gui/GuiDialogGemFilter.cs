@@ -39,17 +39,17 @@ namespace VintageE
             double width = TabletMagnet.FilterSlots * slot;
             double top = GuiStyle.TitleBarHeight + 4;
             CairoFont detail = CairoFont.WhiteDetailText();
+            // The new look (1.30.0): the switch, the slots and a help mark. What the two sentences said is the hint of the
+            // switch (what it eats now) and of the help mark (how to list a thing).
             string help = Lang.Get("vintagee:density-filter-help");
-            double helpHeight = GuiLayout.TextHeight(capi, detail, help, width);
-
-            ElementBounds modeBounds = ElementBounds.Fixed(0, top, 220, 26);
-            ElementBounds labelBounds = ElementBounds.Fixed(0, top + 34, width, 22);
-            ElementBounds gridBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, top + 58, TabletMagnet.FilterSlots, 1);
-            ElementBounds helpBounds = ElementBounds.Fixed(0, top + 58 + slot + 8, width, helpHeight + 4);
+            string mode = Lang.Get(composedOnly ? "vintagee:density-mode-only" : "vintagee:density-mode-except");
+            ElementBounds modeBounds = ElementBounds.Fixed(0, top, Math.Min(width - 34, GuiLayout.ButtonWidth(mode, 160)), 26);
+            ElementBounds helpBounds = ElementBounds.Fixed(width - 24, top + 2, 22, 22);
+            ElementBounds gridBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, 0, top + 26 + GuiKit.Gap + 2, TabletMagnet.FilterSlots, 1);
 
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(GuiStyle.ElementToDialogPadding);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(modeBounds, labelBounds, gridBounds, helpBounds);
+            bgBounds.WithChildren(modeBounds, gridBounds, helpBounds);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog.WithAlignment(EnumDialogArea.CenterMiddle);
 
             string title = gem?.GetName() ?? Lang.Get("vintagee:item-trinket-gemofeternaldensity");
@@ -59,10 +59,10 @@ namespace VintageE
                 .AddShadedDialogBG(bgBounds)
                 .AddDialogTitleBar(title, () => TryClose())
                 .BeginChildElements(bgBounds)
-                    .AddSmallButton(Lang.Get(composedOnly ? "vintagee:density-mode-only" : "vintagee:density-mode-except"), OnMode, modeBounds, EnumButtonStyle.Small, "mode")
-                    .AddDynamicText("", detail, labelBounds, "label")
+                    .AddSmallButton(mode, OnMode, modeBounds, EnumButtonStyle.Small, "mode")
+                    .AddAutoSizeHoverText("", detail, 360, modeBounds.FlatCopy(), "label")
+                    .AddHelp(helpBounds, help)
                     .AddItemSlotGrid(filterInv, OnSlotPacket, TabletMagnet.FilterSlots, gridBounds, "grid")
-                    .AddStaticText(help, detail, helpBounds)
                 .EndChildElements()
                 .Compose();
             shown = null;
@@ -110,7 +110,7 @@ namespace VintageE
                 filterInv[i].Itemstack = icon;
             }
             int listed = filter.Count(f => f != null);
-            SingleComposer?.GetDynamicText("label")?.SetNewText(Lang.Get(only ? "vintagee:density-filter-only" : listed == 0 ? "vintagee:density-filter-none" : "vintagee:density-filter-except", listed));
+            SingleComposer?.GetHoverText("label")?.SetNewText(Lang.Get(only ? "vintagee:density-filter-only" : listed == 0 ? "vintagee:density-filter-none" : "vintagee:density-filter-except", listed));
         }
 
         bool OnMode()

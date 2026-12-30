@@ -180,15 +180,15 @@ namespace VintageE
                 learnSlotBounds = null, learnLabelBounds = null, chargeSlotBounds = null, chargeLabelBounds = null, searchBounds = null, sortBounds = null, gridBounds = null,
                 prevBounds = null, pageBounds = null, nextBounds = null, helpBounds = null, craftBounds = null,
                 magnetTitleBounds = null, modeBounds = null, magnetSlotBounds = null, magnetHintBounds = null, filterLabelBounds = null, filterBounds = null,
-                mineBounds = null;
+                mineBounds = null, magnetPanelBounds = null;
 
             // Lays the window out with the explanations shown or not and that many rows of known items; returns its height.
             double Layout(bool showHelp, int gridRows)
             {
                 // Header: EMC on the left with the known count and the Help button under it, the three slots on the right;
                 // the hint wraps under the button. EMC has its own line, so a big balance (billions) doesn't run into the slots.
-                emcBounds = ElementBounds.Fixed(0, top + 4, leftWidth, 28);
-                knownBounds = ElementBounds.Fixed(0, top + 30, leftWidth, 22);
+                emcBounds = ElementBounds.Fixed(34, top + 5, leftWidth - 34, 28);
+                knownBounds = ElementBounds.Fixed(34, top + 33, leftWidth - 34, 22);
                 helpButtonBounds = ElementBounds.Fixed(0, top + 56, 110, 24);
                 burnHintBounds = ElementBounds.Fixed(0, top + 86, leftWidth, burnHintHeight);
                 burnSlotBounds = ElementStdBounds.SlotGrid(EnumDialogArea.None, width - slot, top + 8, 1, 1);
@@ -242,6 +242,7 @@ namespace VintageE
                     bottom = showFilter ? fy + slot : fy - 4;
                     mineBounds = ElementBounds.Fixed(0, bottom + 8, 320, 28);
                     bottom += 40;
+                    magnetPanelBounds = ElementBounds.Fixed(-8, y - 4, width + 16, bottom - y + 8);
                 }
                 // The frame around it, and a little air above and below so it clears the screen's edges.
                 return bottom + 2 * GuiStyle.ElementToDialogPadding + 24;
@@ -277,8 +278,13 @@ namespace VintageE
                 .AddShadedDialogBG(bgBounds)
                 .AddDialogTitleBar(title, () => TryClose())
                 .BeginChildElements(bgBounds)
+                    // The two numbers a player looks for, each behind its symbol; the sentence is the hint.
+                    .AddSymbol(Sym.Emc, ElementBounds.Fixed(2, top + 5, 26, 26), GuiKit.Head)
                     .AddDynamicText("", CairoFont.WhiteSmallishText(), emcBounds, "emc")
-                    .AddDynamicText("", detail, knownBounds, "known")
+                    .AddAutoSizeHoverText("", CairoFont.WhiteDetailText(), 360, ElementBounds.Fixed(0, top + 3, leftWidth, 28), "emctip")
+                    .AddSymbol(Sym.Known, ElementBounds.Fixed(6, top + 34, 18, 18), GuiKit.Dim)
+                    .AddDynamicText("", GuiKit.Small(), knownBounds, "known")
+                    .AddAutoSizeHoverText("", CairoFont.WhiteDetailText(), 360, ElementBounds.Fixed(0, top + 32, leftWidth, 22), "knowntip")
                     .AddSmallButton(Lang.Get(helpShown ? "vintagee:gui-help-hide" : "vintagee:gui-help-show"), OnHelpToggle, helpButtonBounds, EnumButtonStyle.Small, "helpbutton")
                     .AddItemSlotGrid(burnInv, OnSlotPacket, 1, burnSlotBounds, "burnslot")
                     .AddStaticText(Lang.Get("vintagee:gui-burn-label"), CairoFont.WhiteDetailText().WithOrientation(EnumTextOrientation.Center), burnLabelBounds)
@@ -308,11 +314,14 @@ namespace VintageE
             {
                 composedExclude = TabletMagnet.Excludes(tabletNow);
                 composedMagnet = hasMagnet;
-                composer.AddStaticText(Lang.Get("vintagee:magnet-title"), CairoFont.WhiteSmallishText(), magnetTitleBounds);
+                composer.AddPanel(magnetPanelBounds);
+                composer.AddStaticText(Lang.Get("vintagee:magnet-title"), GuiKit.Title(), magnetTitleBounds);
                 if (showFilter) composer.AddSmallButton(Lang.Get(composedExclude ? "vintagee:magnet-mode-except" : "vintagee:magnet-mode-only"), OnMagnetMode, modeBounds, EnumButtonStyle.Small, "magnetmode");
                 composer.AddItemSlotGrid(magnetInv, OnSlotPacket, 1, magnetSlotBounds, "magnetslot");
                 if (helpShown) composer.AddStaticText(magnetHint, detail, magnetHintBounds);
                 composer.AddDynamicText("", detail, filterLabelBounds, "filterlabel");
+                // With the help folded away the line is a few words, and its sentence is the hint.
+                if (!helpShown) composer.AddAutoSizeHoverText("", CairoFont.WhiteDetailText(), 380, filterLabelBounds.FlatCopy(), "filtertip");
                 if (showFilter) composer.AddItemSlotGrid(filterInv, OnSlotPacket, TabletMagnet.FilterSlots, filterBounds, "filtergrid");
                 composer.AddSmallButton(Lang.Get(mineOn ? "vintagee:mine-on" : "vintagee:mine-off"), OnMineToggle, mineBounds, EnumButtonStyle.Small, "minebutton");
                 composer.AddHoverText(Lang.Get("vintagee:mine-hint"), CairoFont.WhiteSmallText(), 400, mineBounds.FlatCopy(), "minetip");
@@ -468,11 +477,13 @@ namespace VintageE
             shownEmc = emc;
             // The full number while it fits; past that, a short form (1.23 billion) so the header stays readable.
             CairoFont emcFont = CairoFont.WhiteSmallishText();
-            string emcText = Lang.Get("vintagee:gui-emc", EmcFormat.Total(emc));
+            string emcText = EmcFormat.Total(emc);
             double scale = RuntimeEnv.GUIScale <= 0 ? 1 : RuntimeEnv.GUIScale;
-            if (emcFont.GetTextExtents(emcText).Width / scale > SingleComposer.GetDynamicText("emc").Bounds.fixedWidth - 4) emcText = Lang.Get("vintagee:gui-emc", EmcFormat.ShortTotal(emc));
+            if (emcFont.GetTextExtents(emcText).Width / scale > SingleComposer.GetDynamicText("emc").Bounds.fixedWidth - 4) emcText = EmcFormat.ShortTotal(emc);
             SingleComposer.GetDynamicText("emc").SetNewText(emcText);
-            SingleComposer.GetDynamicText("known").SetNewText(Lang.Get("vintagee:gui-known", known.Length));
+            SingleComposer.GetHoverText("emctip")?.SetNewText(Lang.Get("vintagee:gui-emc-hint", EmcFormat.Total(emc)));
+            SingleComposer.GetDynamicText("known").SetNewText(known.Length.ToString("#,0"));
+            SingleComposer.GetHoverText("knowntip")?.SetNewText(Lang.Get("vintagee:gui-known-hint", known.Length));
             SingleComposer.GetDynamicText("page").SetNewText((page + 1) + " / " + pages);
             if (IsTablet) RefreshMagnet(true);
         }
@@ -519,9 +530,10 @@ namespace VintageE
                 capi.Event.EnqueueMainThreadTask(() => { if (IsOpened()) { Compose(); Refresh(true); } }, "vintagee-table-recompose");
                 return;
             }
-            string state = magnet == null ? Lang.Get("vintagee:magnet-none")
-                : exclude ? Lang.Get("vintagee:magnet-filter-except") : filter.All(f => f == null) ? Lang.Get("vintagee:magnet-filter-empty") : Lang.Get("vintagee:magnet-filter-only");
-            SingleComposer?.GetDynamicText("filterlabel")?.SetNewText(state);
+            string which = magnet == null ? "none" : exclude ? "filter-except" : filter.All(f => f == null) ? "filter-empty" : "filter-only";
+            string state = Lang.Get("vintagee:magnet-" + which);
+            SingleComposer?.GetDynamicText("filterlabel")?.SetNewText(helpShown ? state : Lang.Get("vintagee:magnet-short-" + which));
+            SingleComposer?.GetHoverText("filtertip")?.SetNewText(state);
         }
 
         void OnSearchChanged(string text)
