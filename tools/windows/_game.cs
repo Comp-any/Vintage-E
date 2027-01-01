@@ -17,6 +17,14 @@ static class Ve
     public static string Here([CallerFilePath] string file = "") => Path.GetDirectoryName(file);
 
     static readonly Dictionary<Preview, Dictionary<string, CollectibleObject>> worlds = new Dictionary<Preview, Dictionary<string, CollectibleObject>>();
+    static readonly Dictionary<Preview, (System.Func<object[], object> item, System.Func<object[], object> block)> reals = new Dictionary<Preview, (System.Func<object[], object>, System.Func<object[], object>)>();
+
+    /// <summary>The preview's own item or block of this code, if it has one. A name that is there to try a long name stays made up.</summary>
+    static T Real<T>(Preview p, AssetLocation loc, string name, bool block) where T : CollectibleObject
+    {
+        if (name != null && name.Contains("very long name")) return null;
+        try { return (block ? reals[p].block : reals[p].item)?.Invoke(new object[] { loc }) as T; } catch { return null; }
+    }
 
     /// <summary>The game's things by "i:domain:path" / "b:domain:path". Made on first use.</summary>
     public static Dictionary<string, CollectibleObject> World(Preview p)
@@ -24,8 +32,13 @@ static class Ve
         if (worlds.TryGetValue(p, out var known)) return known;
         var things = worlds[p] = new Dictionary<string, CollectibleObject>();
         var world = (Fake)(object)p.Api.World;
-        world.On("GetItem", a => a[0] is AssetLocation l ? (things.TryGetValue("i:" + l, out var c) ? c as Item : null) : things.Values.OfType<Item>().FirstOrDefault(i => i.Id == (int)a[0]));
-        world.On("GetBlock", a => a[0] is AssetLocation l ? (things.TryGetValue("b:" + l, out var c) ? c as Block : null) : a[0] is int id ? things.Values.OfType<Block>().FirstOrDefault(b => b.Id == id) : null);
+        // The preview knows the game's own items and blocks, and the mod's, with their pictures: those are used where there are any, and only the rest is made up.
+        var handlers = typeof(Fake).GetField("on", BindingFlags.NonPublic | BindingFlags.Instance)?.GetValue(world) as System.Collections.IDictionary;
+        var realItem = handlers != null && handlers.Contains("GetItem") ? handlers["GetItem"] as System.Func<object[], object> : null;
+        var realBlock = handlers != null && handlers.Contains("GetBlock") ? handlers["GetBlock"] as System.Func<object[], object> : null;
+        reals[p] = (realItem, realBlock);
+        world.On("GetItem", a => a[0] is AssetLocation l ? (things.TryGetValue("i:" + l, out var c) ? c as Item : realItem?.Invoke(a)) : (things.Values.OfType<Item>().FirstOrDefault(i => i.Id == (int)a[0]) ?? realItem?.Invoke(a)));
+        world.On("GetBlock", a => a[0] is AssetLocation l ? (things.TryGetValue("b:" + l, out var c) ? c as Block : realBlock?.Invoke(a)) : a[0] is int id ? (things.Values.OfType<Block>().FirstOrDefault(b => b.Id == id) ?? realBlock?.Invoke(a)) : null);
         world.On("Items", _ => things.Values.OfType<Item>().ToList());
         world.On("Blocks", _ => things.Values.OfType<Block>().ToList());
         world.On("Collectibles", _ => things.Values.ToList());
@@ -61,8 +74,9 @@ static class Ve
         var things = World(p);
         if (things.TryGetValue("i:" + code, out var have)) return (Item)have;
         var loc = new AssetLocation(code);
+        Item item = Real<Item>(p, loc, name, false);
         name ??= Lang.Get(loc.Domain + ":item-" + loc.Path);
-        Item item = p.MakeItem(name, code);
+        item ??= p.MakeItem(name, code);
         things["i:" + code] = item;
         return item;
     }
@@ -72,6 +86,8 @@ static class Ve
         var things = World(p);
         if (things.TryGetValue("b:" + code, out var have)) return (Block)have;
         var loc = new AssetLocation(code);
+        Block real = Real<Block>(p, loc, name, true);
+        if (real != null) { things["b:" + code] = real; return real; }
         if (name != null) p.AddText(loc.Domain + ":block-" + loc.Path, name);
         var block = new Block { Code = loc, BlockId = 1000 + things.Count, MaxStackSize = 64, Textures = new Dictionary<string, CompositeTexture>() };
         Api(block, p);

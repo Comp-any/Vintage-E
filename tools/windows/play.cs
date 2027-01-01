@@ -123,7 +123,15 @@ static class PlayWindows
     // ---- the Gem of Eternal Density's filter ----
 
     [Window("gem-filter-empty")]
-    static void Gem(Preview p) => p.Show(new GuiDialogGemFilter(p.Api, Mod(p, 100m)));
+    static void Gem(Preview p)
+    {
+        var mod = Mod(p, 100m);
+        // The window closes by itself when no gem is held.
+        var gem = Thing<ItemEmcTrinket>(p, "vintagee:trinket-gemofeternaldensity");
+        Preview.Set(gem, "kind", "gemofeternaldensity");
+        p.Api.World.Player.InventoryManager.ActiveHotbarSlot.Itemstack = new ItemStack(gem);
+        p.Show(new GuiDialogGemFilter(p.Api, mod));
+    }
 
     // ---- the Energy Condenser ----
 
@@ -183,19 +191,12 @@ static class PlayWindows
 
     // ---- the alchemical book ----
 
-    /// <summary>A player who stands somewhere, with nothing in the hands.</summary>
-    sealed class Me : EntityPlayer
-    {
-        public override ItemSlot LeftHandItemSlot => null;
-        public override ItemSlot RightHandItemSlot => null;
-    }
-
     static GuiDialogAlchemicalBook Book(Preview p, AlchemicalBookStatePacket state)
     {
         var mod = Mod(p, 100m);
-        var me = new Me();
-        me.Pos.SetPos(100, 110, -200);
-        ((Fake)(object)p.Api.World.Player).Is("Entity", me);
+        // The player stands somewhere with the book in the hand.
+        p.Player.Pos.SetPos(100, 110, -200);
+        p.Api.World.Player.InventoryManager.ActiveHotbarSlot.Itemstack = new ItemStack(Thing<ItemAlchemicalBook>(p, "vintagee:alchemicalbook-basic"));
         var d = (GuiDialogAlchemicalBook)Activator.CreateInstance(typeof(GuiDialogAlchemicalBook), BindingFlags.Instance | BindingFlags.NonPublic, null, new object[] { p.Api, mod }, null);
         Preview.Set(d, "state", state);
         Ve.Do(d, "Compose");
