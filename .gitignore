@@ -8,3 +8,11 @@ release/
 /preview.png
 __pycache__/
 *.pyc
+vs/
+ci/
+out/
+out-beside/
+build-out/
+vsdata*/
+extra-mods/
+server-commands-*.txt

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
 using System.Linq;
+using TestHarness;
 using Vintagestory.API.Common;
 using Vintagestory.API.Common.Entities;
 using Vintagestory.API.Datastructures;
@@ -12,7 +13,7 @@ using Vintagestory.API.Server;
 namespace VintageE
 {
     /// <summary>
-    /// Timings of the mod's own hot paths, run by the self-test (SelfTestOnStart) and written into its report as lines
+    /// Timings of the mod's own hot paths, run by the tests and written into the log as lines
     /// starting "BENCH". They are how a change that is meant to make something faster is checked: the same line from
     /// the run before and the run after, on the same kind of machine. Each figure is the best of several rounds, after
     /// a warm-up; "B/call" is what one call allocates, which doesn't vary from run to run the way time does.
@@ -133,6 +134,15 @@ namespace VintageE
                 if (fx.NextCropStage(ba.GetBlock(pos)) != null) n++;
             }
             return n;
+        }
+
+        // Alone in its tick and before nearly all other live tests: it holds the game thread for seconds.
+        [LiveTest("Benchmarks: the mod's own hot paths")]
+        static void Timings(Ctx c, BlockPos at)
+        {
+            EntityPos spawn = c.World.DefaultSpawnPosition;
+            int x = (int)spawn.X - 20, z = (int)spawn.Z - 20; // real land, away from what the tests place
+            Run(c.Sapi.ModLoader.GetModSystem<VintageEModSystem>(), c.Sapi, new BlockPos(x, c.Ba.GetTerrainMapheightAt(new BlockPos(x, 0, z)) + 1, z), c.Note);
         }
 
         /// <param name="site">A spot in loaded chunks where blocks may be scanned (and ripe crops harvested, still water frozen).</param>

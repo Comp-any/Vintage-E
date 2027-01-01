@@ -1,7 +1,7 @@
 name: Test on a real server
 
 # Downloads the real Vintage Story server, compiles the mod against the game's own DLLs, starts a fresh world
-# with the mod installed and records what the EMC mapper did (every value and where it came from, everything
+# with the mod installed, runs its tests (tests/, by .github/scripts/build.sh and smoke.sh) and records what the EMC mapper did (every value and where it came from, everything
 # still missing, the server log). Results are pushed to the "ci-analysis" branch, alongside small summaries of
 # vanilla tool/board data used while developing the mod. Run it from the Actions tab.
 on:
@@ -70,8 +70,9 @@ jobs:
           for name in "vs_server_linux-x64_${VS_VERSION}.tar.gz" "vs_server_${VS_VERSION}.tar.gz"; do
             if curl -fsSL -o server.tar.gz "https://cdn.vintagestory.at/gamefiles/stable/$name"; then echo "got $name"; break; fi
           done
-          mkdir -p vs && tar -xzf server.tar.gz -C vs
-          vsdir=$(dirname "$(find "$PWD/vs" -name VintagestoryServer.dll | head -1)")
+          mkdir -p vs && tar -xzf server.tar.gz -C vs && rm server.tar.gz
+          test -f vs/VintagestoryServer.dll
+          vsdir="$PWD/vs"
           echo "VSDIR=$vsdir" >> "$GITHUB_ENV"
           ls "$vsdir" | head -60
           ls "$vsdir/Lib" | head -80 || true
@@ -85,23 +86,15 @@ jobs:
           fi
           ls -la "$VSDIR/Lib/cairo-sharp.dll" "$VSDIR/VintagestoryAPI.dll" "$VSDIR/Lib/Newtonsoft.Json.dll" "$VSDIR/Lib/protobuf-net.dll"
 
-      - name: Compile against the real game
-        run: |
-          set -o pipefail
-          export VINTAGE_STORY="$VSDIR"
-          dotnet build VintageE.csproj -c Release 2>&1 | tee build.log
-          ls -la bin/Release/Mods/vintagee
+      - name: Build the mod and its tests
+        # tests/ and tools/harness are small mods of their own that only the test server gets
+        run: bash .github/scripts/build.sh
 
-      - name: Run a server with the mod
+      - name: Download the mods to run beside it
+        # into extra-mods/, where smoke.sh takes them from
         run: |
           set +e
-          data="$PWD/data"
-          mkdir -p "$data/Mods" "$data/ModConfig"
-          cp -r bin/Release/Mods/vintagee "$data/Mods/"
-          # Vintage Doctor, when asked for: with it installed Vintage-E hands its doctor over, and the self-test uses /doctor.
-          # The newest release (public repository, no token needed), else the copy kept in tools/vendor/vintagedoctor
-          # (.github/scripts/get-doctor.sh; analysis/doctor-version.txt says which).
-          if [ "$DOCTOR" = "true" ]; then vd=$(DOCTOR_NOTE=analysis/doctor-version.txt bash .github/scripts/get-doctor.sh); [ -n "$vd" ] && cp "$vd" "$data/Mods/" && echo "added Vintage Doctor: $(basename "$vd")"; fi
+          mkdir -p extra-mods
           # The Mod DB's most-downloaded content mods, when asked for.
           if [ -n "$TOP_MODS" ]; then
             python3 tools/ci_top_mods.py "$TOP_MODS" "$VS_VERSION" topmods.txt
@@ -115,7 +108,7 @@ jobs:
             ids=$(echo "$EXTRA_MODS" | tr -d ' ')
             curl -fsSL "https://mods.vintagestory.at/api/v2/mods/install-information?ids=${ids}&gv=${VS_VERSION}" -o extra.json || echo '{}' > extra.json
             cat extra.json; echo
-            python3 - "$data/Mods" "$VS_VERSION" <<'PY'
+            python3 - extra-mods "$VS_VERSION" <<'PY'
           import json, sys, time, urllib.request
           info = json.load(open("extra.json")).get("data", {})
           gv = sys.argv[2]
@@ -152,17 +145,17 @@ jobs:
                       print("download of", mod, "failed (try", attempt + 1, "of 3):", e)
                       time.sleep(5 * (attempt + 1))
           PY
-            ls -la "$data/Mods"
+            ls -la extra-mods
           fi
           # Mods given by URL (an older release than this game version), kept to copy into the results.
           mkdir -p "$GITHUB_WORKSPACE/extra-zips"
           for url in $EXTRA_MOD_URLS; do
             name=$(basename "${url%%\?*}")
             curl -fsSL "$url" -o "$GITHUB_WORKSPACE/extra-zips/$name" || { echo "could not download $url"; continue; }
-            if [ "$KEEP_ZIPS" = "true" ]; then cp "$GITHUB_WORKSPACE/extra-zips/$name" "$data/Mods/$name"; echo "added $name exactly as downloaded"; continue; fi
+            if [ "$KEEP_ZIPS" = "true" ]; then cp "$GITHUB_WORKSPACE/extra-zips/$name" "extra-mods/$name"; echo "added $name exactly as downloaded"; continue; fi
             # Zips packed on Windows with backslash paths (assets\domain\...) load no assets on a Linux server; the
             # server copy gets forward slashes so the mod can be tested (the copy in the results is the original).
-            python3 - "$GITHUB_WORKSPACE/extra-zips/$name" "$data/Mods/$name" <<'PY'
+            python3 - "$GITHUB_WORKSPACE/extra-zips/$name" "extra-mods/$name" <<'PY'
           import sys, zipfile
           src, dst = sys.argv[1], sys.argv[2]
           fixed = 0
@@ -175,50 +168,38 @@ jobs:
           print("added", dst, "(" + str(fixed) + " backslash paths fixed)" if fixed else "")
           PY
           done
-          # A look other than the default, so the self-test can check it: ProjectE's originals for runs started by hand
-          # (with ProjectE's sounds), New for pushes to ci/** (or set it with the "look" input). Both looks are checked either way, on copies.
-          echo "{ \"DumpValuesOnStart\": true, \"CacheEmcValues\": false, \"SelfTestOnStart\": true, \"Look\": \"${LOOK}\", \"ProjectESounds\": true, \"Expansion\": ${EXPANSION} }" > "$data/ModConfig/vintagee.json"
-          cat "$data/ModConfig/vintagee.json"
-          cd "$VSDIR"
-          dotnet VintagestoryServer.dll --dataPath "$data" > "$GITHUB_WORKSPACE/server-console.log" 2>&1 &
-          pid=$!
-          waits=240; [ -n "$TOP_MODS" ] && waits=400
-          for i in $(seq 1 $waits); do
-            if [ -n "$(find "$data" -name emc-values.csv 2>/dev/null | head -1)" ]; then
-              echo "values written after $((i*5))s"
-              for j in $(seq 1 70); do
-                if [ -n "$(find "$data" -name selftest.txt 2>/dev/null | head -1)" ]; then echo "self-test finished"; break; fi
-                sleep 5
-              done
-              sleep 5; break
-            fi
-            if ! kill -0 $pid 2>/dev/null; then echo "server exited early"; break; fi
-            sleep 5
-          done
-          kill -INT $pid 2>/dev/null; sleep 15; kill -9 $pid 2>/dev/null
-          cd "$GITHUB_WORKSPACE"
-          tail -40 server-console.log
+
+      - name: Run the tests on a real server
+        # smoke.sh writes the settings the tests need; the look is ProjectE's originals for runs started by hand, New for pushes to ci/** (or the "look"
+        # input). Both looks are checked either way, on copies. With "doctor" it also installs the newest Vintage Doctor (.github/scripts/get-doctor.sh):
+        # Vintage-E then hands its doctor over, and the tests use /doctor. This step fails when a test does.
+        run: |
+          export VE_LOOK="$LOOK" VE_EXPANSION="$EXPANSION"
+          [ -n "$TOP_MODS" ] && export START_SECONDS=2000 SELFTEST_SECONDS=1200
+          if [ "$DOCTOR" = "true" ]; then round=doctor; else round=alone; fi
+          echo "ROUND=$round" >> "$GITHUB_ENV"
+          bash .github/scripts/smoke.sh "$round"
 
       - name: Collect results
         if: always()
         run: |
           pip install json5 pillow numpy >/dev/null
           mkdir -p analysis
-          find data -name 'emc-*.csv' -exec cp {} analysis/ \;
-          find data -name 'selftest.txt' -exec cp {} analysis/ \;
-          find data -name 'diagnose-*.txt' -exec cp {} analysis/ \;
-          find data -name 'bug-report.txt' -exec cp {} analysis/ \;
+          find vsdata -name 'emc-*.csv' -exec cp {} analysis/ \;
+          cp "ci/$ROUND/summary.txt" analysis/selftest.txt 2>/dev/null || true
+          cp "ci/$ROUND/verdict.txt" ci/doctor-version.txt ci/doctor/doctor-section.txt analysis/ 2>/dev/null || true
+          find vsdata -name 'diagnose-*.txt' -exec cp {} analysis/ \;
+          find vsdata -name 'bug-report.txt' -exec cp {} analysis/ \;
           # What Vintage Doctor wrote (its last page, its check-up after start-up), when it ran alongside.
-          if [ -d data/ModData/vintagedoctor ]; then mkdir -p analysis/vintagedoctor && cp data/ModData/vintagedoctor/*.txt analysis/vintagedoctor/ 2>/dev/null || true; fi
-          cp data/Logs/server-main.log analysis/server-main-full.log 2>/dev/null || true
+          if [ -d vsdata/ModData/vintagedoctor ]; then mkdir -p analysis/vintagedoctor && cp vsdata/ModData/vintagedoctor/*.txt analysis/vintagedoctor/ 2>/dev/null || true; fi
+          cp vsdata/Logs/server-main.log analysis/server-main-full.log 2>/dev/null || true
           # The mod built against the real game DLLs, zipped for release.
           version=$(python3 -c "import json;print(json.load(open('modinfo.json'))['version'])")
-          if [ -f bin/Release/Mods/vintagee/VintageE.dll ]; then
-            (cd bin/Release/Mods/vintagee && zip -qr "$GITHUB_WORKSPACE/analysis/vintagee_${version}.zip" modinfo.json moddb.json modicon.png VintageE.dll THIRD-PARTY-NOTICES.md assets)
-          fi
-          cp server-console.log build.log analysis/ || true
-          cp data/Logs/*crash* analysis/ 2>/dev/null || true
-          for f in data/Logs/server-main.log data/Logs/server-debug.log; do [ -f "$f" ] && grep -iE "vintagee|vintage-e|EMC|error|exception" "$f" | head -3000 > "analysis/$(basename "$f" .log)-filtered.log"; done
+          cp "out/vintagee_${version}.zip" analysis/ 2>/dev/null || true
+          cp ci/build.log analysis/ || true
+          cp "ci/$ROUND/server-stdout.log" analysis/server-console.log 2>/dev/null || true
+          cp vsdata/Logs/*crash* analysis/ 2>/dev/null || true
+          for f in vsdata/Logs/server-main.log vsdata/Logs/server-debug.log; do [ -f "$f" ] && grep -iE "vintagee|vintage-e|EMC|error|exception" "$f" | head -3000 > "analysis/$(basename "$f" .log)-filtered.log"; done
           [ -n "$VSDIR" ] && python3 tools/ci_extract.py "$VSDIR/assets" analysis || echo "no game assets" > analysis/extract-errors.txt
           # The "New" look uses the game's own textures, which only the client has: list them (paths, sizes, average
           # colours) and draw the New look's models with them (look-new-preview.png, look-new-missing.txt).
@@ -237,11 +218,11 @@ jobs:
             echo "no client assets" > analysis/look-new-missing.txt
           fi
           echo "game=${VS_VERSION} commit=${GITHUB_SHA} run=${GITHUB_RUN_ID} extraMods=${EXTRA_MODS} doctor=${DOCTOR}" > analysis/README.txt
-          ls data/Mods > analysis/mods.txt 2>/dev/null || true
+          ls vsdata/Mods > analysis/mods.txt 2>/dev/null || true
           # What the other mods (and the game) say about the patterns in tools/ci_mod_grep.txt.
-          [ -n "$EXTRA_MODS$EXTRA_MOD_URLS" ] && python3 tools/ci_mod_grep.py data/Mods "${VSDIR:+$VSDIR/assets}" tools/ci_mod_grep.txt analysis/mod-grep.txt || true
+          [ -n "$EXTRA_MODS$EXTRA_MOD_URLS" ] && python3 tools/ci_mod_grep.py vsdata/Mods "${VSDIR:+$VSDIR/assets}" tools/ci_mod_grep.txt analysis/mod-grep.txt || true
           # Which other mods' code uses the game APIs Vintage-E builds on (e.g. the handbook page hook Emc Craft adds its link through).
-          [ -n "$EXTRA_MODS" ] && python3 tools/ci_dll_grep.py data/Mods analysis/dll-grep.txt ICustomHandbookPageContent OnHandbookPageComposed OnHandbookRecipeRender || true
+          [ -n "$EXTRA_MODS" ] && python3 tools/ci_dll_grep.py vsdata/Mods analysis/dll-grep.txt ICustomHandbookPageContent OnHandbookPageComposed OnHandbookRecipeRender || true
           [ -n "$EXTRA_MOD_URLS" ] && cp -r "$GITHUB_WORKSPACE/extra-zips" analysis/ || true
           ls -la analysis
 

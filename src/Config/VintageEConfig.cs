@@ -294,10 +294,6 @@ namespace VintageE
         [System.ComponentModel.Description("After every mapping, run the /emc diagnose check-up and tell admins who join how many things it found worth fixing (nothing is said when it finds none).")]
         public bool CheckupOnStart = true;
 
-        /// <summary>Development only: builds a few test furnaces/projectiles near spawn after start-up and writes ModData/vintagee/selftest.txt. Used by the GitHub server test.</summary>
-        [System.ComponentModel.Description("Development only: builds a few test furnaces/projectiles near spawn after start-up and writes ModData/vintagee/selftest.txt. Used by the GitHub server test.")]
-        public bool SelfTestOnStart = false;
-
         /// <summary>Dark and Red Matter arrows go back to whoever shot them a moment after they land (1.29.15). False: they stay where they land.</summary>
         [System.ComponentModel.Description("Dark and Red Matter arrows come back into the inventory of whoever shot them, a second after they come to rest, for MatterArrowReturnCost EMC each. False: they stay where they land, to be picked up like any arrow (they never break either way).")]
         public bool MatterArrowsReturn = true;

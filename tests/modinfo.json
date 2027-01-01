@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "vintageetests",
+  "name": "Vintage-E Tests",
+  "version": "1.0.0",
+  "authors": ["demonic69"],
+  "description": "The self tests of Vintage-E. Never released.",
+  "side": "Server",
+  "requiredOnClient": false,
+  "dependencies": { "game": "", "vintagee": "", "testharness": "" }
+}

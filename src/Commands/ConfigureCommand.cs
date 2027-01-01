@@ -23,8 +23,7 @@ namespace VintageE
     /// <item>/emc configure &lt;setting&gt; default - put it back to its default; /emc configure resetall - every setting</item>
     /// <item>/emc configure reload - re-read the file after editing it by hand</item>
     /// </list>
-    /// Changes are saved straight away and applied: settings that change EMC values remap them, the rest apply at once
-    /// (SelfTestOnStart only matters at start-up).
+    /// Changes are saved straight away and applied: settings that change EMC values remap them, the rest apply at once.
     /// </summary>
     public static class ConfigureCommand
     {
@@ -413,7 +412,6 @@ namespace VintageE
                     // Set to Yes here instead of answering in chat: done now, with the same answer as /emc yes gives.
                     if (mod.Config.StorageTweaksContainers == StorageTweaksLink.Yes && mod.StorageTweaks != null) return mod.AnswerStorageTweaks(true, lang, null);
                     break;
-                case "SelfTestOnStart":
                 case "CraftingMethods": // recipes and item properties are switched when the server starts
                     return Lang.GetL(lang, "vintagee:cfg-restart");
             }

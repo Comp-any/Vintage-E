@@ -19,7 +19,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Compile Remove="tools/**;bin/**;obj/**" />
+    <Compile Remove="tools/**;tests/**;bin/**;obj/**;vs/**;build-out/**;out-beside/**;vsdata*/**" />
   </ItemGroup>
 
   <ItemGroup>

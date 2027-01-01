@@ -301,32 +301,6 @@ namespace VintageE
                 Mod.Logger.Notification("Crafting methods: {0} ({1} item properties and {2} recipes switched off).", methods, props, recipes);
             }
             catch (Exception e) { Mod.Logger.Error("Crafting methods could not be applied: {0}", e); StartupErrors.Add("crafting methods: " + e.Message); }
-            if (peek?.SelfTestOnStart == true)
-            {
-                // For the self-test: both looks applied to copies of Vintage-E's blocks, items and projectiles (the real
-                // ones are what players are sent, and a dedicated server frees their textures soon after).
-                foreach (string look in new[] { ProjectELook.LookOriginal, ProjectELook.LookNew })
-                {
-                    // Plain copies (the game's Block.Clone fails on some blocks): a look only ever replaces a definition's
-                    // fields, dictionaries and arrays, never changes them in place, so the real ones stay as they were.
-                    var copies = api.World.Collectibles.Where(c => c?.Code?.Domain == ModId).Select(c => ShallowCopy(c)).Where(c => c != null).ToList();
-                    var types = new List<EntityProperties>();
-                    foreach (EntityProperties t in api.World.EntityTypes.Where(t => t?.Code?.Domain == ModId))
-                    {
-                        EntityProperties copy = ShallowCopy(t);
-                        if (copy == null) continue;
-                        if (copy.Client != null) copy.Client = ShallowCopy(copy.Client);
-                        types.Add(copy);
-                    }
-                    TestLooks[look] = ProjectELook.Apply(api, Mod.Logger, look, false, copies, types);
-                }
-            }
-        }
-
-        static T ShallowCopy<T>(T obj) where T : class
-        {
-            try { return (T)typeof(object).GetMethod("MemberwiseClone", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(obj, null); }
-            catch { return null; }
         }
 
         readonly object clientLookLock = new object();
@@ -646,9 +620,6 @@ namespace VintageE
         /// <summary>What the look changed at start-up on this player's computer (null for the Middle look).</summary>
         public ProjectELook.Result LookResult { get; private set; }
 
-        /// <summary>Server self-test only: each look applied to copies of Vintage-E's blocks and items at start-up.</summary>
-        public Dictionary<string, ProjectELook.Result> TestLooks { get; } = new Dictionary<string, ProjectELook.Result>();
-
         /// <summary>VintagestoryData/ModData/vintagee: where the CSV files, dumps, self-test and cache go (created if needed).</summary>
         public static string DataFolder(ICoreAPI api) => api.GetOrCreateDataPath(System.IO.Path.Combine("ModData", ModId));
 
@@ -731,7 +702,6 @@ namespace VintageE
                     });
                     Guard.Run(Mod.Logger, "looking for the mod Storage Tweaks", () => LookForStorageTweaks());
                     EnsureMapped(null);
-                    if (Config.SelfTestOnStart) sapi.Event.RegisterCallback(Guard.Tick(Mod.Logger, "starting the self-test", () => new SelfTest(this, sapi).Start()), 5000);
                 });
                 long tick = 0;
                 tick = sapi.Event.RegisterGameTickListener(Guard.Tick(Mod.Logger, "the EMC mapping on the first game tick", () =>
