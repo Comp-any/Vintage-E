@@ -81,7 +81,7 @@ namespace VintageE
             string owner = state == null ? "" : state.BoundTo != null ? Lang.Get("vintagee:abook-bound", state.BoundTo) : Lang.Get("vintagee:abook-own");
             double rateWidth = GuiKit.Width(GuiKit.Small(), rate) + 6;
             ElementBounds headBounds = ElementBounds.Fixed(0, top, Width, 34);
-            ElementBounds emcBounds = ElementBounds.Fixed(38, top + 3, Width - 80 - rateWidth, 26);
+            ElementBounds emcBounds = ElementBounds.Fixed(GuiKit.Pad, top + 3, Width - 52 - rateWidth, 26);
             ElementBounds rateBounds = ElementBounds.Fixed(Width - 44 - rateWidth, top + 8, rateWidth, 20);
             double row = top + 34 + GuiKit.Gap;
 
@@ -125,11 +125,9 @@ namespace VintageE
                 .AddDialogTitleBar(title, () => TryClose())
                 .BeginChildElements(bgBounds)
                     .AddPanel(headBounds)
-                    .AddSymbol(Sym.Emc, ElementBounds.Fixed(8, top + 5, 24, 24), GuiKit.Head)
-                    .AddDynamicText(EmcFormat.Total(emc), CairoFont.WhiteSmallishText(), emcBounds, "info")
+                    .AddDynamicText(Lang.Get("vintagee:abook-emc", EmcFormat.Total(emc)), CairoFont.WhiteSmallishText(), emcBounds, "info")
                     .AddStaticText(rate, GuiKit.Small(), rateBounds)
-                    .AddHint(Info(), ElementBounds.Fixed(0, top, Width - 40, 34))
-                    .AddSymbol(state?.BoundTo != null ? Sym.Person : Sym.Known, ElementBounds.Fixed(Width - 32, top + 6, 22, 22), GuiKit.Dim, owner);
+                    .AddSymbol(state?.BoundTo != null ? Sym.Person : Sym.Known, ElementBounds.Fixed(Width - 32, top + 6, 22, 22), GuiKit.Dim, (state?.BoundTo != null ? "person|" : "known|") + owner);
             if (storm)
             {
                 c.AddPanel(stormBounds, GuiKit.Bad)
@@ -151,21 +149,23 @@ namespace VintageE
                 bool otherDim = At(state.Dim, i) != me.Dimension;
                 decimal cost = AlchemicalBooks.Cost(state.PerBlock, me.X, me.Y, me.Z, At(state.X, i), At(state.Y, i), At(state.Z, i));
                 string blocks = ((int)Math.Round(Dist(me, i))).ToString("#,0");
-                // What the row said, word for word: now the card's hint.
-                string sentence = otherDim ? Lang.Get("vintagee:abook-row-otherdim", name) : Lang.Get("vintagee:abook-row", name, blocks, EmcFormat.Total(cost));
+                // The card says it all; its hint only adds what is wrong (not enough EMC) and a cost that was written short.
                 bool tooDear = !otherDim && cost > emc;
-                if (tooDear) sentence += "\n" + Lang.Get("vintagee:abook-err-emc", EmcFormat.Total(cost), EmcFormat.Total(emc));
+                string costWords = otherDim ? "" : Lang.Get("vintagee:abook-cost", EmcFormat.ShortTotal(cost));
+                string sentence = tooDear ? "warn|" + Lang.Get("vintagee:abook-err-emc", EmcFormat.Total(cost), EmcFormat.Total(emc))
+                    : !otherDim && EmcFormat.ShortTotal(cost) != EmcFormat.Total(cost) ? Lang.Get("vintagee:abook-cost", EmcFormat.Total(cost)) : null;
                 CairoFont nameFont = GuiKit.Text(otherDim ? GuiKit.Dim : GuiKit.Ink);
                 double nameHeight = Math.Max(20, GuiKit.Height(capi, nameFont, name, nameWidth));
                 double cardHeight = nameHeight + 30;
                 double mid = (cardHeight - 28) / 2;
                 cards.Panel(cardHeight);
                 c.AddDynamicText(name, nameFont, cards.At(GuiKit.Pad, 5, nameWidth, nameHeight));
-                c.AddDynamicText(otherDim ? Lang.Get("vintagee:abook-otherdim") : Lang.Get("vintagee:abook-blocks", blocks), GuiKit.Small(GuiKit.Faint), cards.At(GuiKit.Pad, 6 + nameHeight, nameWidth, 18));
+                c.AddDynamicText(otherDim ? Lang.Get("vintagee:abook-otherdim") : Lang.Get("vintagee:abook-blocks", blocks), GuiKit.Small(GuiKit.Faint), cards.At(GuiKit.Pad, 5 + nameHeight, nameWidth, 20));
                 if (!otherDim)
                 {
-                    c.AddLiveSymbol(Sym.Emc, cards.At(costLeft, mid + 5, 18, 18), tooDear ? GuiKit.Bad : GuiKit.Head);
-                    c.AddDynamicText(EmcFormat.ShortTotal(cost), GuiKit.Text(tooDear ? GuiKit.Bad : GuiKit.Ink), cards.At(costLeft + 24, mid + 4, 94, 22));
+                    CairoFont costFont = GuiKit.Text(tooDear ? GuiKit.Bad : GuiKit.Ink);
+                    double costWidth = Math.Min(112, Math.Ceiling(GuiKit.Width(costFont, costWords)) + 4);
+                    c.AddDynamicText(costWords, costFont, cards.At(costLeft + 112 - costWidth, mid + 4, costWidth, 22));
                 }
                 cards.Hint(sentence, cards.At(0, 0, costLeft + 118, cardHeight));
                 string target = name;
@@ -184,14 +184,6 @@ namespace VintageE
             input?.SetPlaceHolderText(Lang.Get("vintagee:abook-name"));
             if (typed.Length > 0) input?.SetValue(typed, false);
             cards.Composed(SingleComposer);
-        }
-
-        string Info()
-        {
-            if (state == null) return "";
-            string rate = state.PerBlock <= 0 ? Lang.Get("vintagee:abook-free") : Lang.Get("vintagee:abook-perblock", EmcFormat.Format(state.PerBlock));
-            string storm = state.Storm ? "  " + Lang.Get("vintagee:abook-err-storm") : "";
-            return Lang.Get("vintagee:abook-emc", EmcFormat.Total(state.Emc)) + "  ·  " + rate + storm;
         }
 
         static double At(double[] a, int i) => a != null && i < a.Length ? a[i] : 0;

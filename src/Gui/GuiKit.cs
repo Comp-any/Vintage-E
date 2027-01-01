@@ -40,6 +40,16 @@ namespace VintageE
             string.IsNullOrEmpty(text) ? 0 : capi.Gui.Text.GetMultilineTextHeight(font, text, GuiElement.scaled(width)) / Scale;
 
         /// <summary>
+        /// Room round a text that stands right against the edge of its box (a number at the right, say): without it the game
+        /// shaves the last point off the last letter. The words stay where they were.
+        /// </summary>
+        public static ElementBounds Roomy(this ElementBounds b)
+        {
+            b.fixedX -= 2;
+            return b.WithFixedPadding(2, 0);
+        }
+
+        /// <summary>
         /// How high a list can be so that its window still fits the screen: its full height on a big screen, less on a small one
         /// or with a big GUI scale. <paramref name="rest"/> is what the window has besides the list.
         /// </summary>
@@ -51,7 +61,7 @@ namespace VintageE
 
         // ---------------------------------------------------------------- shapes
 
-        static void Round(Context ctx, double x, double y, double w, double h, double r)
+        internal static void Round(Context ctx, double x, double y, double w, double h, double r)
         {
             r = Math.Min(r, Math.Min(w, h) / 2);
             ctx.NewPath();
@@ -205,11 +215,23 @@ namespace VintageE
 
         // ---------------------------------------------------------------- in a window
 
-        /// <summary>The words that were taken out of the window, shown when the mouse is on what stands for them. A symbol without one is a riddle.</summary>
-        public static GuiComposer AddHint(this GuiComposer c, string text, ElementBounds over, int width = 380)
+        /// <summary>
+        /// What a symbol or a few words stand for, shown when the mouse is on them: a card of a few short rows (see
+        /// <see cref="HintCard"/>), one row a line, "ok|On: shows at once". Never the paragraph that stood in the window, and
+        /// nothing that stands in the window already.
+        /// </summary>
+        public static GuiComposer AddHint(this GuiComposer c, string text, ElementBounds over, int width = 0)
         {
             if (string.IsNullOrEmpty(text)) return c;
-            return c.AddAutoSizeHoverText(text, CairoFont.WhiteDetailText(), width, over.FlatCopy());
+            HintCard.Add(c, c.Api, over.FlatCopy(), () => text);
+            return c;
+        }
+
+        /// <summary>The same for a hint that changes while the window is open: it is asked for while it shows.</summary>
+        public static GuiComposer AddHint(this GuiComposer c, Func<string> text, ElementBounds over)
+        {
+            HintCard.Add(c, c.Api, over.FlatCopy(), text);
+            return c;
         }
 
         public static GuiComposer AddPanel(this GuiComposer c, ElementBounds bounds, double[] edge = null) =>
@@ -247,6 +269,16 @@ namespace VintageE
             c.AddStaticText(number, font, ElementBounds.Fixed(x + 28, y + 1, width, 22));
             c.AddHint(hint, ElementBounds.Fixed(x, y - 2, 28 + width, 26));
             return 28 + width + GroupGap;
+        }
+
+        /// <summary>
+        /// The question mark for "how does this window work", in the title bar left of the menu: it takes no room in the window
+        /// and is in the same place in every one. <paramref name="inner"/> is how wide the window is inside its edge.
+        /// </summary>
+        public static GuiComposer AddTitleHelp(this GuiComposer c, double inner, string rows, double edge = -1)
+        {
+            if (edge < 0) edge = GuiStyle.ElementToDialogPadding;
+            return c.AddSymbol(Sym.Help, ElementBounds.Fixed(inner + edge - 86, 6 - edge, 19, 19), Ink, rows);
         }
 
         /// <summary>A question mark in a ring: the explanation that used to stand in the window is its hint.</summary>

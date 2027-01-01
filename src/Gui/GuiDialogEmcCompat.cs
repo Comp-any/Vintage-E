@@ -63,7 +63,7 @@ namespace VintageE
             double bottom = row + ListHeight + GuiKit.GroupGap;
             string message = packet.Message ?? "";
             CairoFont messageFont = GuiKit.Small(packet.Error ? GuiKit.Bad : GuiKit.Dim);
-            double messageHeight = Math.Max(24, GuiKit.Height(capi, messageFont, message, total - 110));
+            double messageHeight = Math.Max(24, GuiKit.Height(capi, messageFont, message, total - 110) + 4);
             ElementBounds messageBounds = ElementBounds.Fixed(0, bottom + 4, total - 110, messageHeight);
             ElementBounds closeBounds = ElementBounds.Fixed(total - 90, bottom, 90, 30);
 
@@ -78,10 +78,11 @@ namespace VintageE
                 .BeginChildElements(bgBounds)
                     .AddPanel(headBounds);
             double x = GuiKit.Pad;
-            if (active > 0) x += c.AddCount(Sym.Ok, GuiKit.Good, active.ToString(), Lang.Get("vintagee:compat-count-active", active), x, top + 6);
-            if (notLoaded > 0) x += c.AddCount(Sym.Clock, GuiKit.Dim, notLoaded.ToString(), Lang.Get("vintagee:compat-count-waiting", notLoaded), x, top + 6);
-            if (disabled > 0) x += c.AddCount(Sym.Off, GuiKit.Care, disabled.ToString(), Lang.Get("vintagee:compat-count-disabled", disabled), x, top + 6);
-            c.AddHelp(ElementBounds.Fixed(total - GuiKit.Pad - 20, top + 7, 20, 20), Lang.Get("vintagee:compat-help", Count, active, notLoaded, disabled));
+            if (active > 0) x += c.AddCount(Sym.Ok, GuiKit.Good, active.ToString(), "ok|" + Lang.Get("vintagee:compat-count-active", active), x, top + 6);
+            if (notLoaded > 0) x += c.AddCount(Sym.Clock, GuiKit.Dim, notLoaded.ToString(), "clock|" + Lang.Get("vintagee:compat-count-waiting", notLoaded), x, top + 6);
+            if (disabled > 0) x += c.AddCount(Sym.Off, GuiKit.Care, disabled.ToString(), "off|" + Lang.Get("vintagee:compat-count-disabled", disabled), x, top + 6);
+            // How this window works: a question mark in the title bar, with a few short rows.
+            c.AddTitleHelp(total, Lang.Get("vintagee:compat-help-rows"));
 
             var cards = new GuiCards(c, 0, row, ListWidth, ListHeight, "scrollbar");
             string enable = Lang.Get("vintagee:compat-enable"), disable = Lang.Get("vintagee:compat-disable");
@@ -98,17 +99,20 @@ namespace VintageE
                 bool off = Get(packet.Disabled, i);
                 int used = Get(packet.UsedCounts, i), rules = Get(packet.RuleCounts, i);
                 // The state: a symbol in a frame, a word or two beside the button, and the old sentence in the hint.
-                Sym symbol; double[] colour; string state, word;
-                if (off) { symbol = Sym.Off; colour = GuiKit.Care; state = word = Lang.Get("vintagee:compat-state-disabled"); }
-                else if (missing.Length > 0) { symbol = Sym.Clock; colour = GuiKit.Dim; state = Lang.Get("vintagee:compat-state-notloaded", missing); word = Lang.Get("vintagee:compat-word-waiting"); }
-                else { symbol = Sym.Ok; colour = GuiKit.Good; state = Lang.Get("vintagee:compat-state-active", used); word = Lang.Get("vintagee:compat-word-items", used); }
-                string line = Lang.Get("vintagee:compat-line", mods, rules);
+                Sym symbol; double[] colour; string word;
+                if (off) { symbol = Sym.Off; colour = GuiKit.Care; word = Lang.Get("vintagee:compat-state-disabled"); }
+                else if (missing.Length > 0) { symbol = Sym.Clock; colour = GuiKit.Dim; word = Lang.Get("vintagee:compat-word-waiting"); }
+                else { symbol = Sym.Ok; colour = GuiKit.Good; word = Lang.Get(used == 1 ? "vintagee:compat-word-item" : "vintagee:compat-word-items", used); }
+                string line = Lang.Get(rules == 1 ? "vintagee:compat-line-one" : "vintagee:compat-line", mods, rules);
                 cards.Panel(CardHeight);
                 c.AddLiveSymbol(symbol, cards.At(GuiKit.Pad, 11, 26, 26), colour, null, true);
                 c.AddDynamicText(name, GuiKit.Text(off ? GuiKit.Dim : GuiKit.Ink).WithWeight(Cairo.FontWeight.Bold), cards.At(46, 5, nameWidth, 22));
-                c.AddDynamicText(line, GuiKit.Small(GuiKit.Faint), cards.At(46, 27, nameWidth, 18));
-                c.AddDynamicText(word, GuiKit.Small(colour).WithOrientation(EnumTextOrientation.Right), cards.At(46 + nameWidth, 15, StateWidth, 20));
-                cards.Hint(name + "\n" + state + "\n" + line + (desc.Length > 0 ? "\n\n" + desc : ""), cards.At(0, 0, ListWidth - buttonWidth - 16, CardHeight), 420);
+                c.AddDynamicText(line, GuiKit.Small(GuiKit.Faint), cards.At(46, 26, nameWidth, 20));
+                // (Measured and set from the left: a text box that ends where its words end shaves the last letter.)
+                double wordWidth = Math.Min(StateWidth, Math.Ceiling(GuiKit.Width(GuiKit.Small(colour), word)) + 4);
+                c.AddDynamicText(word, GuiKit.Small(colour), cards.At(46 + nameWidth + StateWidth - wordWidth, 15, wordWidth, 20));
+                // The card says the rest; its hint is what the file is for.
+                cards.Hint(desc, cards.At(0, 0, ListWidth - buttonWidth - 16, CardHeight));
                 bool nowOff = off;
                 c.AddSmallButton(off ? enable : disable, () => { Switch(key, !nowOff); return true; }, cards.At(ListWidth - buttonWidth - 8, 10, buttonWidth, 28), EnumButtonStyle.Small);
                 cards.Next(CardHeight);

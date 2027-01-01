@@ -139,7 +139,6 @@ namespace VintageE
             double infoWidth = info.fixedWidth - editWidth - removeWidth - 2 * GuiKit.Gap - 28;
             c.AddDynamicCustomDraw(ElementBounds.Fixed(info.fixedX, info.fixedY + 4, 22, 22), DrawPickedSymbol, "pickedsymbol")
              .AddDynamicText("", GuiKit.Small(GuiKit.Ink), ElementBounds.Fixed(info.fixedX + 28, info.fixedY + 6, infoWidth, 30), "pickedinfo")
-             .AddAutoSizeHoverText("", CairoFont.WhiteDetailText(), 380, ElementBounds.Fixed(info.fixedX, info.fixedY, 28 + infoWidth, 30), "pickedtip")
              .AddSmallButton(T("recipe-edit"), OnEdit, ElementBounds.Fixed(info.fixedX + info.fixedWidth - removeWidth - GuiKit.Gap - editWidth, info.fixedY, editWidth, 30))
              .AddSmallButton(T("recipe-remove"), OnRemove, ElementBounds.Fixed(info.fixedX + info.fixedWidth - removeWidth, info.fixedY, removeWidth, 30));
             next = saved.End();
@@ -306,8 +305,8 @@ namespace VintageE
         }
 
         /// <summary>
-        /// The picked recipe's state: its result's worth behind the EMC symbol, or a warning sign and why it isn't used.
-        /// The sentence is the hint either way.
+        /// The picked recipe's state in its own words: what its result is worth, or, behind a warning sign, why it has no
+        /// value or isn't used.
         /// </summary>
         void ShowPicked()
         {
@@ -319,10 +318,9 @@ namespace VintageE
                 string value = packet.Values?.ElementAtOrDefault(pickedRecipe);
                 if (!string.IsNullOrEmpty(packet.Problems?.ElementAtOrDefault(pickedRecipe))) pickedState = 3;
                 else if (string.IsNullOrEmpty(value)) pickedState = 2;
-                else { pickedState = 1; shown = value; }
+                else pickedState = 1;
             }
             SingleComposer.GetDynamicText("pickedinfo")?.SetNewText(shown);
-            SingleComposer.GetHoverText("pickedtip")?.SetNewText(sentence);
             SingleComposer.GetCustomDraw("pickedsymbol")?.Redraw();
         }
 
@@ -331,8 +329,8 @@ namespace VintageE
 
         void DrawPickedSymbol(Cairo.Context ctx, Cairo.ImageSurface surface, ElementBounds b)
         {
-            if (pickedState == 0) return;
-            GuiKit.DrawSymbol(ctx, pickedState == 1 ? Sym.Emc : Sym.Warn, 0, 0, b.OuterWidth, pickedState == 1 ? GuiKit.Head : pickedState == 2 ? GuiKit.Care : GuiKit.Bad);
+            if (pickedState < 2) return;
+            GuiKit.DrawSymbol(ctx, Sym.Warn, 0, 0, b.OuterWidth, pickedState == 2 ? GuiKit.Care : GuiKit.Bad);
         }
 
         string PickedLine()

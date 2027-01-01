@@ -154,6 +154,9 @@ static class PlayWindows
     [Window("condenser-working")]
     static void CondenserWorking(Preview p) { var be = Condenser(p, 61.5m, "i:game:ingot-gold", 12.5, 7); p.Show(new GuiDialogCondenser(Lang.Get("vintagee:block-energycondenser-mk2"), be.Inventory, be.Pos, p.Api, be)); }
 
+    [Window("condenser-hint-slot")]
+    static void CondenserHint(Preview p) { var be = Condenser(p, 61.5m, "i:game:ingot-gold", 12.5, 7); var d = new GuiDialogCondenser(Lang.Get("vintagee:block-energycondenser-mk2"), be.Inventory, be.Pos, p.Api, be); p.Show(d); Ve.HintWith(p, d, "copied"); }
+
     [Window("condenser-full-big-numbers")]
     static void CondenserFull(Preview p) { var be = Condenser(p, 98765432109876.54m, "i:game:shield-woodmetal-gold", 1234567.8, 40); p.Show(new GuiDialogCondenser(Lang.Get("vintagee:block-energycondenser-mk2"), be.Inventory, be.Pos, p.Api, be)); }
 
@@ -188,6 +191,21 @@ static class PlayWindows
 
     [Window("my-settings")]
     static void MySettings(Preview p) => p.Show(new GuiDialogClientSettings(p.Api, Mod(p, 100m)));
+
+    // The hints: a few short rows each.
+    static void SettingsHint(Preview p, string words) { var d = new GuiDialogClientSettings(p.Api, Mod(p, 100m)); p.Show(d); Ve.HintWith(p, d, words); }
+
+    [Window("my-settings-hint-look")]
+    static void MySettingsLook(Preview p) => SettingsHint(p, "server's default");
+
+    [Window("my-settings-hint-switch")]
+    static void MySettingsSwitch(Preview p) => SettingsHint(p, "New and Original looks can");
+
+    [Window("my-settings-hint-emc")]
+    static void MySettingsEmc(Preview p) => SettingsHint(p, "last ten seconds");
+
+    [Window("my-settings-hint-saved")]
+    static void MySettingsSaved(Preview p) => SettingsHint(p, "this computer only");
 
     // ---- the alchemical book ----
 

@@ -78,17 +78,19 @@ namespace VintageE
             // What it is worth now, and the value to give it.
             var value = new GuiGroup(capi, c, 0, y, Width) { LabelWidth = 70 };
             ElementBounds nowRow = value.Row(24);
-            Sym symbol; double[] colour; string words, sentence;
+            // A value is said in words ("Now: 12 EMC"), a pin beside it when it was set by hand; only a list it is on has a symbol.
+            Sym? symbol = null; double[] colour = GuiKit.Ink; string words, sentence = null;
+            bool pinned = state.Pinned && !state.Free && !state.Blacklisted && state.Value > 0;
             if (state.Free) { symbol = Sym.Free; colour = GuiKit.Care; words = T("setvalue-isfree-word"); sentence = T("setvalue-nowfree"); }
             else if (state.Blacklisted) { symbol = Sym.No; colour = GuiKit.Bad; words = T("setvalue-isblacklisted-word"); sentence = T("setvalue-nowblacklisted"); }
-            else if (state.Value > 0) { symbol = Sym.Emc; colour = GuiKit.Head; words = EmcFormat.Format(state.Value); sentence = Lang.Get(state.Pinned ? "vintagee:setvalue-nowpinned" : "vintagee:setvalue-now", words); }
-            else { symbol = Sym.Emc; colour = GuiKit.Faint; words = T("setvalue-none"); sentence = words; }
+            else if (state.Value > 0) words = Lang.Get("vintagee:setvalue-now", EmcFormat.Format(state.Value));
+            else words = T("setvalue-none");
+            double wordsLeft = nowRow.fixedX + (symbol != null ? 30 : 0);
             double wordsWidth = Math.Min(nowRow.fixedWidth - 60, GuiKit.Width(GuiKit.Text(), words) + 6);
-            c.AddSymbol(symbol, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, 22, 22), colour)
-             .AddStaticText(words, GuiKit.Text(), ElementBounds.Fixed(nowRow.fixedX + 30, nowRow.fixedY + 1, wordsWidth, 22))
-             .AddHint(sentence, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, 30 + wordsWidth, 24));
-            if (state.Pinned && !state.Free && !state.Blacklisted && state.Value > 0)
-                c.AddSymbol(Sym.Pin, ElementBounds.Fixed(nowRow.fixedX + 34 + wordsWidth, nowRow.fixedY + 2, 18, 18), GuiKit.Care, sentence);
+            if (symbol != null) c.AddSymbol(symbol.Value, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, 22, 22), colour);
+            c.AddStaticText(words, GuiKit.Text(), ElementBounds.Fixed(wordsLeft, nowRow.fixedY + 1, wordsWidth, 22))
+             .AddHint(sentence, ElementBounds.Fixed(nowRow.fixedX, nowRow.fixedY, wordsLeft - nowRow.fixedX + wordsWidth, 24));
+            if (pinned) c.AddSymbol(Sym.Pin, ElementBounds.Fixed(wordsLeft + wordsWidth + 4, nowRow.fixedY + 2, 18, 18), GuiKit.Care, "pin|" + T("setvalue-pinned-row"));
             ElementBounds input = value.Labelled(T("setvalue-label"));
             c.AddTextInput(input.WithFixedWidth(input.fixedWidth - 28), null, GuiKit.Text(), "value")
              .AddHelp(ElementBounds.Fixed(value.X + value.Width - GuiKit.Pad - 20, input.fixedY + 5, 20, 20), T("setvalue-hint"));

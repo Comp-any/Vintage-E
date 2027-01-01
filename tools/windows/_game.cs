@@ -16,6 +16,21 @@ static class Ve
 {
     public static string Here([CallerFilePath] string file = "") => Path.GetDirectoryName(file);
 
+    /// <summary>Puts the mouse on the hint of the newest window that has these words, so the picture shows its card.</summary>
+    public static void HintWith(Preview p, GuiDialog dialog, string words)
+    {
+        foreach (var field in typeof(GuiComposer).GetFields(BindingFlags.NonPublic | BindingFlags.Instance))
+        {
+            if (!(field.GetValue(dialog.SingleComposer) is System.Collections.IEnumerable all) || field.FieldType == typeof(string)) continue;
+            foreach (object o in all)
+            {
+                object e = o is KeyValuePair<string, GuiElement> pair ? pair.Value : o;
+                if (e is HintCard card && card.GetText().Contains(words, StringComparison.OrdinalIgnoreCase)) { p.MouseOver(card); return; }
+            }
+        }
+        throw new Exception("no hint says: " + words);
+    }
+
     static readonly Dictionary<Preview, Dictionary<string, CollectibleObject>> worlds = new Dictionary<Preview, Dictionary<string, CollectibleObject>>();
     static readonly Dictionary<Preview, (System.Func<object[], object> item, System.Func<object[], object> block)> reals = new Dictionary<Preview, (System.Func<object[], object>, System.Func<object[], object>)>();
 

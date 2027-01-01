@@ -27,6 +27,12 @@ static class ListWindows
     [Window("compat")]
     static void Compat(Preview p) => p.Show(new GuiDialogEmcCompat(p.Api, Compats(), (k, d) => { }));
 
+    [Window("compat-hint-help")]
+    static void CompatHelp(Preview p) { var d = new GuiDialogEmcCompat(p.Api, Compats(), (k, x) => { }); p.Show(d); Ve.HintWith(p, d, "last resort"); }
+
+    [Window("compat-hint-file")]
+    static void CompatFile(Preview p) { var d = new GuiDialogEmcCompat(p.Api, Compats(), (k, x) => { }); p.Show(d); Ve.HintWith(p, d, "raw stones"); }
+
     [Window("compat-after-switch")]
     static void CompatSwitched(Preview p) => p.Show(new GuiDialogEmcCompat(p.Api, Compats("Primitive Survival's compatibility file is off now. The values were worked out again: 17,712 blocks and items have one (35 fewer than before)."), (k, d) => { }));
 

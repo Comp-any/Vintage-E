@@ -98,26 +98,18 @@ namespace VintageE
             string rateText = EmcRate.RateText(rate.PerSecond);
             if (emc <= 0 && rateText == null) { Hide(); return; }
 
-            // The new look (1.30.0): the EMC symbol and the number; under it what comes in or goes out a second, behind an
-            // arrow, green when it rises and red when it falls.
-            string balanceText = EmcRate.BalanceText(emc);
+            // The new look (1.30.0): under the EMC, what comes in or goes out a second behind an arrow, green when it rises
+            // and red when it falls.
+            string balanceText = Lang.Get("vintagee:emchud-balance", EmcRate.BalanceText(emc));
             double perSecond = rateText == null ? 0 : rate.PerSecond;
             string layout = cfg.EmcHudPosition + "|" + cfg.EmcHudOffsetX + "|" + cfg.EmcHudOffsetY;
             bool composed = force || layout != shownLayout || SingleComposer == null;
             shownPerSecond = perSecond;
-            if (composed) Compose(cfg, balanceText, rateText ?? "");
-            else if (balanceText != shownBalance || (rateText ?? "") != shownRate)
-            {
-                if (balanceText != shownBalance) SingleComposer.GetDynamicText("balance")?.SetNewText(balanceText);
-                SingleComposer.GetDynamicText("rateup")?.SetNewText(perSecond > 0 ? rateText ?? "" : "");
-                SingleComposer.GetDynamicText("ratedown")?.SetNewText(perSecond < 0 ? rateText ?? "" : "");
-            }
-            if (composed || balanceText != shownBalance || (rateText ?? "") != shownRate)
-            {
-                shownBalance = balanceText;
-                shownRate = rateText ?? "";
-                SingleComposer?.GetCustomDraw("symbols")?.Redraw();
-            }
+            bool changed = balanceText != shownBalance || (rateText ?? "") != shownRate;
+            shownBalance = balanceText;
+            shownRate = rateText ?? "";
+            if (composed) Compose(cfg);
+            else if (changed) SingleComposer.GetCustomDraw("all")?.Redraw();
             shownLayout = layout;
             if (!IsOpened()) TryOpen();
         }
@@ -136,20 +128,17 @@ namespace VintageE
         CairoFont Big() => CairoFont.WhiteSmallText().WithOrientation(side).WithStroke(Stroke, 2);
         CairoFont Small(double[] colour) => CairoFont.WhiteDetailText().WithColor(colour).WithOrientation(side).WithStroke(Stroke, 2);
 
-        void Compose(VintageEClientConfig cfg, string balanceText, string rateText)
+        void Compose(VintageEClientConfig cfg)
         {
             // Text lines up with the side of the screen it sits on.
             string pos = cfg.EmcHudPosition;
             side = pos.EndsWith("Left", StringComparison.Ordinal) ? EnumTextOrientation.Left
                 : pos.EndsWith("Right", StringComparison.Ordinal) ? EnumTextOrientation.Right : EnumTextOrientation.Center;
 
-            ElementBounds symbols = ElementBounds.Fixed(0, 0, SymbolRoom + TextWidth, 42);
-            ElementBounds balanceBounds = ElementBounds.Fixed(SymbolRoom, 0, TextWidth, 22);
-            ElementBounds rateBounds = ElementBounds.Fixed(SymbolRoom, 22, TextWidth, 18);
-
+            ElementBounds all = ElementBounds.Fixed(0, 0, SymbolRoom + TextWidth, 44);
             ElementBounds bgBounds = ElementBounds.Fill.WithFixedPadding(4);
             bgBounds.BothSizing = ElementSizing.FitToChildren;
-            bgBounds.WithChildren(symbols, balanceBounds, rateBounds);
+            bgBounds.WithChildren(all);
             ElementBounds dialogBounds = ElementStdBounds.AutosizedMainDialog
                 .WithAlignment(cfg.EmcHudArea)
                 .WithFixedAlignmentOffset(cfg.EmcHudOffsetX, cfg.EmcHudOffsetY);
@@ -158,32 +147,39 @@ namespace VintageE
             SingleComposer = capi.Gui
                 .CreateCompo("vintagee-emchud", dialogBounds)
                 .BeginChildElements(bgBounds)
-                    .AddDynamicCustomDraw(symbols, DrawSymbols, "symbols")
-                    .AddDynamicText(balanceText, Big(), balanceBounds, "balance")
-                    .AddDynamicText(shownPerSecond > 0 ? rateText : "", Small(GuiKit.Good), rateBounds, "rateup")
-                    .AddDynamicText(shownPerSecond < 0 ? rateText : "", Small(GuiKit.Bad), rateBounds.FlatCopy(), "ratedown")
+                    .AddDynamicCustomDraw(all, Draw, "all")
                 .EndChildElements()
                 .Compose();
         }
 
-        /// <summary>The symbols stand right in front of their words, wherever the words' side of the screen puts them.</summary>
-        void DrawSymbols(Cairo.Context ctx, Cairo.ImageSurface surface, ElementBounds b)
+        /// <summary>
+        /// The words and the arrow, drawn here and two points in from the edge: in a text box at the screen's right the game
+        /// shaves the last point off the last letter. The arrow stands right before its number, whichever side that is.
+        /// </summary>
+        void Draw(Cairo.Context ctx, Cairo.ImageSurface surface, ElementBounds b)
         {
-            double Left(CairoFont font, string text)
+            double room = b.OuterWidth, edge = GuiElement.scaled(2);
+            void Words(CairoFont font, string text, double y, Sym? arrow, double[] colour)
             {
-                double width = GuiKit.Width(font, text);
-                double start = side == EnumTextOrientation.Left ? 0 : side == EnumTextOrientation.Right ? TextWidth - width : (TextWidth - width) / 2;
-                return GuiElement.scaled(Math.Max(0, start));
+                if (string.IsNullOrEmpty(text)) return;
+                font.SetupContext(ctx);
+                double width = ctx.TextExtents(text).XAdvance, mark = arrow == null ? 0 : GuiElement.scaled(20);
+                double x = side == EnumTextOrientation.Left ? edge : side == EnumTextOrientation.Right ? room - edge - width - mark : (room - width - mark) / 2;
+                if (arrow != null)
+                {
+                    double d = GuiElement.scaled(1.2), size = GuiElement.scaled(15), top = y + GuiElement.scaled(2);
+                    GuiKit.DrawSymbol(ctx, arrow.Value, x + d, top + d, size, Stroke);
+                    GuiKit.DrawSymbol(ctx, arrow.Value, x, top, size, colour);
+                    font.SetupContext(ctx);
+                }
+                capi.Gui.Text.DrawTextLine(ctx, font, text, x + mark, y);
             }
-            void Shadowed(Sym symbol, double x, double y, double size, double[] colour)
+            Words(Big(), shownBalance, 0, null, null);
+            if (shownPerSecond != 0)
             {
-                double d = GuiElement.scaled(1.2);
-                GuiKit.DrawSymbol(ctx, symbol, x + d, y + d, size, Stroke);
-                GuiKit.DrawSymbol(ctx, symbol, x, y, size, colour);
+                double[] colour = shownPerSecond > 0 ? GuiKit.Good : GuiKit.Bad;
+                Words(Small(colour), shownRate, GuiElement.scaled(22), shownPerSecond > 0 ? Sym.Up : Sym.Down, colour);
             }
-            if (!string.IsNullOrEmpty(shownBalance)) Shadowed(Sym.Emc, Left(Big(), shownBalance), GuiElement.scaled(1), GuiElement.scaled(20), GuiKit.Head);
-            if (!string.IsNullOrEmpty(shownRate) && shownPerSecond != 0)
-                Shadowed(shownPerSecond > 0 ? Sym.Up : Sym.Down, Left(Small(GuiKit.Ink), shownRate) + GuiElement.scaled(4), GuiElement.scaled(23), GuiElement.scaled(15), shownPerSecond > 0 ? GuiKit.Good : GuiKit.Bad);
         }
 
         public override void Dispose()
