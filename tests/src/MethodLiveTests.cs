@@ -106,6 +106,7 @@ namespace VintageE
             Item plateItem = sapi.World.GetItem(new AssetLocation("game:metalplate-copper"));
             copperPlateBefore = plateItem != null && before.Values.TryGetValue(plateItem, out double cp) ? cp : 0;
             EventBusListenerDelegate listener = OnTestCollect;
+            sapi.Event.RegisterEventBusListener(listener, 0.5, MethodRegistry.CollectEvent);
             try
             {
                 mod.Config.DisabledMethods.Add("vintagee:selftest-off");
