@@ -1,0 +1,59 @@
+== Vintage-E ==
+• Vintage-E 1.29.21, by demonic69
+  Mod id vintagee; Code mod; runs on: Universal; file vintagee_1.29.21.zip
+  Equivalent exchange for Vintage Story, inspired by the Minecraft mod ProjectE. Burn items into EMC and transmute them into anything you've learned. EMC values are worked out automatically from every loaded recipe when the server starts, so items from other mo…
+  Its website (https://github.com/Comp-any/Vintage-E) Find Vintage-E on the Mod DB (https://mods.vintagestory.at/list/mod?text=Vintage-E)
+✓ Everything it needs is there (1).
+  The game: wants 1.22.0 or newer, this is 1.22.7
+Needed by: Vintage-E Tests
+✓ In the game from this mod: 115 blocks, 174 items, 10 creatures.
+✓ Its config file(s) read fine: vintagee.json
+  If the mod acts oddly after an update, an old config is a common reason: starting it afresh puts every setting back to the mod's defaults (the old file is kept in the doctor's backups).
+  Start vintagee.json afresh (the old one is kept) (/doctor fix doctor:reset-config vintagee.json)
+• It changes the game's code in 4 place(s), 0 of them shared with other mods
+  CollectibleObject.MatchesForCrafting: runs after it
+  CraftingRecipeIngredient.SatisfiesAsIngredient: runs after it
+  FastSearchCraftingRecipeIngredient.SatisfiesAsIngredient: runs after it
+  InventoryBase.DropAll: runs before it, steps in when it ends or fails
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+• Vintage-E: 6 text(s) whose places for values don't fit
+  chat-announce in English: skips {3}
+  chat-announce-cached in English: skips {3}
+  furnace-cold in English: skips {0}
+  blacklist-summary-none in English: skips {0}
+  notransmute-summary-none in English: skips {0}
+  gray-summary-none in English: skips {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+✓ It keeps 1 thing(s) in the save, 1 KB in all.
+• Nothing out of the ordinary in what Vintage-E is able to do
+  Read from the mod's files, without running them. These are things its code can do, not things it did wrong: many good mods open a web page or start a program.
+• For Vintage-E's author: 5 saved field(s) don't start at zero
+  VintageE.EmcTablePacket.MachineSpeedMultiplier starts at 1
+  VintageE.EmcTablePacket.WatchSpeedUp starts at 10
+  VintageE.EmcTablePacket.WatchSlowDown starts at 3
+  VintageE.EmcTablePacket.TableUseRange starts at 8
+  VintageE.EmcCraftPacket.RecipeIndex starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+
+== Checks from your mods ==
+⚠ Vintage-E: The EMC check-up found 4 thing(s) worth fixing
+  The EMC check-up (/doctor emc)
+
+== Errors and warnings from Vintage-E ==
+✓ Nothing from Vintage-E in the log this session.
+• A text has a stray '>' in it
+  [Vintage-E] SELFTEST ok: SavedListTests: a place named "<base> -> home" made the game's error in chat (Found closing tag char > but no tag was opened at 47. Use &gt;/&lt; if you want to display them as plain characters. See debug log for full text.) and makes none now: Teleported to "&lt;base&gt; -…
+  From: Vintage-E
+  The game reads '<' and '>' as formatting marks. That one text may show oddly; nothing else is affected.
+• Log deep scan: it wrote 87 kind(s) of ordinary line(s) that sound like trouble (87 line(s))
+  [Vintage-E] SELFTEST note: ContentsTests: tapestry versions known to this server: none (the version check is skipped here)
+  [Vintage-E] SELFTEST note: EmcReportTests:   | Blackguard cuirass (Broken) (game:armor-body-antique-blackguard-broken): 1,168.4 EMC each
+  [Vintage-E] SELFTEST note: EmcReportTests:   | Code: item:game:armor-body-antique-blackguard-broken (as the server config and value files write it)
+  ... and 84 more
+  The mod didn't mark these as errors, so they may be nothing: a setting it filled in by itself, something it skipped on purpose. They are worth a look when the mod misbehaves.
+  Log deep scan: Vintage-E (/doctor deepscan vintagee)
+
+== Next ==
+Switch Vintage-E off (/doctor fix doctor:disable-mod vintagee) A report about Vintage-E (/doctor bugreport vintagee) What would be lost without Vintage-E? (/doctor without vintagee) Every mod at a glance (/doctor mods) Back to the check-up (/doctor)

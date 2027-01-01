@@ -1,0 +1,29 @@
+== Vintage-E 1.29.21 ==
+• 6 text(s) whose places for values don't fit
+  chat-announce in English: skips {3}
+  chat-announce-cached in English: skips {3}
+  furnace-cold in English: skips {0}
+  blacklist-summary-none in English: skips {0}
+  notransmute-summary-none in English: skips {0}
+  gray-summary-none in English: skips {0}
+  The game puts values into a text where it says {0}, {1} and so on. A translation that leaves one out never tells the player that value. One with a number the game has no value for can't be filled in: the player sees the text with its brackets, and the game writes an error each time.
+  → For the mod's author or translator: use the same numbers as the English text. Their order may change.
+• For Vintage-E's author: 5 saved field(s) don't start at zero
+  VintageE.EmcTablePacket.MachineSpeedMultiplier starts at 1
+  VintageE.EmcTablePacket.WatchSpeedUp starts at 10
+  VintageE.EmcTablePacket.WatchSlowDown starts at 3
+  VintageE.EmcTablePacket.TableUseRange starts at 8
+  VintageE.EmcCraftPacket.RecipeIndex starts at -1
+  The game leaves a field out when it writes a class that holds 0, false or nothing there. Read back, the field has the value it starts with instead: 5 saved as 0 comes back as 5. A list that starts with things in it has them again on top of the saved ones, every time it is read. It only matters where 0, false or an empty list means something.
+  → Nothing for a player to do. The author can start the field at zero and the list empty, or mark the field with IsRequired = true, so that 0 and false are written too.
+• Vintage-E changes the game's code in 4 place(s), none of them changed by another mod
+  CollectibleObject.MatchesForCrafting: runs after it
+  CraftingRecipeIngredient.SatisfiesAsIngredient: runs after it
+  FastSearchCraftingRecipeIngredient.SatisfiesAsIngredient: runs after it
+  InventoryBase.DropAll: runs before it, steps in when it ends or fails
+  Mods patch the game's own code where it offers no other way in. It is normal, but it is also what breaks first when the game updates, and two mods patching the same place can get in each other's way.
+⚠ The EMC check-up found 4 thing(s) worth fixing
+  The EMC check-up (/doctor emc)
+Something is wrong with EMC values (Vintage-E) (/doctor emc)
+Everything about Vintage-E (/doctor mod vintagee)
+

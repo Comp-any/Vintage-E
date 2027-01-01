@@ -1,0 +1,37 @@
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-E/Vintage-E/VintageE.csproj (in 57 ms).
+/home/runner/work/Vintage-E/Vintage-E/src/Blocks/BEMatterFurnace.cs(242,37): warning CS0618: 'IClientNetworkAPI.SendBlockEntityPacket(int, int, int, int, byte[])' is obsolete: 'Not dimension aware, use BlockPos overload instead, otherwise thie BlockEntity will probably not work correctly in other dimensions' [/home/runner/work/Vintage-E/Vintage-E/VintageE.csproj]
+/home/runner/work/Vintage-E/Vintage-E/src/Gui/GuiDialogEmcDoctor.cs(117,14): warning CS0414: The field 'GuiDialogEmcDoctor.composing' is assigned but its value is never used [/home/runner/work/Vintage-E/Vintage-E/VintageE.csproj]
+  VintageE -> /home/runner/work/Vintage-E/Vintage-E/build-out/VintageE.dll
+
+Build succeeded.
+
+/home/runner/work/Vintage-E/Vintage-E/src/Blocks/BEMatterFurnace.cs(242,37): warning CS0618: 'IClientNetworkAPI.SendBlockEntityPacket(int, int, int, int, byte[])' is obsolete: 'Not dimension aware, use BlockPos overload instead, otherwise thie BlockEntity will probably not work correctly in other dimensions' [/home/runner/work/Vintage-E/Vintage-E/VintageE.csproj]
+/home/runner/work/Vintage-E/Vintage-E/src/Gui/GuiDialogEmcDoctor.cs(117,14): warning CS0414: The field 'GuiDialogEmcDoctor.composing' is assigned but its value is never used [/home/runner/work/Vintage-E/Vintage-E/VintageE.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:10.88
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-E/Vintage-E/tools/harness/Harness.csproj (in 568 ms).
+  Harness -> /home/runner/work/Vintage-E/Vintage-E/out-beside/built/tools/harness/TestHarness.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:00.88
+  Determining projects to restore...
+  Restored /home/runner/work/Vintage-E/Vintage-E/tests/VintageE.Tests.csproj (in 1 ms).
+/home/runner/work/Vintage-E/Vintage-E/tests/src/MatterArrowTests.cs(158,21): warning CS0618: 'Entity.ServerPos' is obsolete: 'Use Pos instead.' [/home/runner/work/Vintage-E/Vintage-E/tests/VintageE.Tests.csproj]
+/home/runner/work/Vintage-E/Vintage-E/tests/src/MatterArrowTests.cs(159,39): warning CS0618: 'Entity.ServerPos' is obsolete: 'Use Pos instead.' [/home/runner/work/Vintage-E/Vintage-E/tests/VintageE.Tests.csproj]
+  VintageE.Tests -> /home/runner/work/Vintage-E/Vintage-E/out-beside/built/tests/VintageETests.dll
+
+Build succeeded.
+
+/home/runner/work/Vintage-E/Vintage-E/tests/src/MatterArrowTests.cs(158,21): warning CS0618: 'Entity.ServerPos' is obsolete: 'Use Pos instead.' [/home/runner/work/Vintage-E/Vintage-E/tests/VintageE.Tests.csproj]
+/home/runner/work/Vintage-E/Vintage-E/tests/src/MatterArrowTests.cs(159,39): warning CS0618: 'Entity.ServerPos' is obsolete: 'Use Pos instead.' [/home/runner/work/Vintage-E/Vintage-E/tests/VintageE.Tests.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:01.73
