@@ -15,6 +15,20 @@ needs no `sleep`.
 - Take the run id from the URL `gh workflow run` prints; don't poll `actions/runs` for it.
 - Never spin an `until` loop on `gh api` (or `git ls-remote`): it asks as fast as it can. Wait on the run instead.
 
+## Tests
+
+- They are a mod of their own, `tests/`, run by Base's harness in `tools/harness` (`/selftest` on a server with `BASE_SELFTEST=1`) and never released.
+  All are C#, in `tests/src/`: `[QuickTest]` for what is judged at once, `[LiveTest]` for what places blocks or takes time. A class of tests is built
+  on `VeTest.cs`; each line in the log begins with its file's name. How to write them: `kit/docs/test-mod.md` and `self-test.md` in Comp-any/Base. Files
+  in `.base-lock.json` are Base's copies; `build.sh`, `smoke.sh` and `modcfg.py` in `.github/scripts/` are this mod's own versions.
+- Live tests run beside each other. What they share (settings, statics, recipes, the calendar) is changed, used and put back in the same tick. Only
+  `WeatherTests` changes the world's weather, a minute after the start, so fires and furnaces in other tests need a roof.
+- **In a session**, with a clone of Comp-any/Base: `python3 <base>/tools/server/try.py <this clone>` builds the mod and runs all tests on the real server
+  (`only="words"` just some, `doctor` with Vintage Doctor, which also tries its `/doctor` command). It needs `cdn.vintagestory.at` and
+  `api.vintagestory.at` among the session's allowed hosts. `smoke.sh` writes the settings they run with (`VE_LOOK`, `VE_EXPANSION`).
+- On GitHub `analyze.yml` does the same, with the other mods it is given. The step fails when a test does; `selftest.txt` on the results branch is the summary.
+- The lines starting `BENCH` are timings (`Benchmarks.cs`): compare them between two runs, they never fail.
+
 ## Texts the game reads as formatting (1.29.11)
 
 - Chat, tooltips, item descriptions, the handbook and the game's own command help (`/help emc`, the command handbook:
@@ -25,7 +39,7 @@ needs no `sleep`.
   `&lt;name&gt;` either: the same texts also go to the console, saved reports, the clipboard and windows that draw
   text as it is, where an entity would show as typed.
 - `tools/validate_assets.py` refuses a tag the game doesn't know, a tag left open, a bare `<` or `>` in a lang text,
-  and `<` or `>` in a command's description or a usage line of `/emc help`. The self-test (`SelfTestLangTags.cs`) puts
+  and `<` or `>` in a command's description or a usage line of `/emc help`. The test (`LangTagTests.cs`) puts
   every text and the game's help for `/emc` through the game's own reader.
 - Text built in code that goes to chat outside a command's answer (`player.SendMessage`) goes through
   `EmcCommands.ChatSafe` when it can hold anything not written here (an exception's message, a log line).
@@ -36,7 +50,7 @@ needs no `sleep`.
   table to the one the class already made. A setting of `VintageEConfig` that starts with entries needs
   `[Newtonsoft.Json.JsonProperty(ObjectCreationHandling = Newtonsoft.Json.ObjectCreationHandling.Replace)]`, or its
   entries come back at every start and an admin can't take one out. `HostileCreatures`, `CollectorFuels` and
-  `TransitionEmcPerDay` have it. `SelfTestSavedLists.cs` fails for any list or table that changes its length when
+  `TransitionEmcPerDay` have it. `SavedListTests.cs` fails for any list or table that changes its length when
   saved and read again, through the game's own loader too.
 - Giving a list that already ships a new entry (the fuels of 1.29.4) needs a number kept in the file
   (`collectorFuelsVersion`), so a list an admin trimmed isn't added to again.
@@ -109,7 +123,7 @@ needs no `sleep`.
 - A new page or fix of the doctor needs nothing extra: the bridge turns any report's links into Vintage Doctor's.
   A new kind of link (anything but `{{action|arg|label}}`, `{{fix-what|...}}`, `{{setvalue|...}}`,
   `{{copy|text|label}}`, `[[i:code]]`, `[[b:code]]`) needs a case in `DoctorBridge.Convert`; the self-test
-  (`SelfTestHandover.cs`) fails on a link Vintage Doctor wouldn't know.
+  (`HandoverTests.cs`) fails on a link Vintage Doctor wouldn't know.
 - This repository is public and Vintage Doctor's is private: don't put its code on a branch here (a results
   branch included). How it reads what a mod hands it is in its docs/api.md and the VintageDoctor.xml in its zip.
 - Copy buttons (1.26.7): a new finding needs nothing either. `EmcDiagnose.Run` ends with `AddCopyButtons`
