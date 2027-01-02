@@ -67,6 +67,13 @@ needs no `sleep`.
 - The self-test asks the game itself: the anvil's recipes for an iron ingot (`IAnvilWorkable.GetMatchingRecipes`) and
   the barrel's list.
 
+## The saved values (1.29.22)
+
+- The fingerprint that decides whether saved values are reused (`EmcCache.Fingerprint`) may hold nothing that depends on the order the game loads things in. It loads
+  items and blocks on several threads, so the numbers of tags differ between starts once there are enough mods: write tags by name (`TagText`).
+- The test server maps afresh at every start (`CacheEmcValues: false` in `smoke.sh`), so it can't see this go wrong. To try it: a server with Real Vintage, Built Vintage and
+  Greg Story beside the mod, started twice on one world with the cache on. The second start has to say "EMC values loaded from cache"; if not, the log names the part that changed.
+
 ## Checks that failed now and then
 
 - "lens explosion broke blocks": fixed in 1.29.12. The blast started in the air next to the block that was hit, and the
