@@ -8,6 +8,7 @@ using System.Text;
 using Newtonsoft.Json;
 using Vintagestory.API.Common;
 using Vintagestory.API.Config;
+using Vintagestory.API.Datastructures;
 using Vintagestory.API.Server;
 
 namespace VintageE
@@ -53,6 +54,8 @@ namespace VintageE
     /// attributes, emcValue), every grid recipe and every recipe/alloy list found on any mod system. Building it walks
     /// the data once but skips the expensive parts (expanding wildcard/tag ingredients and solving the graph).
     /// Anything different → full remap and a fresh cache. <c>/emc recalc</c> always remaps.
+    /// The fingerprint is one hash per part (<c>mods=…;settings=…;items=…</c>), so the log can say which part changed.
+    /// Nothing in it may depend on the order in which the game happens to load things: see <see cref="TagText(ComplexTagCondition{TagSet}, System.Func{TagSet, IEnumerable{string}})"/>.
     /// </summary>
     public static class EmcCache
     {
@@ -79,6 +82,12 @@ namespace VintageE
                 hash.AppendData(Encoding.UTF8.GetBytes(sb.ToString()));
                 sb.Clear();
             }
+            var parts = new List<string>();
+            void EndPart(string name)
+            {
+                Flush();
+                parts.Add(name + "=" + Convert.ToHexString(hash.GetHashAndReset(), 0, 16));
+            }
 
             // Code and versions
             sb.Append("fmt=").Append(Format).Append('\n');
@@ -88,6 +97,7 @@ namespace VintageE
             {
                 sb.Append("mod=").Append(m.Info?.ModID).Append('@').Append(m.Info?.Version).Append('\n');
             }
+            EndPart("mods");
 
             // Settings and value files
             sb.Append("config=").Append(JsonConvert.SerializeObject(config)).Append('\n');
@@ -101,9 +111,10 @@ namespace VintageE
             foreach (EmcValueRule r in mod.Rules.Defaults) sb.Append("default=").Append(r.Source).Append('|').Append(r.Pattern).Append(r.PerLitre ? "/L=" : "=").Append(r.Value.ToString("R")).Append('\n');
             foreach (RelativeValueRule r in mod.Rules.Relative) sb.Append("rel=").Append(r.Source).Append('|').Append(r.Code).Append('=').Append(r.Of).Append('*').Append(r.Ratio.ToString("R")).Append('\n');
             sb.Append("hoursPerDay=").Append(sapi.World.Calendar?.HoursPerDay).Append('\n');
+            EndPart("settings");
             // Other mods' crafting methods (files, what their code sent, the recipes their readers found).
             sb.Append("methods=").Append(methods?.Fingerprint ?? "").Append('\n');
-            Flush();
+            EndPart("methods");
 
             // Every block/item with the per-item data the mapper reads
             foreach (CollectibleObject c in sapi.World.Collectibles)
@@ -161,24 +172,52 @@ namespace VintageE
                 if (stages == null || !stages.Exists) continue;
                 sb.Append("e=").Append(etype.Code).Append(stages.Token?.ToString(Formatting.None)).Append('\n');
             }
-            Flush();
+            EndPart("items");
 
             // Recipes: the crafting grid plus every recipe list any mod system holds
             int n = 0;
-            foreach (GridRecipe r in sapi.World.GridRecipes) AppendRecipe(sb, r, ref n, hash);
+            var tagTexts = new Dictionary<string, string>();
+            string Tags(ComplexTagCondition<TagSet> tags)
+            {
+                // A few dozen different ones among tens of thousands of ingredients: each is looked up once.
+                string key = tags.ToString();
+                if (!tagTexts.TryGetValue(key, out string text)) tagTexts[key] = text = TagText(tags, sapi.CollectibleTagRegistry.SlowEnumerateTagNames);
+                return text;
+            }
+            foreach (GridRecipe r in sapi.World.GridRecipes) AppendRecipe(sb, r, ref n, hash, Tags);
             foreach (ConversionCollector.DiscoveredRecipeList list in ConversionCollector.DiscoverRecipeLists(sapi, logger))
             {
                 sb.Append("list=").Append(list.Label).Append('\n');
                 foreach (object recipe in list.Recipes)
                 {
-                    if (recipe is IRecipeBase rb) AppendRecipe(sb, rb, ref n, hash);
+                    if (recipe is IRecipeBase rb) AppendRecipe(sb, rb, ref n, hash, Tags);
                     else AppendObjectFields(sb, recipe);
                     if (sb.Length > 1 << 16) { hash.AppendData(Encoding.UTF8.GetBytes(sb.ToString())); sb.Clear(); }
                 }
             }
-            Flush();
+            EndPart("recipes");
 
-            return Convert.ToHexString(hash.GetHashAndReset());
+            return string.Join(";", parts);
+        }
+
+        /// <summary>
+        /// The tags an ingredient asks for, by name. The condition's own text has the numbers the game gave the tags,
+        /// and it hands those out while it loads items and blocks on several threads, so they can differ at every start:
+        /// until 1.29.22 that made the fingerprint differ too, and the saved values were hardly ever reused with many mods.
+        /// </summary>
+        public static string TagText(ComplexTagCondition<TagSet> tags, System.Func<TagSet, IEnumerable<string>> names)
+        {
+            if (tags.IsEmpty || tags.conditions == null) return "";
+            string Names(TagSet set) => set.IsEmpty ? "" : string.Join(",", names(set).OrderBy(t => t, StringComparer.Ordinal));
+            return (tags.isDisjunctive ? "any:" : "all:") + string.Join("&", tags.conditions.Select(c => "+" + Names(c.RequiredTags) + "-" + Names(c.ForbiddenTags)));
+        }
+
+        /// <summary>Which parts of two fingerprints differ ("mods, recipes"); null when the older one has no parts (before 1.29.22).</summary>
+        public static string ChangedParts(string saved, string now)
+        {
+            if (saved == null || !saved.Contains(';')) return null;
+            var was = new HashSet<string>(saved.Split(';'), StringComparer.Ordinal);
+            return string.Join(", ", now.Split(';').Where(p => !was.Contains(p)).Select(p => p.Substring(0, p.IndexOf('='))));
         }
 
         /// <summary>The item attributes the mapper reads, which therefore go into the fingerprint.</summary>
@@ -190,7 +229,7 @@ namespace VintageE
             sb.Append('|').Append(tag).Append('=').Append(stack.Collectible.Code).Append('*').Append(stack.StackSize).Append('x').Append(qty.ToString("R"));
         }
 
-        static void AppendRecipe(StringBuilder sb, IRecipeBase recipe, ref int n, IncrementalHash hash)
+        static void AppendRecipe(StringBuilder sb, IRecipeBase recipe, ref int n, IncrementalHash hash, System.Func<ComplexTagCondition<TagSet>, string> tagText)
         {
             try
             {
@@ -210,7 +249,7 @@ namespace VintageE
                     RecipeIngredientConsumeProperties cp = ing.ConsumeProperties;
                     sb.Append('|').Append(ing.Type).Append(':').Append(ing.Code).Append('*').Append(ing.Quantity)
                       .Append(cp.Consume ? "" : "(tool)")
-                      .Append('[').Append(ing.Tags).Append(']')
+                      .Append('[').Append(tagText(ing.Tags)).Append(']')
                       .Append(ing.AllowedVariants == null ? "" : string.Join(",", ing.AllowedVariants))
                       .Append('/').Append(ing.SkipVariants == null ? "" : string.Join(",", ing.SkipVariants));
                     ItemStack ret = ing.ReturnedStack?.ResolvedItemstack;
@@ -295,7 +334,13 @@ namespace VintageE
                 logger.Warning("EMC cache {0} is unreadable, remapping: {1}", path, e.Message);
                 return false;
             }
-            if (file == null || file.Format != Format || file.Fingerprint != fingerprint || file.Values == null) return false;
+            if (file == null || file.Format != Format || file.Values == null) return false;
+            if (file.Fingerprint != fingerprint)
+            {
+                string changed = ChangedParts(file.Fingerprint, fingerprint);
+                logger.Notification("EMC values are worked out again, because this changed since they were saved: {0}.", changed ?? "the way Vintage-E compares them");
+                return false;
+            }
 
             values = new Dictionary<CollectibleObject, double>();
             foreach (var kv in file.Values)

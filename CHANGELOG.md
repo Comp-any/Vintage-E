@@ -2,6 +2,18 @@
 
 All notable changes to Vintage-E. Each GitHub release uses its section from this file as its release notes.
 
+## 1.29.22 — 2027-01-02
+
+### Fixed
+- **Starting a world with many mods took longer than it should, every time.** Vintage-E saves the EMC values it has worked out and uses them again at the next start when nothing that affects them has changed. With some sets of mods it never did, and worked everything out again at every start. The game numbers its item tags ("any log", "any knife") while it loads, and with enough mods the numbers come out differently each time; Vintage-E took that for changed recipes. It now goes by the tags' names.
+  - The first start after this update still works everything out once.
+
+### Changed
+- When the saved values can't be used, the log says what changed: the mods, the settings, other mods' crafting methods, the items or the recipes.
+
+### Good to know
+- EMC values are the same as in 1.29.21.
+
 ## 1.29.21 — 2026-12-29
 
 ### Fixed
